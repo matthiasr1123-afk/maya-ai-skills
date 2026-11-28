@@ -1,6 +1,6 @@
 ## Affiliate verification dashboard
 
-Report generated (UTC): 2026-11-28T00:12:29.069944+00:00
+Report generated (UTC): 2026-11-28T22:34:25.802894+00:00
 
 Account: @maya._.finds. These are snapshots, not a guarantee at posting time.
 
