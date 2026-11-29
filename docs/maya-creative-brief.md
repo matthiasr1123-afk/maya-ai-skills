@@ -45,3 +45,7 @@ November 14–26, 2026, GMT−8 (13 dates). All account totals: 67 attributed it
 - Winter Women's Lamb Fleece Long Pants: 1 unit, $21.48. Women's Polka Dot listing: 1 unit, $19.51; Nov 18 burgundy seated set video, 377 views. Magcubic projector: 1 unit, $0.01.
 
 Use this dated snapshot for sales evidence pending a newer Shop report. The thumbnails identify compositions but cannot establish first-frame motion. Do not assign the account CTR to a product or infer video/product identity from caption alone.
+
+
+## Product variety across runs
+Review recent delivered batches, available drafts and published videos together before selecting products. Prioritize underused products with verified performance and a proven reference frame. A styling or background change still counts as another video for the same product. Rotate heavily covered products out when other qualified products are available. Revisit a proven seller when current results or a specific creative test justify another version.
