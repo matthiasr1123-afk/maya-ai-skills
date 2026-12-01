@@ -1,6 +1,19 @@
 # Maya creative brief
 Updated November 23, 2026. Applies to @maya._.finds.
 
+## Recent product views for Run Maya · November 30, 2026
+Metricool brand 7649128, rolling 14-day check. Latest post returned November 29. These are individual post view counts at lookup. Product descriptions below come from the captions. Check the approved reference and linked creative record before reproducing a garment or angle.
+
+| Caption identifies | Views per post | TikTok IDs in the same order |
+|---|---|---|
+| Neutral wide-leg pants | 3,607 / 790 / 719 | 7709923692964252941 / 7711457553514859789 / 7711084365350014239 |
+| Red plaid mini dress with boots | 1,655 / 1,297 | 7711084325495754014 / 7711084597383023902 |
+| Cream textured set | 1,159 / 1,076 / 778 | 7709190809710497038 / 7709569667647425805 / 7709569455684128013 |
+
+The November 28 “cutest lounge fit” (7712949691696172318, 1,760 views) and November 27 “fall outfit coded” (7712949373872721182, 1,210 views) need an asset match before assigning these views to a product. Counts span different post ages. Exact-post sales and CTR for these rows are unknown from this query. Consult the dated Shop evidence below separately. Omit spotted Cozy jeans, red pants and black leopard-waistband sweats from Maya production.
+
+On each analytics sync, refresh this handoff with dated, identifiable posts and flag stronger unresolved posts. Run Maya should read it before selecting products. The editor should consult matched per-asset evidence before changing cuts or hooks.
+
 ## Product selection before every run
 Before choosing products for every Maya batch, check current per-video views for @maya._.finds in Metricool over the most recent 14 days. Rank recent posts and match their captions or visible garments to exact approved references. Prioritize products with the strongest recent views, especially repeated high-view posts, while accounting for post age. Choose from those products before applying crop or styling tests. Report the view counts behind the picks. If live data is unavailable, use the latest verified figures and identify their date.
 
