@@ -153,6 +153,13 @@
       "file_id": "file_0000000017d48230bbc3a0c4e920e2a5",
       "visual_fidelity": "not_yet_verified",
       "generation_ready": "requires_visual_inspection"
+    },
+    {
+      "account": "Maya",
+      "status": "user_confirmed_reference",
+      "name": "Cream diamond-textured matching set — pants tag placement",
+      "library_file_id": "libfile_9ebc4982d0f081918eee779a0951f119",
+      "visual_fidelity": "Small horizontal black rectangular label with light lettering on front thigh above knee, viewer-right in supplied mirror screenshot. Preserve side, scale and placement relative to waistband and knee. Lettering unreadable; do not invent a brand name."
     }
   ]
 }
