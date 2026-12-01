@@ -160,6 +160,14 @@
       "name": "Cream diamond-textured matching set — pants tag placement",
       "library_file_id": "libfile_9ebc4982d0f081918eee779a0951f119",
       "visual_fidelity": "Small horizontal black rectangular label with light lettering on front thigh above knee, viewer-right in supplied mirror screenshot. Preserve side, scale and placement relative to waistband and knee. Lettering unreadable; do not invent a brand name."
+    },
+    {
+      "account": "Maya",
+      "status": "user_confirmed_reference",
+      "name": "Black textured fleece pants — listing and tag detail",
+      "library_file_id": "libfile_480b053ea73c819195bcfeeee07ef777",
+      "tag_closeup_library_file_id": "libfile_7aec2751ec2881918f991e79a3914602",
+      "visual_fidelity": "Use listing for white flat bow with two tails, alternating raised diamonds and cable columns, upper-thigh patch placement and loose hems. Top can vary."
     }
   ]
 }
