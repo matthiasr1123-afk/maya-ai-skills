@@ -3,6 +3,14 @@
 ## Non-negotiable objective
 One on-demand "Run Maya" command should eventually produce four **separate** accurate 9:16 photos from available approved references, each with an actual verified file, product-motion Gemini prompt. Do not claim end-to-end success until demonstrated. Never make collages, fake UI, or fake checkmark reports.
 
+
+## Final review before delivering a Maya batch
+
+- Review each final PNG at full size against its exact source. Check every visible limb from shoulder to hand, including sleeves, wrists and frame edges. Reject extra, disconnected or unintentionally cropped limbs. Check product color, texture and pattern, seams, tag size and placement, drawstrings, framing and the actual export dimensions.
+- For a zoom-out with two frames, use the same composition and pose in both. Derive the opener from the verified wide frame so the plaid, folds and background match through the reveal.
+- Read each Gemini prompt against the final PNG or frame pair. Check that the described movement stays within the available framing, keeps the product visible and matches the supplied frames. Fix any image or prompt failures and review the revised version before delivery.
+- Put each Gemini prompt in its own fenced `text` code block directly under its image or frame links so it has its own Copy button. Keep labels and instructions outside the code block.
+
 ## Reference acquisition
 List ChatGPT File Library at `/Maya + Cozy Product Reference Library`; use `docs/product-reference-manifest.json` as locator, refresh IDs, read the actual image with Files before generation. Only approved references may be used for posting; currently Cozy/Approved has zero files, so block Cozy production until approved assets exist. Library images do not automatically become image-generation references; verify that the generator actually receives image pixels. If it cannot, stop and report the limitation. Do not substitute text-only approximation and call it reference editing.
 
