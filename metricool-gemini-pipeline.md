@@ -35,3 +35,7 @@
 - Extended TikTok posts query to Sept 1–Oct 25: still no rows.
 - TikTok evolution query Oct 1–25 (TKEV01, TKEV02, TKEV07, TKEV12): returned a zero-valued row dated Oct 25. Do not extrapolate to the account's earlier activity.
 - Before calling analytics connected end-to-end, require at least one verifiable published video URL with metrics, then a successful GitHub write and readback.
+
+
+## Mandatory subject motion — December 4, 2026
+This supersedes all earlier camera-only, frozen-pose and still-character prompt instructions. Every Gemini video prompt must explicitly require visible, natural character movement beginning within the first second and continuing or recurring naturally throughout the clip, with no prolonged frozen pose. Camera movement alone never qualifies. Choose product-specific actions supported by the starting image: seated hand gliding over fabric and a slight leg reposition; mirror weight shift and waistband adjustment; dress gentle turn or skirt movement; jacket sleeve or zipper adjustment. Keep movements subtle, anatomically plausible and product-focused; preserve exact garment details and winning framing. Avoid exaggerated gestures. Before delivery reject any prompt lacking explicit subject action; after generation play the entire clip and hold or regenerate any clip that is effectively a still with camera motion. Apply to all future Run Maya batches and Gemini submissions; existing videos with genuine motion need not be remade. This is a quality gate, not a guarantee of platform compliance.
