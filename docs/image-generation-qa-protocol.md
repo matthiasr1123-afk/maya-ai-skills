@@ -1,5 +1,8 @@
 # Maya + Cozy image generation: QA protocol (2026-11-23)
 
+## December 6, 2026 · December posting decision
+The [December posting plan](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/docs/maya-december-posting-plan.md) governs Maya Finds posting and product priorities. Keep the Nov 30–Dec 6 experiment scheduled end; its realized groups and equal-age commerce are inconclusive. Dec 7–13 target seven only after verifying account health, exact eligible offers and fully reviewed unique videos. Use Las Vegas time. Six distinct Maya assets per Run Maya; Cozy discontinued. Prioritize attributed commission, sales and GMV, then age-matched views. Auto-edit stays paused. Preserve historical evidence and treat any prior contrary cadence or priorities as historical.
+
 ## Non-negotiable objective
 One on-demand "Run Maya" command produces six **separate** accurate 9:16 photos from available approved references, each with an actual verified file, product-motion Gemini prompt. Do not claim end-to-end success until demonstrated. Never make collages, fake UI, or fake checkmark reports.
 
@@ -12,7 +15,7 @@ One on-demand "Run Maya" command produces six **separate** accurate 9:16 photos 
 - Put each Gemini prompt in its own fenced `text` code block directly under its image or frame links so it has its own Copy button. Keep labels and instructions outside the code block.
 
 ## Reference acquisition
-List ChatGPT File Library at `/Maya + Cozy Product Reference Library`; use `docs/product-reference-manifest.json` as locator, refresh IDs, read the actual image with Files before generation. Only approved references may be used for posting; currently Cozy/Approved has zero files, so block Cozy production until approved assets exist. Library images do not automatically become image-generation references; verify that the generator actually receives image pixels. If it cannot, stop and report the limitation. Do not substitute text-only approximation and call it reference editing.
+List ChatGPT File Library at `/Maya + Cozy Product Reference Library`; use `docs/product-reference-manifest.json` as locator, refresh IDs, read the actual image with Files before generation. Only approved references may be used for posting; Cozy Collective is discontinued. All six creative slots are Maya only. Library images do not automatically become image-generation references; verify that the generator actually receives image pixels. If it cannot, stop and report the limitation. Do not substitute text-only approximation and call it reference editing.
 
 ## Locked product and camera contract: Maya black leopard-trim pants
 Source: `Maya/Approved/Black Leopard Trim Pants Set - Car Seat.jpeg`.
