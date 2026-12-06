@@ -105,3 +105,6 @@ This supersedes all earlier camera-only, frozen-pose and still-character prompt 
 
 ## December creative playback handoff
 Read the [December 6 competitor playback and Maya tests](maya-creative-brief.md#december-6-creative-playback-review) before each Run Maya. For each of the six Maya assets pair its verified source with a Gemini prompt specifying exact angle, opening physical action and how motion continues. Keep mirror/car controls and allocate one eligible standing-angle take and one eligible hook comparison when inventory supports it. Deliver optional caption and overlay directions separately for final editing, never baked into source images or required in the generated video. Keep 7–10 seconds as the default; use an 11–13-second comparison only when supported by the video workflow. Preserve the actual full-export review before approval.
+
+
+Use the [standing fit tests and edit delivery](maya-creative-brief.md#standing-fit-tests-and-edit-delivery) for the latest six-slot mix. Two distinct standing tests supersede the earlier single standing-test allocation when both are supported by eligible references. Keep text, caption and sound directions outside the image/Gemini generation.
