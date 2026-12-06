@@ -1,6 +1,6 @@
 # Maya Finds — Gemini Generation Learning Log
 
-Purpose: Keep durable, evidence-based lessons from reviewed Gemini UGC generations. Primary KPI is views/retention; product clicks and sales are secondary. Never claim a video was reviewed unless the actual output was inspected.
+Purpose: Keep durable, evidence-based lessons from reviewed Gemini UGC generations. For December Shop tests, rank attributed commission, items sold and GMV first. Use age-matched views and retention to diagnose creative performance. Never claim a video was reviewed unless the actual output was inspected.
 
 ## Review procedure
 1. Compare generated video with exact product reference and viral reference (if supplied).
