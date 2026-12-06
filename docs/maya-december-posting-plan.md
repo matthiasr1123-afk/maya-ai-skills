@@ -33,3 +33,7 @@ Same hoodie-and-jogger set: [Fredrick 11s](https://www.kalodata.com/video/detail
 ### Creative playback handoff
 
 Use the [Dec 6 playback review](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/docs/maya-creative-brief.md#december-6-creative-playback-review) to assign a control, one standing-angle test and one benefit/occasion/offer hook test within the existing posting and quality gates. Show the exact opening action, intended hook, approved SKU, placement and sound clearance in the daily checklist. No change to daily posting targets.
+
+### Production and editing defaults
+
+Apply the [standing fit tests and edit delivery](maya-creative-brief.md#standing-fit-tests-and-edit-delivery) to all Maya creation and editing. Each eligible six-creative run uses two distinct standing-angle tests and four comparison or product rotation slots. Pair every edited asset with its actual caption and exact verified audio recommendation or labeled reference with a silent fallback. Keep the seven-post pilot and existing eligibility gates. See the same handoff for the two priority apparel leads and two secondary leads.
