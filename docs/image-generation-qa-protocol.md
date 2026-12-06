@@ -1,7 +1,7 @@
 # Maya + Cozy image generation: QA protocol (2026-11-23)
 
 ## Non-negotiable objective
-One on-demand "Run Maya" command should eventually produce four **separate** accurate 9:16 photos from available approved references, each with an actual verified file, product-motion Gemini prompt. Do not claim end-to-end success until demonstrated. Never make collages, fake UI, or fake checkmark reports.
+One on-demand "Run Maya" command produces six **separate** accurate 9:16 photos from available approved references, each with an actual verified file, product-motion Gemini prompt. Do not claim end-to-end success until demonstrated. Never make collages, fake UI, or fake checkmark reports.
 
 
 ## Final review before delivering a Maya batch
@@ -83,11 +83,11 @@ Full batch BLOCKED: Cozy/Approved listed zero files, and Cozy/Needs Verification
 
 ## Current Run Maya allocation — November 23
 
-Fill four slots from whichever account has suitable approved references, including four Maya or four Cozy. Keep each asset assigned to its source account. An empty account folder does not block the other account. Prefer four distinct justified assets. Verify source bytes, visual fidelity, 9:16 PNGs, download paths, and individual image/prompt pairs.
+Fill six slots for Maya from suitable Maya-approved references. Keep the existing allocation for any separate Cozy workflow. Keep each asset assigned to its source account. An empty account folder does not block the other account. Prefer six distinct justified assets for Maya. Verify source bytes, visual fidelity, 9:16 PNGs, download paths, and individual image/prompt pairs.
 
 ## Creative variation for Run Maya
 
-For each four-image batch, keep at most one close reference match as a control. Give each remaining image one intentional change visible at phone-thumbnail size: swap a non-featured top, change the background or setting, or choose a different supported pose or camera angle. For a pants batch, a useful starting mix is one proven car shot, two distinct top swaps, and one standing fit check when the references support it. Select a different mix when the products call for it. Small shifts in feet, fabric folds, crop, drawstrings or print placement do not count as the planned change. Preserve every item included in the affiliate listing, including tops sold as part of a set. Preserve garment color, cut, seams, logos, print motifs and scale. Only reveal surfaces or printed regions supported by approved reference photos. For a partial view of a print, vary styling or background within the supported crop. Keep styling pieces out of the product claim. Record the intended change before editing. Compare each output to the actual reference at thumbnail size for visible variation and at full size for product accuracy. If either check fails, revise the edit or switch concepts before delivery. Keep the account allocation, file checks, and per-image prompt pairing in force.
+For each six-image Maya batch, keep at most one close reference match as a control. Give each remaining image one intentional change visible at phone-thumbnail size: swap a non-featured top, change the background or setting, or choose a different supported pose or camera angle. For a pants batch, a useful starting mix is one proven car shot, two distinct top swaps, and one standing fit check when the references support it. Select a different mix when the products call for it. Small shifts in feet, fabric folds, crop, drawstrings or print placement do not count as the planned change. Preserve every item included in the affiliate listing, including tops sold as part of a set. Preserve garment color, cut, seams, logos, print motifs and scale. Only reveal surfaces or printed regions supported by approved reference photos. For a partial view of a print, vary styling or background within the supported crop. Keep styling pieces out of the product claim. Record the intended change before editing. Compare each output to the actual reference at thumbnail size for visible variation and at full size for product accuracy. If either check fails, revise the edit or switch concepts before delivery. Keep the account allocation, file checks, and per-image prompt pairing in force.
 
 ## Current image delivery and video motion
 
