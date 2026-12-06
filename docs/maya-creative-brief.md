@@ -1,6 +1,9 @@
 # Maya creative brief
 Updated November 23, 2026. Applies to @maya._.finds.
 
+## December 6, 2026 · December posting decision
+The [December posting plan](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/docs/maya-december-posting-plan.md) governs Maya Finds posting and product priorities. Keep the Nov 30–Dec 6 experiment scheduled end; its realized groups and equal-age commerce are inconclusive. Dec 7–13 target seven only after verifying account health, exact eligible offers and fully reviewed unique videos. Use Las Vegas time. Six distinct Maya assets per Run Maya; Cozy discontinued. Prioritize attributed commission, sales and GMV, then age-matched views. Auto-edit stays paused. Preserve historical evidence and treat any prior contrary cadence or priorities as historical.
+
 ## Recent product views for Run Maya · November 30, 2026
 Metricool brand 7649128, rolling 14-day check. Latest post returned November 29. These are individual post view counts at lookup. Product descriptions below come from the captions. Check the approved reference and linked creative record before reproducing a garment or angle.
 
