@@ -29,3 +29,7 @@ Same hoodie-and-jogger set: [Fredrick 11s](https://www.kalodata.com/video/detail
 ### Seven-day sales check
 
 [KaloData US Video & Ad](https://www.kalodata.com/video), AI Yes and Womenswear & Underwear, Nov 29–Dec 5. Ranked video estimates only. @fredrick1133's 13-second Christmas lounge/two-piece clip earned $22.01K, 690 items and about 1.1M views during the week ($19.95 per 1,000 views), with no ad badge in the results. Its same clip returned $23.42K over 30 days on the creator detail. @user1495461715657's Christmas cardigan/cami/wide-leg pants set earned $18.56K on 597 items; @the.v.essentials's 11-second Halara two-piece denim clip earned $17.34K on 198 items with an ad badge. These substantiate seasonal sets as a test category without turning clip-level estimates into creator-wide totals. Extra named leads stay provisional until footage, format and account histories can be reviewed.
+
+### Creative playback handoff
+
+Use the [Dec 6 playback review](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/docs/maya-creative-brief.md#december-6-creative-playback-review) to assign a control, one standing-angle test and one benefit/occasion/offer hook test within the existing posting and quality gates. Show the exact opening action, intended hook, approved SKU, placement and sound clearance in the daily checklist. No change to daily posting targets.
