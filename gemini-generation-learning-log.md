@@ -235,7 +235,7 @@ User reported Gemini rejected the first close-up prompt with a real-people-in-si
 
 > Create an 8-second vertical product-detail video using the uploaded photo as a still image. Start on the burgundy plaid just above the curved seam where the ruffle begins. From the first frame, pan slowly along that seam from left to right, then ease back far enough to show the full width of the ruffle. Use one continuous camera move. Keep the original plaid lines, stitching, folds and lighting fixed throughout.
 
-Reuse for this dress close-up. Gemini acceptance confirmed by user. Render quality and post performance unreviewed.
+Historical acceptance confirmed by user; render quality and post performance unreviewed. RETIRED for new production: this camera-only still prompt conflicts with the December 4 mandatory subject-motion rule. Use truthful product-detail wording with immediate natural ruffle movement, release, small step and recurring weight shifts; preserve exact plaid, seam and lighting. December 9 revised prompt supplied after refusal; specific retry acceptance unverified. Do not repeatedly retry a safety refusal.
 
 ## 2026-11-25 — Vans fleece-lined shoe style reference
 - User confirmed the Maya shoe video is not a winner. The observed 882 Metricool views are a count, not a winner designation. Do not prioritize it as a proven Maya performer.
