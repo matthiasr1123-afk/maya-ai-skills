@@ -1,3 +1,7 @@
+## Active consumer handoff · December 8, 2026
+
+Run Maya and the manual editor read [the current production handoff](docs/maya-creative-brief.md) from main before applying historical lessons in this log. The distinct black leopard breakout [7715115421652782350](https://www.tiktok.com/@maya._.finds/video/7715115421652782350) displayed 346.6K native profile views on December 8. Test its tight seated framing with a clear first-second independent movement. Exact product ID and affiliate outcomes are unverified. Keep comparison audio and edits fixed and require full-clip QA. Auto-edit remains paused.
+
 # Maya Finds — Gemini Generation Learning Log
 
 Purpose: Keep durable, evidence-based lessons from reviewed Gemini UGC generations. For December Shop tests, rank attributed commission, items sold and GMV first. Use age-matched views and retention to diagnose creative performance. Never claim a video was reviewed unless the actual output was inspected.
