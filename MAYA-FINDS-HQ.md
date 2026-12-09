@@ -1,4 +1,8 @@
-> **Active Maya handoff:** Read [the current production section](docs/maya-creative-brief.md#current-production-handoff--december-8-2026-las-vegas) from main before product selection, Gemini prompts or manual editing. Use verified commerce first and label provisional views-based decisions. Older product priorities and source instructions are historical when they conflict. Metricool remains disconnected.
+> **Active Maya handoff:** Read [the current production section](docs/maya-creative-brief.md#current-production-handoff--december-8-2026-las-vegas) from main before product selection, Gemini prompts or manual editing. Use verified commerce first and label provisional views-based decisions. Older product priorities and source instructions are historical when they conflict. Metricool is restored; use timestamped Metrics and independent native TikTok evidence as documented in the handoff.
+
+## December 8 analytics restoration
+
+Metricool 7649128 returned 47 recent and 201 wider-window IDs. The refreshed snapshot preserves the earlier rows and native observations. Use the current creative brief for rankings and the six-concept allocation. TikTok Shop commerce attribution is unverified for the newer leopard breakout.
 
 ## Gemini generation handoff
 
