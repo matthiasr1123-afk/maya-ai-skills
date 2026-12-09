@@ -1,3 +1,5 @@
+> **December 8 source change:** The operating handoff is [the Maya creative brief](docs/maya-creative-brief.md). Use authorized native TikTok reads and the [native observations](data/maya-native-observations.json); preserve the old snapshot. Metricool steps below are historical and suspended. After owner restores access, verify brand 7649128 and @maya._.finds, retrieve a recent window with pagination plus exact pinned IDs and older breakouts, check publication timezone and metric timestamps, preserve prior history, and verify normalized ID merge, latest-first handoff and a no-generation downstream dry run before restoring routine use.
+
 # Metricool → GitHub → Gemini Learning Pipeline
 
 ## Status (2026-10-25)
