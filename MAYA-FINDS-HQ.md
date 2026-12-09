@@ -1,3 +1,7 @@
+## Gemini generation handoff
+
+Every Run Maya video follows the [Gemini browser workflow](gemini-prompt-engineer.md#gemini-browser-workflow). Start each clip in New Chat, use the normal composer with a 9:16 portrait image and matching prompt, and leave finished clips in Gemini for later download.
+
 ## December 6, 2026 · December posting decision
 The [December posting plan](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/docs/maya-december-posting-plan.md) governs Maya Finds posting and product priorities. Keep the Nov 30–Dec 6 experiment scheduled end; its realized groups and equal-age commerce are inconclusive. Dec 7–13 target seven only after verifying account health, exact eligible offers and fully reviewed unique videos. Use Las Vegas time. Six distinct Maya assets per Run Maya; Cozy discontinued. Prioritize attributed commission, sales and GMV, then age-matched views. Auto-edit stays paused. Preserve historical evidence and treat any prior contrary cadence or priorities as historical.
 
