@@ -1,3 +1,5 @@
+> **Active Maya handoff:** Read [the current production section](docs/maya-creative-brief.md#current-production-handoff--december-8-2026-las-vegas) from main before product selection, Gemini prompts or manual editing. Use verified commerce first and label provisional views-based decisions. Older product priorities and source instructions are historical when they conflict. Metricool remains disconnected.
+
 ## Gemini generation handoff
 
 Every Run Maya video follows the [Gemini browser workflow](gemini-prompt-engineer.md#gemini-browser-workflow). Start each clip in New Chat, use the normal composer with a 9:16 portrait image and matching prompt, and leave finished clips in Gemini for later download.
