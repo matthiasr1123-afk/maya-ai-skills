@@ -474,5 +474,17 @@
     "generation_transfer_verified": false,
     "remaining_required_uploads": 0,
     "status": "all_18_approved_products_covered_two_civilregime_exact_file_identity_unverified"
+  },
+  "next_run_priority": {
+    "date": "2026-12-10",
+    "timezone": "America/Los_Angeles",
+    "instruction": "Prioritize all five newly saved products in the next Run Maya six-image batch. Use exact saved references, winning car-seat and tight mirror angles, and existing QA. Sixth slot: proven eligible product; replace blocked products only with verified alternatives. Verify affiliate eligibility before publishing.",
+    "saved_names": [
+      "Maya — White Brown Stripe Quarter Zip Set",
+      "Maya — Black Plaid Patchwork Corduroy Pants",
+      "Maya — Luvamia Brown Black Checkerboard Pants",
+      "Maya — Mustard Triple Stripe Baggy Track Pants",
+      "Maya — Tanming Beige Contrast Stitch Pants"
+    ]
   }
 }
