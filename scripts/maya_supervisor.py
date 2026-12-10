@@ -23,9 +23,11 @@ GEMINI = re.compile(r"https://gemini\.google\.com/(?:u/\d+/)?app/([0-9a-f]+)\Z")
 RECORD_FIELDS = {
     "asset_id", "creative_record", "batch_id", "conversation_url", "conversation_aliases",
     "source_sha256", "source", "legacy", "prior_note", "reference", "image", "gemini",
-    "affiliate", "edit", "source_review", "final_review", "disposition", "drive",
+    "affiliate", "product", "edit", "source_review", "final_review", "disposition", "drive",
     "historic_export", "drive_attempt", "publishing", "authorization", "native",
 }
+CREATIVE_QA_VERSION = 1
+VISUAL_CHECKS = ("movement", "anatomy", "framing", "faceless", "garment_integrity")
 TERMINAL = {"held", "rejected", "browser_resolved", "verified_upload", "publish_eligible",
             "scheduled_verified"}
 
@@ -50,14 +52,17 @@ def timestamp(value):
     return when
 
 
-def accepted(review, digest, binding):
+def accepted(review, digest, binding, *, final=False):
+    checks = review.get("checks", {})
+    required = (*VISUAL_CHECKS, "edit") if final else VISUAL_CHECKS
     return (review.get("decision") == "pass" and review.get("sha256") == digest
             and review.get("binding") == binding and review.get("full_playback") is True
             and values(review, "reviewer", "checked_at", "evidence")
+            and all(checks.get(check) is True for check in required)
             and timestamp(review["checked_at"]))
 
 
-def lineage(record):
+def generation_lineage(record):
     reference = record.get("reference", {})
     image = record.get("image", {})
     gemini = record.get("gemini", {})
@@ -65,7 +70,7 @@ def lineage(record):
     if not (values(record, "creative_record", "batch_id")
             and values(reference, "name", "id", "variant", "evidence")
             and reference.get("approved") is True):
-        return "exact_reference_gate", "Bind the existing creative record and the inspected approved reference and exact variant."
+        return "generation_reference_gate", "Before new generation, bind the approved reference and exact variant to the creative record."
     if not (values(edit, "format", "evidence", "brief_revision")):
         return "edit_spec_gate", "Record the format, evidenced hook or clean comparison, and creative brief revision."
     if not (values(image, "id", "sha256", "checked_at", "evidence")
@@ -111,14 +116,25 @@ def verify_drive(receipt, folder_id, final, path):
     timestamp(receipt["checked_at"])
 
 
+def identified_product(record, *, exact=False):
+    for field in ("reference", "product"):
+        candidate = record.get(field, {})
+        if (values(candidate, "name", "variant", "evidence")
+                and (not exact or values(candidate, "affiliate_product_id", "affiliate_match_evidence"))):
+            return candidate
+    return None
+
+
 def publish(item, record, digest, final, drive):
     offer = record.get("affiliate", {})
     details = record.get("publishing", {})
     auth = record.get("authorization", {})
-    variant = record["reference"]["variant"]
+    product = identified_product(record, exact=True)
+    if not product or product["affiliate_product_id"] != offer.get("product_id"):
+        return set_stage(item, "verified_upload", "Verify the exact garment-to-listing match before scheduling.")
     native = record.get("native", {})
     observed = timestamp(native["checked_at"]) if native.get("checked_at") else now()
-    if not offer_ready(offer, variant, observed):
+    if not offer_ready(offer, product["variant"], observed):
         return set_stage(item, "verified_upload", "Verify the exact active affiliate offer for this variant.")
     if not (values(details, "caption", "sound_id", "sound_evidence", "target_at",
                    "disclosure_evidence", "native_reconciliation")
@@ -131,7 +147,7 @@ def publish(item, record, digest, final, drive):
         raise ValueError("Publishing target needs an explicit timezone")
     payload = {"asset_id": record["asset_id"], "source_sha256": digest,
                "final_sha256": final, "drive_id": drive["id"], "exact_offer": offer,
-               "product_reference": record["reference"],
+               "product_reference": product,
                "review_binding": item["final_review_binding"], **{key: details[key] for key in (
                    "account", "caption", "sound_id", "target_at", "ai_disclosure",
                    "affiliate_disclosure", "native_reconciliation", "sound_evidence", "disclosure_evidence")}}
@@ -159,8 +175,8 @@ def process(record, item, output, folder_id, commit):
     if (digest and disposition.get("status") == "held" and disposition.get("sha256") == digest
             and values(disposition, "evidence", "next_action")):
         return set_stage(item, "held", disposition["next_action"], hold_evidence=disposition["evidence"])
-    if record.get("historic_export") and record.get("drive"):
-        historical = record["historic_export"]
+    historical = record.get("historic_export") if record.get("drive") else None
+    if historical:
         final = historical["sha256"]
         local = Path(historical["path"]).expanduser()
         if not HASH.fullmatch(final) or sha256(local) != final:
@@ -169,8 +185,8 @@ def process(record, item, output, folder_id, commit):
             raise ValueError("Historical upload needs recorded source linkage")
         verify_drive(record["drive"], folder_id, final, local)
         item["drive"] = record["drive"]
-        if not path or lineage(record):
-            return set_stage(item, "legacy_upload", "Preserve prior upload. Reconcile product lineage and full QA before any publishing handoff.")
+        if not path:
+            return set_stage(item, "legacy_upload", "Preserve prior upload. Recover the original and record full creative QA before any publishing handoff.")
         if local.name != f"maya-{digest[:20]}.mp4":
             raise ValueError("Historical filename cannot be reconciled with this source")
         output = local.parent
@@ -181,8 +197,8 @@ def process(record, item, output, folder_id, commit):
         if record.get("source_sha256") or record.get("source"):
             return set_stage(item, "original_unavailable", "Restore access to the recorded original and verify its SHA-256.")
         if not record.get("legacy"):
-            gate = lineage(record)
-            if gate and gate[0] in {"exact_reference_gate", "edit_spec_gate"}:
+            gate = generation_lineage(record)
+            if gate and gate[0] in {"generation_reference_gate", "edit_spec_gate"}:
                 return set_stage(item, *gate)
             if not offer_ready(record.get("affiliate", {}), record["reference"]["variant"], now()):
                 return set_stage(item, "affiliate_preflight_gate", "Verify the exact active affiliate offer before a new generation.")
@@ -197,14 +213,22 @@ def process(record, item, output, folder_id, commit):
         return set_stage(item, "rejected", disposition["evidence"])
     if not inspection["portrait"]:
         return set_stage(item, "technical_hold", "Source framing is outside the supported portrait specification.")
-    gate = lineage(record)
-    if gate:
-        return set_stage(item, *gate)
-    binding = item["lineage_sha256"] = json_hash({key: record[key] for key in (
-        "asset_id", "creative_record", "batch_id", "reference", "image", "conversation_url", "gemini")})
+    product = identified_product(record)
+    item["product_identification"] = product or {"status": "unknown"}
+    item["reference_status"] = "recorded" if record.get("reference") else "unknown"
+    item["historical_inputs"] = {
+        "generated_image": "recorded" if record.get("image", {}).get("sha256") else "unknown",
+        "gemini_attachment": "recorded" if record.get("gemini", {}).get("attached_image_sha256") else "unknown",
+    }
+    binding = item["source_review_binding"] = json_hash({
+        "version": CREATIVE_QA_VERSION, "source_sha256": digest,
+    })
     review = record.get("source_review", {})
     if not accepted(review, digest, binding) or (inspection["freezes"] and not values(review, "freeze_resolution")):
-        return set_stage(item, "source_review_gate", "Play the full original against the exact reference and document motion, fidelity and any freeze flags.")
+        status = "legacy_upload" if historical else "source_review_gate"
+        return set_stage(item, status, "Review the entire original for recurring subject movement, anatomy, faceless framing, garment integrity and freeze flags.")
+    if not values(record.get("edit", {}), "format", "evidence", "brief_revision"):
+        return set_stage(item, "edit_spec_gate", "Record the documented format, hook or clean treatment and its evidence.")
     spec = edit_spec(record["edit"])
     if spec.get("hook_seconds", 0) >= inspection["seconds"]:
         raise ValueError("Hook would cover the entire source")
@@ -218,11 +242,11 @@ def process(record, item, output, folder_id, commit):
     print(f"{'Reused' if reused else 'Rendered'} {record['asset_id']}: {result['path']}")
     final = result["sha256"]
     final_binding = item["final_review_binding"] = json_hash({
-        "lineage": binding, "source_sha256": digest, "edit": spec,
+        "source_review": binding, "source_sha256": digest, "edit": spec,
     })
     review = record.get("final_review", {})
-    if not accepted(review, final, final_binding) or (result["screen"]["freezes"] and not values(review, "freeze_resolution")):
-        return set_stage(item, "final_review_gate", "Play the full export. Check fidelity, recurring movement, framing and the intended edit.")
+    if not accepted(review, final, final_binding, final=True) or (result["screen"]["freezes"] and not values(review, "freeze_resolution")):
+        return set_stage(item, "final_review_gate", "Review the full export for recurring movement, anatomy, faceless framing, garment integrity and the intended edit.")
     local = Path(result["path"])
     receipt = record.get("drive", {})
     handoff = {"asset_id": record["asset_id"], "source_sha256": digest, "sha256": final,

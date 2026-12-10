@@ -67,15 +67,26 @@ class ProductionTest(unittest.TestCase):
 
     def review(self, digest, binding):
         return {"decision": "pass", "sha256": digest, "binding": binding, "full_playback": True,
-                "reviewer": "fixture", "evidence": "synthetic evidence", "checked_at": supervisor.now().isoformat()}
+                "reviewer": "fixture", "evidence": "synthetic evidence", "checked_at": supervisor.now().isoformat(),
+                "checks": {name: True for name in (*supervisor.VISUAL_CHECKS, "edit")}}
 
-    def test_full_gate_flow_and_restart(self):
+    def test_unidentified_existing_footage_reaches_approved_and_restarts(self):
         shutil.copyfile(self.motion, self.sources / "gemini_generated_video_duplicate.mp4")
-        state, _ = self.invoke([self.lineage()])
+        record = self.lineage()
+        for field in ("reference", "image", "gemini", "conversation_url"):
+            del record[field]
+        state, _ = self.invoke([record])
         item = state["items"]["fixture"]
+        self.assertEqual({"status": "unknown"}, item["product_identification"])
+        self.assertEqual({"generated_image": "unknown", "gemini_attachment": "unknown"},
+                         item["historical_inputs"])
         self.assertEqual("source_review_gate", item["status"])
         self.assertEqual(2, len(item["paths"]))
-        patch = {"asset_id": "fixture", "source_review": self.review(self.digest, item["lineage_sha256"])}
+        patch = {"asset_id": "fixture", "source_review": self.review(self.digest, item["source_review_binding"])}
+        patch["source_review"]["checks"]["movement"] = False
+        state, _ = self.invoke([patch])
+        self.assertEqual("source_review_gate", state["items"]["fixture"]["status"])
+        patch["source_review"]["checks"]["movement"] = True
         state, _ = self.invoke([patch])
         item = state["items"]["fixture"]
         self.assertEqual("final_review_gate", item["status"])
@@ -89,6 +100,10 @@ class ProductionTest(unittest.TestCase):
         self.assertEqual(self.digest, editor.sha256(self.path))
         patch = {"asset_id": "fixture",
                  "final_review": self.review(result["sha256"], item["final_review_binding"])}
+        patch["final_review"]["full_playback"] = False
+        state, _ = self.invoke([patch])
+        self.assertEqual("final_review_gate", state["items"]["fixture"]["status"])
+        patch["final_review"]["full_playback"] = True
         state, _ = self.invoke([patch])
         self.assertEqual("drive_gate", state["items"]["fixture"]["status"])
         state, _ = self.invoke([{"asset_id": "fixture", "drive_attempt": {"evidence": "fixture"}}])
@@ -115,7 +130,14 @@ class ProductionTest(unittest.TestCase):
                      "availability_scope": "black", "add_to_showcase_status": "ALREADY_ADDED",
                      "evidence": {"observation": "fixture", "exact_product_id_confirmed": True,
                                   "account_identity_confirmed": True}}
+        product = {"name": "Fixture garment", "variant": "black", "evidence": "fixture identification",
+                   "affiliate_product_id": "123", "affiliate_match_evidence": "fixture exact match"}
         state, _ = self.invoke([{"asset_id": "fixture", "publishing": publishing, "affiliate": affiliate}])
+        self.assertNotIn("publishing_handoff", state["items"]["fixture"])
+        state, _ = self.invoke([{"asset_id": "fixture", "product": product,
+                                 "affiliate": {**affiliate, "variant": "blue"}}])
+        self.assertNotIn("publishing_handoff", state["items"]["fixture"])
+        state, _ = self.invoke([{"asset_id": "fixture", "affiliate": affiliate}])
         item = state["items"]["fixture"]
         self.assertEqual("verified_upload", item["status"])
         handoff = item["publishing_handoff"]["handoff_sha256"]
@@ -127,6 +149,19 @@ class ProductionTest(unittest.TestCase):
                   "state": "scheduled"}
         state, _ = self.invoke([{"asset_id": "fixture", "native": native}])
         self.assertEqual("scheduled_verified", state["items"]["fixture"]["status"])
+
+    def test_planned_generation_keeps_reference_and_lineage_gates(self):
+        record = self.lineage()
+        del record["source_sha256"]
+        del record["reference"]
+        state, _ = self.invoke([record])
+        self.assertEqual("generation_reference_gate", state["items"]["fixture"]["status"])
+        original = self.lineage()
+        original["image"]["input_reference_id"] = "wrong-reference"
+        self.assertEqual("image_gate", supervisor.generation_lineage(original)[0])
+        original = self.lineage()
+        original["gemini"]["attached_image_sha256"] = "b" * 64
+        self.assertEqual("gemini_gate", supervisor.generation_lineage(original)[0])
 
     def test_editor_continues_after_failure_and_checks_existing_export(self):
         output = self.root / "exports"
