@@ -1,0 +1,12 @@
+# Maya local batch editor
+
+Run from the repository on the Mac with FFmpeg Full, FFprobe and Python 3. Use a JSON array with one object per visually reviewed source. Each object needs `source`, full `sha256`, and a short product-specific `hook`. Optional fields are `style` (standard or seasonal), `hook_y` (vertical fraction, default 0.18), and `hook_seconds` (default 2). List only sources that have passed the motion, anatomy, framing and exact reference checks.
+
+```sh
+shasum -a 256 /path/to/source.mp4
+python3 scripts/maya_batch_edit.py /path/to/manifest.json /path/to/review-exports
+```
+
+Inspect an initial export at full size. The default treatment is a single centered white Arial Bold line early in the clip. Seasonal uses Georgia. Move the hook clear of product details and TikTok controls. The render retains source timing and framing, creates a silent H.264 MP4 and preserves the original separately. Inspect every export through the end. A stable filename based on source hash prevents overwriting existing exports. Use a separate review directory when revising an edit.
+
+After approval, reconcile the source hash and final asset against Approved and existing posts. Record the exact product, caption, disclosure and sound status in the existing creative records. Upload only verified edits and confirm the Drive result by readback. Verify the SKU and commercial sound separately before scheduling.
