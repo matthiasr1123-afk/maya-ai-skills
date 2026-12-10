@@ -370,11 +370,81 @@
         "saved_asset_id": "file_00000000b28081fdb262c41c53a605a6",
         "source_inspected": true
       }
+    },
+    {
+      "account": "Maya",
+      "name": "White Brown Stripe Quarter Zip Set",
+      "status": "user_confirmed_reference",
+      "generation_ready": "saved_reference_available_generation_not_tested",
+      "affiliate_evidence": "Not verified",
+      "saved_reference_migration": {
+        "status": "saved_verified",
+        "saved_name": "Maya — White Brown Stripe Quarter Zip Set",
+        "saved_asset_id": "file_00000000c0a881fda774fd983ec327d7",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Black Plaid Patchwork Corduroy Pants",
+      "status": "user_confirmed_reference",
+      "generation_ready": "saved_reference_available_generation_not_tested",
+      "affiliate_evidence": "Not verified",
+      "saved_reference_migration": {
+        "status": "saved_verified",
+        "saved_name": "Maya — Black Plaid Patchwork Corduroy Pants",
+        "saved_asset_id": "file_0000000094e881fd8effdaa63d0e905a",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Luvamia Brown Black Checkerboard Pants",
+      "status": "user_confirmed_reference",
+      "generation_ready": "saved_reference_available_generation_not_tested",
+      "affiliate_evidence": "Attached screenshot shows $5.07 per sale; current eligibility unverified",
+      "saved_reference_migration": {
+        "status": "saved_verified",
+        "saved_name": "Maya — Luvamia Brown Black Checkerboard Pants",
+        "saved_asset_id": "file_000000009b1881fd9d064c2b0bda3293",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Mustard Triple Stripe Baggy Track Pants",
+      "status": "user_confirmed_reference",
+      "generation_ready": "saved_reference_available_generation_not_tested",
+      "affiliate_evidence": "Not verified",
+      "saved_reference_migration": {
+        "status": "saved_verified",
+        "saved_name": "Maya — Mustard Triple Stripe Baggy Track Pants",
+        "saved_asset_id": "file_00000000be488212a62d9ac66769d29b",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Tanming Beige Contrast Stitch Pants",
+      "status": "user_confirmed_reference",
+      "generation_ready": "saved_reference_available_generation_not_tested",
+      "affiliate_evidence": "Attached screenshot shows $2.66 per sale and 10% commission; current eligibility unverified",
+      "saved_reference_migration": {
+        "status": "saved_verified",
+        "saved_name": "Maya — Tanming Beige Contrast Stitch Pants",
+        "saved_asset_id": "file_00000000574481fd8538a3fff781ab84",
+        "source_inspected": true
+      }
     }
   ],
   "saved_reference_migration": {
     "date": "2026-12-09",
     "verified_existing_names": [
+      "Maya — Tanming Beige Contrast Stitch Pants",
+      "Maya — Mustard Triple Stripe Baggy Track Pants",
+      "Maya — Luvamia Brown Black Checkerboard Pants",
+      "Maya — Black Plaid Patchwork Corduroy Pants",
+      "Maya — White Brown Stripe Quarter Zip Set",
       "Maya — Dark Leopard Fitted Matching Set",
       "Maya — Black Textured Fleece Pants",
       "Maya — Leopard Print Hoodie and Wide Leg Pants Set",
@@ -397,7 +467,7 @@
       "Civilregime Pink Yoga Set — Back",
       "Civilregime Pink Yoga Set — Front"
     ],
-    "new_saved_count": 18,
+    "new_saved_count": 23,
     "originals_inspected": 18,
     "attempts_rejected": 16,
     "error": "Choose an available image uploaded by this user in this conversation.",
