@@ -21,9 +21,11 @@
       "generation_ready": "requires_visual_inspection",
       "saved_reference_migration": {
         "source_inspected": true,
-        "exact_original_saved": false,
+        "exact_original_saved": true,
         "proposed_name": "Maya — Light Blue Ruffle Mini Dress",
-        "status": "blocked_requires_user_attachment"
+        "status": "saved_verified",
+        "saved_name": "Maya — Light Blue Ruffle Mini Dress",
+        "saved_asset_id": "file_00000000b5c08212803f9bd4ed390917"
       }
     },
     {
@@ -51,9 +53,11 @@
       "generation_ready": "requires_visual_inspection",
       "saved_reference_migration": {
         "source_inspected": true,
-        "exact_original_saved": false,
+        "exact_original_saved": true,
         "proposed_name": "Maya — White Ski Print Lounge Pants",
-        "status": "blocked_requires_user_attachment"
+        "status": "saved_verified",
+        "saved_name": "Maya — White Ski Print Lounge Pants",
+        "saved_asset_id": "file_0000000018248212a533690918b83c51"
       }
     },
     {
@@ -81,9 +85,11 @@
       "generation_ready": "requires_visual_inspection",
       "saved_reference_migration": {
         "source_inspected": true,
-        "exact_original_saved": false,
+        "exact_original_saved": true,
         "proposed_name": "Maya — Black Dotted Wide Leg Jeans",
-        "status": "blocked_requires_user_attachment"
+        "status": "saved_verified",
+        "saved_name": "Maya — Black Dotted Wide Leg Jeans",
+        "saved_asset_id": "file_0000000007408212b5097c082fdd8367"
       }
     },
     {
@@ -141,9 +147,11 @@
       "generation_ready": "requires_visual_inspection",
       "saved_reference_migration": {
         "source_inspected": true,
-        "exact_original_saved": false,
+        "exact_original_saved": true,
         "proposed_name": "Maya — Burgundy Floral Velvet Mermaid Skirt",
-        "status": "blocked_requires_user_attachment"
+        "status": "saved_verified",
+        "saved_name": "Maya — Burgundy Floral Velvet Mermaid Skirt",
+        "saved_asset_id": "file_00000000399c8212ad580d7062ceb4ad"
       }
     },
     {
@@ -156,10 +164,12 @@
       "generation_ready": "requires_visual_inspection",
       "saved_reference_migration": {
         "source_inspected": true,
-        "exact_original_saved": false,
+        "exact_original_saved": true,
         "proposed_name": "Maya — Taupe Ribbed Flare Pants — Original Car Seat",
-        "status": "blocked_requires_user_attachment",
-        "existing_related_saved_name": "Maya — Taupe Ribbed Flare Pants"
+        "status": "saved_verified",
+        "existing_related_saved_name": "Maya — Taupe Ribbed Flare Pants",
+        "saved_name": "Maya — Taupe Ribbed Flare Pants — Original Car Seat",
+        "saved_asset_id": "file_00000000bc708212920ec209025d8a1e"
       }
     },
     {
@@ -172,9 +182,11 @@
       "generation_ready": "requires_visual_inspection",
       "saved_reference_migration": {
         "source_inspected": true,
-        "exact_original_saved": false,
+        "exact_original_saved": true,
         "proposed_name": "Maya — Burgundy Polka Dot Two Piece",
-        "status": "blocked_requires_user_attachment"
+        "status": "saved_verified",
+        "saved_name": "Maya — Burgundy Polka Dot Two Piece",
+        "saved_asset_id": "file_00000000da1481fd84cc2fa96c90d6f7"
       }
     },
     {
@@ -238,8 +250,9 @@
         "source_inspected": true,
         "exact_original_saved": false,
         "proposed_name": "Maya — Civilregime Pink Set — Original Back",
-        "status": "existing_product_reference_retained_exact_file_identity_unverified",
-        "existing_related_saved_name": "Civilregime Pink Yoga Set — Back"
+        "status": "existing_equivalent_retained_reuploaded_visual_match",
+        "existing_related_saved_name": "Civilregime Pink Yoga Set — Back",
+        "saved_name": "Civilregime Pink Yoga Set — Back"
       }
     },
     {
@@ -267,9 +280,11 @@
       "generation_ready": "requires_visual_inspection",
       "saved_reference_migration": {
         "source_inspected": true,
-        "exact_original_saved": false,
+        "exact_original_saved": true,
         "proposed_name": "Maya — Noely Palazzo Pants",
-        "status": "blocked_requires_user_attachment"
+        "status": "saved_verified",
+        "saved_name": "Maya — Noely Palazzo Pants",
+        "saved_asset_id": "file_000000006d4481fdb5683c695d419103"
       }
     },
     {
@@ -282,9 +297,11 @@
       "generation_ready": "requires_visual_inspection",
       "saved_reference_migration": {
         "source_inspected": true,
-        "exact_original_saved": false,
+        "exact_original_saved": true,
         "proposed_name": "Maya — Cozy Season Leopard Hooded Set",
-        "status": "blocked_requires_user_attachment"
+        "status": "saved_verified",
+        "saved_name": "Maya — Cozy Season Leopard Hooded Set",
+        "saved_asset_id": "file_00000000b6a481fd8b3ae60aeb601337"
       }
     },
     {
@@ -297,9 +314,11 @@
       "generation_ready": "requires_visual_inspection",
       "saved_reference_migration": {
         "source_inspected": true,
-        "exact_original_saved": false,
+        "exact_original_saved": true,
         "proposed_name": "Maya — Aria Bootcut Jeans",
-        "status": "blocked_requires_user_attachment"
+        "status": "saved_verified",
+        "saved_name": "Maya — Aria Bootcut Jeans",
+        "saved_asset_id": "file_00000000bd8c81fdaf710552de5f2c00"
       }
     },
     {
@@ -321,11 +340,20 @@
   "saved_reference_migration": {
     "date": "2026-12-09",
     "verified_existing_names": [
+      "Maya — Burgundy Polka Dot Two Piece",
+      "Maya — Burgundy Floral Velvet Mermaid Skirt",
+      "Maya — Black Dotted Wide Leg Jeans",
+      "Maya — Cozy Season Leopard Hooded Set",
+      "Maya — Light Blue Ruffle Mini Dress",
+      "Maya — Noely Palazzo Pants",
+      "Maya — Taupe Ribbed Flare Pants — Original Car Seat",
+      "Maya — White Ski Print Lounge Pants",
+      "Maya — Aria Bootcut Jeans",
       "Maya — Taupe Ribbed Flare Pants",
-      "Civilregime Pink Yoga Set — Front",
-      "Civilregime Pink Yoga Set — Back"
+      "Civilregime Pink Yoga Set — Back",
+      "Civilregime Pink Yoga Set — Front"
     ],
-    "new_saved_count": 0,
+    "new_saved_count": 9,
     "originals_inspected": 18,
     "attempts_rejected": 16,
     "error": "Choose an available image uploaded by this user in this conversation.",
