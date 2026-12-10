@@ -1,67 +1,225 @@
 #!/usr/bin/env python3
 """Render explicitly reviewed Maya assets from a JSON manifest."""
 import argparse
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
+import math
+import os
 from pathlib import Path
+import re
 import subprocess
+import sys
 import tempfile
 
 FFMPEG = "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
 FFPROBE = "/opt/homebrew/opt/ffmpeg-full/bin/ffprobe"
+FONT_DIR = Path("/System/Library/Fonts/Supplemental")
 FONTS = {"standard": "Arial Bold.ttf", "seasonal": "Georgia.ttf"}
+RENDER_VERSION = 2
+SCREEN_VERSION = 1
+
+
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+@contextmanager
+def lock(path):
+    with path.open("a") as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def sync_dir(path):
+    descriptor = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def write_json(path, value):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     delete=False) as stream:
+        temp = Path(stream.name)
+        try:
+            json.dump(value, stream, indent=2, sort_keys=True, allow_nan=False)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+            os.replace(temp, path)
+            sync_dir(path.parent)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+def run_command(command, **kwargs):
+    result = subprocess.run(command, capture_output=True, text=True, timeout=180, **kwargs)
+    if result.returncode:
+        errors = result.stderr.strip().splitlines()
+        raise ValueError(f"{Path(command[0]).name} exited {result.returncode}: "
+                         + (" | ".join(errors[-4:])[:600] or "no diagnostic"))
+    return result
+
+
+def metadata(path):
+    return json.loads(run_command([
+        FFPROBE, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)
+    ]).stdout)
 
 
 def probe(path):
-    data = subprocess.check_output([
-        FFPROBE, "-v", "error", "-show_streams", "-of", "json", str(path)
+    return metadata(path)["streams"]
+
+
+def video_stream(data):
+    video = next((s for s in data["streams"] if s["codec_type"] == "video"), None)
+    if not video or video.get("disposition", {}).get("attached_pic"):
+        raise ValueError("No playable video stream")
+    return video
+
+
+def portrait(video):
+    return (0.54 <= video["width"] / video["height"] <= 0.59
+            and video.get("sample_aspect_ratio", "1:1") in {"1:1", "N/A"}
+            and not any(side.get("rotation", 0) for side in video.get("side_data_list", []))
+            and not video.get("tags", {}).get("rotate"))
+
+
+def duration(data, video):
+    seconds = float(video.get("duration", data["format"].get("duration", 0)))
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise ValueError("Invalid video duration")
+    return seconds
+
+
+def screen(path, data=None):
+    """Decode the full video and flag near-static frames. Visual QC is separate."""
+    data = metadata(path) if data is None else data
+    video = video_stream(data)
+    seconds = duration(data, video)
+    result = run_command([
+        FFMPEG, "-nostdin", "-hide_banner", "-v", "info", "-xerror",
+        "-progress", "pipe:1", "-nostats", "-i", str(path), "-map", "0:v:0",
+        "-vf", "freezedetect=n=-60dB:d=0.5", "-an", "-f", "null", "-"
     ])
-    return json.loads(data)["streams"]
+    frames = re.findall(r"^frame=(\d+)$", result.stdout, re.MULTILINE)
+    if not frames or int(frames[-1]) < 2 or "progress=end" not in result.stdout:
+        raise ValueError("Full decode did not produce a playable timeline")
+    count = int(frames[-1])
+    if video.get("nb_frames", "N/A") != "N/A" and count != int(video["nb_frames"]):
+        raise ValueError("Decoded frame count differs from container")
+    freezes = []
+    for event, time in re.findall(r"lavfi\.freezedetect\.freeze_(start|end): ([\d.e+-]+)",
+                                  result.stderr):
+        if event == "start":
+            freezes.append([float(time), round(seconds, 4)])
+        elif freezes:
+            freezes[-1][1] = float(time)
+    return {"portrait": portrait(video), "seconds": round(seconds, 6), "frames": count,
+            "freezes": freezes, "version": SCREEN_VERSION}
 
 
-def render(item, output_dir):
-    source = Path(item["source"]).expanduser().resolve(strict=True)
-    digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    if item["sha256"] != digest:
-        raise ValueError(f"Source hash changed: {source}")
-    video = next(stream for stream in probe(source) if stream["codec_type"] == "video")
-    if not 0.54 <= video["width"] / video["height"] <= 0.59:
-        raise ValueError(f"Expected portrait footage: {source}")
-    hook = item["hook"].strip()
-    if not hook or len(hook) > 32 or len(hook.splitlines()) != 1:
+def edit_spec(item):
+    style = item.get("style", "standard")
+    hook = item.get("hook", "").strip()
+    if style == "clean":
+        if hook or "hook_y" in item or "hook_seconds" in item:
+            raise ValueError("Clean takes cannot specify an overlay")
+        return {"version": RENDER_VERSION, "style": style}
+    if style not in FONTS:
+        raise ValueError("Choose standard, seasonal or clean")
+    if not hook or len(hook) > 32 or len(hook.splitlines()) != 1 or "\x00" in hook:
         raise ValueError("Use one short hook of at most 32 characters")
     height = float(item.get("hook_y", 0.18))
-    duration = float(item.get("hook_seconds", 2.0))
-    if not 0.12 <= height <= 0.68 or not 1 <= duration <= 3:
+    seconds = float(item.get("hook_seconds", 2.0))
+    if not 0.12 <= height <= 0.68 or not 1 <= seconds <= 3:
         raise ValueError("Hook placement or timing out of range")
-    destination = output_dir / f"maya-{digest[:20]}.mp4"
-    if destination.exists():
-        if any(s["codec_type"] == "audio" for s in probe(destination)):
-            raise ValueError(f"Unexpected audio: {destination}")
-        print(f"Existing export: {destination}")
-        return
-    font = FONTS[item.get("style", "standard")]
-    with tempfile.TemporaryDirectory(dir=output_dir) as directory:
-        temp = Path(directory)
-        (temp / "hook.txt").write_text(hook, encoding="utf-8")
+    return {"version": RENDER_VERSION, "hook": hook, "style": style, "hook_y": height,
+            "hook_seconds": seconds, "font_sha256": sha256(FONT_DIR / FONTS[style])}
+
+
+def encode(source, spec, staged):
+    command = [FFMPEG, "-nostdin", "-v", "error", "-xerror", "-i", str(source),
+               "-map", "0:v:0", "-map_metadata", "0"]
+    if spec["style"] != "clean":
+        (staged.parent / "hook.txt").write_text(spec["hook"], encoding="utf-8")
+        font = FONT_DIR / FONTS[spec["style"]]
         filters = (
-            f"drawtext=fontfile=/System/Library/Fonts/Supplemental/{font}:"
+            f"drawtext=fontfile={font}:"
             "textfile=hook.txt:expansion=none:fontcolor=white:fontsize=w*0.047:"
-            f"borderw=2:bordercolor=black@0.85:x=(w-tw)/2:y=h*{height}:"
-            f"enable='lt(t,{duration})'"
+            f"borderw=2:bordercolor=black@0.85:x=(w-tw)/2:y=h*{spec['hook_y']}:"
+            f"enable='lt(t,{spec['hook_seconds']})'"
         )
-        staged = temp / "export.mp4"
-        subprocess.run([
-            FFMPEG, "-nostdin", "-v", "error", "-i", str(source),
-            "-map", "0:v:0", "-map_metadata", "0", "-vf", filters, "-an",
-            "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
-            "-movflags", "+faststart", str(staged)
-        ], cwd=temp, check=True)
-        streams = probe(staged)
-        if len(streams) != 1 or streams[0]["codec_name"] != "h264":
-            raise ValueError("Expected a silent H.264 export")
-        destination.hardlink_to(staged)
-    print(f"Rendered: {destination}")
+        command.extend(["-vf", filters])
+    command += ["-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
+                "-movflags", "+faststart", str(staged)]
+    run_command(command, cwd=staged.parent)
+
+
+def validate_export(path, source_video, source_screen):
+    data = metadata(path)
+    video = video_stream(data)
+    if (len(data["streams"]) != 1 or video["codec_name"] != "h264"
+            or video.get("pix_fmt") != "yuv420p" or not portrait(video)
+            or "mp4" not in data["format"]["format_name"].split(",")
+            or any(video[key] != source_video[key] for key in ("width", "height"))):
+        raise ValueError("Expected a silent H.264 MP4 with source framing")
+    inspection = screen(path, data)
+    if (inspection["frames"] != source_screen["frames"]
+            or abs(inspection["seconds"] - source_screen["seconds"]) > 0.04):
+        raise ValueError("Export does not preserve the source timeline")
+    return inspection
+
+
+def render(item, output_dir, source_screen=None):
+    source = Path(item["source"]).expanduser().resolve(strict=True)
+    digest = sha256(source)
+    if item["sha256"] != digest:
+        raise ValueError(f"Source hash changed: {source}")
+    source_video = video_stream(metadata(source))
+    if not portrait(source_video):
+        raise ValueError(f"Expected portrait footage: {source}")
+    if source_screen is None:
+        source_screen = screen(source)
+    spec = edit_spec(item)
+    destination = output_dir / f"maya-{digest[:20]}.mp4"
+    receipt = destination.with_suffix(".render.json")
+    expected = {"source_sha256": digest, "edit": spec}
+    with lock(destination.with_suffix(".lock")):
+        if destination.is_symlink() or receipt.is_symlink() or destination == source:
+            raise ValueError("Unsafe export or receipt path")
+        if destination.exists() and receipt.exists():
+            recorded = json.loads(receipt.read_text())
+            if any(recorded.get(key) != value for key, value in expected.items()):
+                raise ValueError("Existing export has a different edit specification")
+            if sha256(destination) != recorded["sha256"]:
+                raise ValueError("Existing export hash does not match its render receipt")
+            if recorded["screen"].get("version") != SCREEN_VERSION:
+                recorded["screen"] = validate_export(destination, source_video, source_screen)
+                write_json(receipt, recorded)
+            return {"path": str(destination), **recorded, "reused": True}
+        with tempfile.TemporaryDirectory(prefix=".render-", dir=output_dir) as directory:
+            staged = Path(directory) / "export.mp4"
+            encode(source, spec, staged)
+            final_hash = sha256(staged)
+            existing = destination.exists()
+            if existing and sha256(destination) != final_hash:
+                raise ValueError("Unreceipted export differs from the intended render")
+            inspection = validate_export(staged, source_video, source_screen)
+            if sha256(source) != digest:
+                raise ValueError("Source changed during rendering")
+            if not existing:
+                with staged.open("rb") as stream:
+                    os.fsync(stream.fileno())
+                destination.hardlink_to(staged)
+                sync_dir(output_dir)
+            recorded = {**expected, "sha256": final_hash, "screen": inspection}
+            write_json(receipt, recorded)
+            return {"path": str(destination), **recorded, "reused": existing}
 
 
 def main():
@@ -69,10 +227,19 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("output_dir", type=Path)
     options = parser.parse_args()
-    options.output_dir.mkdir(parents=True, exist_ok=True)
-    for item in json.loads(options.manifest.read_text()):
-        render(item, options.output_dir.resolve())
+    output = options.output_dir.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    failed = False
+    for index, item in enumerate(json.loads(options.manifest.read_text()), 1):
+        try:
+            result = render(item, output)
+            action = "Existing export" if result["reused"] else "Rendered"
+            print(f"{action}: {result['path']}")
+        except (KeyError, ValueError, OSError, TypeError, subprocess.SubprocessError) as error:
+            failed = True
+            print(f"Item {index}: {error}", file=sys.stderr)
+    return int(failed)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

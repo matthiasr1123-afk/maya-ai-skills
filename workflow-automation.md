@@ -17,7 +17,7 @@ Organize product shortlist -> reference analysis -> prompt -> generation -> QC -
 
 ## December 10 — supervised production queue (mandatory for download/edit runs)
 
-The supervisor owns the entire requested inventory, not a fixed six-video sample. Do not report COMPLETE while eligible work remains. This is an operating contract, not evidence that an unattended executable orchestrator exists.
+The supervisor owns the entire requested inventory, not a fixed six-video sample. Do not report COMPLETE while eligible work remains. Use the [local production supervisor](docs/maya-production-supervisor.md) for inventory, checkpointing, screening and qualified renders. Keep the documented browser, visual review and delivery gates in the existing tools.
 
 - Single active run owner: reconcile any in-flight Work run before starting another; do not race downloads, renders, uploads or scheduling.
 - Load the latest checkpoint once. Historical boundary for the current recovery: https://gemini.google.com/u/1/app/9e7338de09f81b3b inclusive. Existing checkpoint: https://docs.google.com/document/d/1bPHUCAU7LUxV5Mnxrcj93cGj2AYZHLaP/edit. Preserve newer checkpoints if present.
