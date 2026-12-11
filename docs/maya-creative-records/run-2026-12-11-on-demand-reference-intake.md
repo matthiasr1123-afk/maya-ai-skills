@@ -69,3 +69,16 @@ Use the attached image as the exact first frame. Make an 8-second, full-bleed ve
 ```text
 Use the attached image as the exact first frame. Make an 8-second, full-bleed vertical 9:16 realistic iPhone outfit video. Keep the straight-on entryway framing. Within the first second, she gently shifts her weight to her right, with a slight bend in the opposite knee. Ease back toward center and settle, with both wide legs swaying subtly through the final seconds. Keep her arms loose and away from the waist, and the flats planted. Preserve the chocolate-brown color, single center button, smooth waistband, clean front and long wide hems. Keep the sweater, both hems and both pointed flats in frame. Keep the face out of frame. Preserve the original styling, light, background, camera position and crop. Natural fabric physics. Silent with no captions, graphics, watermark or UI.
 ```
+
+## December 11 background revisions
+
+Owner requested more visually engaging scenes. Inspected the saved dark leopard and taupe car references and the burgundy plaid bedroom mirror frame. The new scenes adapt their subject scale and setting cues. The background choices have no measured performance yet. These are the preferred stills for this batch. The earlier prompts remain tied to the earlier stills. The white quarter-zip is now seated, and the mustard and Noely mirror shots use a phone-holding pose.
+
+- [White-Quarter-Zip-Cognac-Car.png](https://chatgpt.com/library?file_id=libfile_730605f580648191a14923eedb12ed42&account_id=personal). Cognac car upholstery, rainy brick storefront, seated crop. Retry kept both cuff edges and shoes visible.
+- [Corduroy-Pants-Bedroom-Mirror.png](https://chatgpt.com/library?file_id=libfile_79638891cfa88191b38213e6e32c7ba8&account_id=personal). Bedroom mirror with shutter light, walnut dresser and burgundy rug. All three asymmetric plaid accents remain visible.
+- [Checkerboard-Pants-Blue-Cloth-Car.png](https://chatgpt.com/library?file_id=libfile_ca53d0d9b5ac8191850379eef099c661&account_id=personal). Slate-blue woven car seat and diagonal afternoon light. Checker scale, centered button and hems remain visible.
+- [Mustard-Track-Pants-Sunlit-Loft.png](https://chatgpt.com/library?file_id=libfile_99b5ed32cdbc8191b40a95d15e344908&account_id=personal). Sunlit industrial mirror, brick and window-grid shadows. Three continuous stripes per leg, knee folds and toggles remain visible.
+- [Tanming-Pants-Green-Kitchen.png](https://chatgpt.com/library?file_id=libfile_0965e072f9008191a3317c395e4dc653&account_id=personal). Green vintage kitchen and dark tiles. Flat ties, contrast stitching and pocket panels remain visible.
+- [Noely-Palazzo-Pants-Teal-Foyer.png](https://chatgpt.com/library?file_id=libfile_6699b3850bfc8191b4ac9374e1730555&account_id=personal). Teal foyer and brass mirror with checker stone floor. Clean single-button front and long hems remain visible.
+
+All six separate PNGs were checked against the seller references and verified at 936 × 1664. No videos generated or published.
