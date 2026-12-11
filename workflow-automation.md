@@ -87,3 +87,9 @@ In Studio, set the affiliate anchor by exact ID; put commission disclosure first
 ### Owner music preference — December 10
 
 For Run Maya Auto-Schedule, prefer Maya's existing saved native TikTok commercial sounds, selecting the best fit for each clip and using verified historical performance where available. Owner states the saved collection is commercial music. Confirm the selected sound is currently available for commercial use on the signed-in account and verify separate ad-use scope when applicable. Record sound ID and evidence in the existing queue. This supersedes silence as the default pilot preference; silence is a fallback only when no suitable cleared saved sound is available. Reconcile the staged pilot before changing its audio or submitting; do not duplicate drafts or posts. No additional spending or schedule changes.
+
+### Native scheduling pilot outcome
+
+The owner confirmed current commercial use for Maya's saved sounds and separately confirmed acceptance of TikTok's submission terms for the pilot. Add the exact saved track through Studio Favorites, save, then reopen the timeline to verify persistence even when the parent preview still says Original sound. The pilot used this verified native timeline check.
+
+The one native submission produced a post ID and initially reported Processing. Studio then showed Failed to publish. The information icon gave a generic error and Retry did not show a future slot or confirm whether it preserves scheduling. Zero posts were confirmed scheduled. Keep the failed ID in the private queue, avoid a blind retry, and require another explicitly future-dated pilot and a successful native readback before bulk scheduling.
