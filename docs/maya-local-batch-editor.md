@@ -2,9 +2,9 @@
 
 ## Run Maya Auto-Edit
 
-Check the [current creative brief](maya-creative-brief.md#mandatory-auto-edit-hook-and-caption--december-11-2026), the [production supervisor checkpoint](maya-production-supervisor.md) and the Master Posting Queue. Verify the template against the exact review exports and record the owner's decision. While approval is pending, limit work to the two existing tests. Reuse their verified render and Drive receipt when available. Keep review assets in the Auto-Edit Review tab and folder until approved.
+Check the [current creative brief](maya-creative-brief.md#mandatory-auto-edit-hook-and-caption--december-11-2026), the [production supervisor checkpoint](maya-production-supervisor.md) and the Master Posting Queue. The owner approved both exact December 11 test exports. Use the outlined and serif profiles for future edits. The approval is recorded in the Master Posting Queue’s Auto-Edit Review tab. The test assets remain in their review folder.
 
-After template approval, process only unfinished footage. Reconcile local and Drive source and export SHA-256 hashes, prior receipts and scheduler reservations before downloading or rendering. Exclude assets in use by the scheduler. Batch eligible local work first and preserve raw and existing Approved files.
+Process only unfinished footage. Reconcile local and Drive source and export SHA-256 hashes, prior receipts and scheduler reservations before downloading or rendering. Exclude assets in use by the scheduler. Batch eligible local work first and preserve raw and existing Approved files.
 
 1. Use the creative brief's `serif` or `outlined` profile. Write two short product-specific lines and display the hook from the first through the last frame. Inspect the hook at full size over the actual garment.
 2. Keep the best natural movement and cut glitches and unnecessary static endings. Target 5–6 seconds at normal speed where appropriate. Record the reason for a different duration. Keep the established runtime for a hook-only review unless the review calls for a new cut.
@@ -15,7 +15,7 @@ After template approval, process only unfinished footage. Reconcile local and Dr
 
 Use the Mac's existing FFmpeg Full, FFprobe and Python 3. For the December 11 review renderer, the manifest is a JSON array. Each entry binds `source` and full `sha256` to `style` (`serif` or `outlined`), `hook`, `hook_subtitle` and `caption`. Use the fixed placement in the creative brief. Optional `keep_frames` contains ordered, nonoverlapping, zero-based, end-exclusive frame ranges and requires a constant-frame-rate source. Keep cuts at source speed. Review complete source and final timelines.
 
-Verify the renderer revision before use. The older single-line renderer on main and in the existing Mac production installation predates the two-line profile. The December 11 review copies use renderer version 3. Keep production behind the test approval gate and verify the matching renderer and supervisor revision before the first production batch.
+Use renderer version 3 and the matching supervisor from this repository. Verify both deployed Mac files against the same revision. Run a three-video production acceptance batch with unfinished, unreserved sources before marking the workflow ready for routine use. Record verified export, caption, Drive and queue receipts for all three. Existing approved tests serve as typography references.
 
 A stable source-hash filename and matching receipt allow safe reuse. The receipt binds the original, edit and caption spec, fonts and output hash. Use a distinct review output directory to revise an edit. Leave existing scheduler assets and active posting rows in place.
 

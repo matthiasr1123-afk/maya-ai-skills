@@ -62,8 +62,9 @@ class ProductionTest(unittest.TestCase):
                           "checked_at": supervisor.now().isoformat(), "evidence": "fixture", "approved": True},
                 "gemini": {"prompt": "Fixture prompt", "attached_image_sha256": "a" * 64,
                            "evidence": "fixture"},
-                "edit": {"hook": "leopard set", "format": "seated close-up",
-                         "evidence": "fixture for documented single line", "brief_revision": "test"}}
+                "edit": {"style": "serif", "hook": "leopard set", "hook_subtitle": "matching set season",
+                         "caption": "Fixture caption", "format": "seated close-up",
+                         "evidence": "fixture for documented serif profile", "brief_revision": "test"}}
 
     def review(self, digest, binding):
         return {"decision": "pass", "sha256": digest, "binding": binding, "full_playback": True,
@@ -166,13 +167,16 @@ class ProductionTest(unittest.TestCase):
     def test_editor_continues_after_failure_and_checks_existing_export(self):
         output = self.root / "exports"
         manifest = self.root / "manifest.json"
-        item = {"source": str(self.path), "sha256": self.digest, "hook": "leopard set"}
+        item = {"source": str(self.path), "sha256": self.digest, "style": "outlined",
+                "hook": "currently obsessed", "hook_subtitle": "with this set",
+                "caption": "Fixture caption"}
         editor.write_json(manifest, [{**item, "sha256": "bad"}, item])
         run = subprocess.run([sys.executable, str(SCRIPTS / "maya_batch_edit.py"),
                               str(manifest), str(output)], capture_output=True, text=True, timeout=35)
         self.assertEqual(1, run.returncode)
         self.assertIn("Item 1:", run.stderr)
         export, = output.glob("*.mp4")
+        self.assertEqual(item["caption"], export.with_suffix(".txt").read_text(encoding="utf-8"))
         self.assertEqual(self.digest, editor.sha256(self.path))
         with self.assertRaisesRegex(ValueError, "different edit specification"):
             editor.render({**item, "hook": "Different hook"}, output)

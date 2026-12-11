@@ -72,8 +72,8 @@ def generation_lineage(record):
             and values(reference, "name", "id", "variant", "evidence")
             and reference.get("approved") is True):
         return "generation_reference_gate", "Before new generation, bind the approved reference and exact variant to the creative record."
-    if not (values(edit, "format", "evidence", "brief_revision")):
-        return "edit_spec_gate", "Record the format, evidenced hook or clean comparison, and creative brief revision."
+    if not values(edit, "format", "evidence", "brief_revision", "hook", "hook_subtitle", "caption"):
+        return "edit_spec_gate", "Record the winning hook treatment, two lines, individual caption and creative brief revision."
     if not (values(image, "id", "sha256", "checked_at", "evidence")
             and HASH.fullmatch(image["sha256"]) and image.get("approved") is True
             and image.get("input_reference_id") == reference["id"]):
@@ -228,16 +228,13 @@ def process(record, item, output, folder_id, commit):
     if not accepted(review, digest, binding) or (inspection["freezes"] and not values(review, "freeze_resolution")):
         status = "legacy_upload" if historical else "source_review_gate"
         return set_stage(item, status, "Review the entire original for subject movement, anatomy, face framing and garment integrity. Identify usable frame ranges for repairable defects.")
-    if not values(record.get("edit", {}), "format", "evidence", "brief_revision"):
-        return set_stage(item, "edit_spec_gate", "Record the documented format, hook or clean treatment and its evidence.")
-    spec = edit_spec(record["edit"])
-    if spec.get("hook_seconds", 0) >= inspection["seconds"]:
-        raise ValueError("Hook would cover the entire source")
+    edit = record.get("edit", {})
+    if not values(edit, "format", "evidence", "brief_revision", "hook", "hook_subtitle", "caption"):
+        return set_stage(item, "edit_spec_gate", "Record the winning hook treatment, two lines and individual caption.")
+    spec = edit_spec(edit)
     set_stage(item, "render_pending", "Render the approved edit spec.")
     commit()
-    result = render({"source": str(path), "sha256": digest, **{
-        key: record["edit"][key] for key in ("hook", "style", "hook_y", "hook_seconds", "keep_frames")
-        if key in record["edit"]}}, output, inspection)
+    result = render({**edit, "source": str(path), "sha256": digest}, output, inspection)
     reused = result.pop("reused")
     item["render"] = result
     print(f"{'Reused' if reused else 'Rendered'} {record['asset_id']}: {result['path']}")
@@ -251,7 +248,8 @@ def process(record, item, output, folder_id, commit):
     local = Path(result["path"])
     receipt = record.get("drive", {})
     handoff = {"asset_id": record["asset_id"], "source_sha256": digest, "sha256": final,
-               "path": str(local), "filename": local.name, "folder_id": folder_id}
+               "path": str(local), "filename": local.name, "folder_id": folder_id,
+               "caption_path": result["caption_path"], "caption_sha256": spec["caption_sha256"]}
     item["drive_handoff"] = {**handoff, "handoff_sha256": json_hash(handoff)}
     if not receipt:
         if not folder_id:

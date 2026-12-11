@@ -2,7 +2,7 @@
 
 Run from a checkout on the existing Mac with Python 3.11+, FFmpeg Full, FFprobe and the existing fonts. Choose a private workspace outside the repository. On this Mac the recovery workspace is the `maya-production` folder inside the Maya project. Its queue includes the December 10 recovery records, the inclusive Gemini boundary, and the three historical Approved receipts. Publish code and tests only. Keep queue evidence, images, commerce records and video files private.
 
-The bulk commands below apply after owner approval of the two exact Auto-Edit tests and verification of a matching two-line renderer and supervisor on the Mac. The checked-in and installed legacy scripts predate that profile. While approval is pending, reuse the existing review receipts and use an isolated workspace for any test-only checks.
+The owner approved both December 11 hook profiles. The repository includes renderer version 3 and its matching supervisor. Confirm both Mac executables match the same revision before invoking the installed path. For production acceptance, use `--only` for each of three unfinished, unreserved sources. Expand to routine use only after all three exports, captions, Drive receipts and queue entries verify.
 
 Exact launch command for the prepared Mac workspace:
 
@@ -25,7 +25,7 @@ python3 -B scripts/maya_supervisor.py \
   --intake "/absolute/path/to/private-intake.json"
 ```
 
-Later runs use the same command without `--sources` or `--intake` unless the originals directory or evidence changes. `--only ASSET_ID_OR_SHA256` limits processing for acceptance. After approval, batch only unfinished, eligible sources that have cleared duplicate checks and are outside active scheduler inventory. One workspace lock prevents concurrent runs. The command saves `queue.json` before rendering and after each item. A nonzero exit indicates a recorded processing error or invalid invocation. Inspect `summary.production_complete`, stages and next actions separately from the exit code. Browser inventory remains open until there is affirmative evidence of complete traversal through the specified boundary.
+Later runs use the same command without `--sources` or `--intake` unless the originals directory or evidence changes. `--only ASSET_ID_OR_SHA256` limits processing for acceptance. After production acceptance, batch only unfinished, eligible sources that have cleared duplicate checks and are outside active scheduler inventory. One workspace lock prevents concurrent runs. The command saves `queue.json` before rendering and after each item. A nonzero exit indicates a recorded processing error or invalid invocation. Inspect `summary.production_complete`, stages and next actions separately from the exit code. Browser inventory remains open until there is affirmative evidence of complete traversal through the specified boundary.
 
 ## Existing footage
 

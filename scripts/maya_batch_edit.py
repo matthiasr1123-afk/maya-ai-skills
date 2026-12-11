@@ -16,9 +16,12 @@ import tempfile
 
 FFMPEG = "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
 FFPROBE = "/opt/homebrew/opt/ffmpeg-full/bin/ffprobe"
-FONT_DIR = Path("/System/Library/Fonts/Supplemental")
-FONTS = {"standard": "Arial Bold.ttf", "seasonal": "Georgia.ttf"}
-RENDER_VERSION = 2
+FONT_DIR = Path("/System/Library/Fonts")
+FONTS = {
+    "serif": ("Supplemental/Georgia.ttf", "Avenir Next.ttc", "Supplemental/Arial Unicode.ttf"),
+    "outlined": ("Avenir Next.ttc", "Supplemental/Arial Unicode.ttf"),
+}
+RENDER_VERSION = 3
 SCREEN_VERSION = 1
 
 
@@ -138,55 +141,92 @@ def edit_spec(item):
                 raise ValueError("Frame ranges must be ordered, nonoverlapping [start, end) pairs")
             end = bounds[1]
         spec["keep_frames"] = ranges
-    style = item.get("style", "standard")
-    hook = item.get("hook", "").strip()
-    if style == "clean":
-        if hook or "hook_y" in item or "hook_seconds" in item:
-            raise ValueError("Clean takes cannot specify an overlay")
-        return {**spec, "style": style}
-    if style not in FONTS:
-        raise ValueError("Choose standard, seasonal or clean")
-    if not hook or len(hook) > 32 or len(hook.splitlines()) != 1 or "\x00" in hook:
-        raise ValueError("Use one short hook of at most 32 characters")
-    height = float(item.get("hook_y", 0.18))
-    seconds = float(item.get("hook_seconds", 2.0))
-    if not 0.12 <= height <= 0.68 or not 1 <= seconds <= 3:
-        raise ValueError("Hook placement or timing out of range")
-    return {**spec, "hook": hook, "style": style, "hook_y": height,
-            "hook_seconds": seconds, "font_sha256": sha256(FONT_DIR / FONTS[style])}
+    style = item.get("style", "serif")
+    if style not in FONTS or {"hook_y", "hook_seconds"} & item.keys():
+        raise ValueError("Use the serif or outlined reference treatment with fixed placement and timing")
+    for field in ("hook", "hook_subtitle"):
+        value = item.get(field, "").strip()
+        limit = 18 if field == "hook" and style == "serif" else 30
+        if not value or len(value) > limit or len(value.splitlines()) != 1 or re.search(r"[{}\\\x00]", value):
+            raise ValueError(f"Use a single line of at most {limit} plain-text characters for {field}")
+        spec[field] = value
+    caption = item.get("caption")
+    if not isinstance(caption, str) or not caption.strip() or "\x00" in caption:
+        raise ValueError("An individual caption is required for every export")
+    return {**spec, "style": style,
+            "caption_sha256": hashlib.sha256(caption.encode("utf-8")).hexdigest(),
+            "font_sha256": {name: sha256(FONT_DIR / name) for name in FONTS[style]}}
+
+
+def subtitles(spec):
+    # Positions use the uncropped 1080×1920 reference canvas.
+    script = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+YCbCr Matrix: None
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Serif,Georgia,124,&H00FFFFFF,&H00FFFFFF,&H68000000,&H99000000,0,0,0,0,100,100,0,0,1,1,1,8,0,0,0,1
+Style: Subtitle,Avenir Next,68,&H00FFFFFF,&H00FFFFFF,&H42000000,&H99000000,-1,0,0,0,100,100,0,0,1,2,1,8,0,0,0,1
+Style: Outline,Avenir Next,91,&H00FFFFFF,&H00FFFFFF,&H1A141414,&H99000000,0,0,0,0,100,100,0,0,1,2.3,0.8,8,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    title, subtitle = spec["hook"], spec["hook_subtitle"]
+    if spec["style"] == "serif":
+        heart = r"{\fnArial Unicode MS\fs105\c&H525252&\bord0\shad0}♥"
+        reset = r"{\rSerif}"
+        lines = [
+            ("Serif", rf"{{\pos(540,955)}}{heart}{reset}{title}{heart}"),
+            ("Subtitle", rf"{{\pos(540,1090)}}{subtitle}"),
+        ]
+    else:
+        lines = [
+            ("Outline", rf"{{\pos(540,277)}}{title}"),
+            ("Outline", rf"{{\pos(540,373)\fs56\bord1.75}}{subtitle}  {{\fnArial Unicode MS\c&HD8CCCA&}}♡"),
+            ("Outline", r"{\an7\pos(344,460)\p1\bord0\shad0\c&HE3DDDC&}m 0 0 l 392 0 392 2 0 2"),
+        ]
+    return script + "".join(
+        f"Dialogue: 0,0:00:00.00,9:59:59.99,{style},,0,0,0,,{line}\n"
+        for style, line in lines
+    )
 
 
 def encode(source, spec, staged):
     command = [FFMPEG, "-nostdin", "-v", "error", "-xerror", "-i", str(source),
-               "-map", "0:v:0", "-map_metadata", "0"]
+               "-map", "0:v:0", "-map", "0:a?", "-map_metadata", "0"]
     filters = []
     if "keep_frames" in spec:
         selected = "+".join(f"between(n,{start},{end - 1})" for start, end in spec["keep_frames"])
         filters.extend([f"select='{selected}'", "setpts=N/FRAME_RATE/TB"])
-    if spec["style"] != "clean":
-        (staged.parent / "hook.txt").write_text(spec["hook"], encoding="utf-8")
-        font = FONT_DIR / FONTS[spec["style"]]
-        filters.append(
-            f"drawtext=fontfile={font}:"
-            "textfile=hook.txt:expansion=none:fontcolor=white:fontsize=w*0.047:"
-            f"borderw=2:bordercolor=black@0.85:x=(w-tw)/2:y=h*{spec['hook_y']}:"
-            f"enable='lt(t,{spec['hook_seconds']})'"
-        )
-    if filters:
-        command.extend(["-vf", ",".join(filters)])
-    command += ["-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
-                "-movflags", "+faststart", str(staged)]
+        # Selected frame ranges are an existing silent-edit workflow.
+        command.extend(["-an"])
+    font_dir = staged.parent / "fonts"
+    font_dir.mkdir()
+    for name in FONTS[spec["style"]]:
+        (font_dir / Path(name).name).symlink_to(FONT_DIR / name)
+    (staged.parent / "hook.ass").write_text(subtitles(spec), encoding="utf-8")
+    filters.append("ass=hook.ass:fontsdir=fonts")
+    command += ["-vf", ",".join(filters), "-c:a", "copy", "-c:v", "libx264",
+                "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
+                "-fps_mode", "passthrough", "-movflags", "+faststart", str(staged)]
     run_command(command, cwd=staged.parent)
 
 
 def validate_export(path, source_video, expected_timeline):
     data = metadata(path)
     video = video_stream(data)
-    if (len(data["streams"]) != 1 or video["codec_name"] != "h264"
+    if (any(stream["codec_type"] not in {"video", "audio"} for stream in data["streams"])
+            or video["codec_name"] != "h264"
             or video.get("pix_fmt") != "yuv420p" or not portrait(video)
             or "mp4" not in data["format"]["format_name"].split(",")
             or any(video[key] != source_video[key] for key in ("width", "height"))):
-        raise ValueError("Expected a silent H.264 MP4 with source framing")
+        raise ValueError("Expected an H.264 MP4 with source framing")
     inspection = screen(path, data)
     if (inspection["frames"] != expected_timeline["frames"]
             or abs(inspection["seconds"] - expected_timeline["seconds"]) > 0.04):
@@ -216,15 +256,19 @@ def render(item, output_dir, source_screen=None):
             raise ValueError("Frame-range edits require constant-frame-rate footage")
         count = sum(end - start for start, end in ranges)
         seconds = float(count / fps)
-        if count < 2 or spec.get("hook_seconds", 0) >= seconds:
-            raise ValueError("Retained footage must be playable and outlast its overlay")
+        if count < 2:
+            raise ValueError("Retained footage must be playable")
         expected_timeline = {"frames": count, "seconds": seconds}
     destination = output_dir / f"maya-{digest[:20]}.mp4"
     receipt = destination.with_suffix(".render.json")
+    caption_path = destination.with_suffix(".txt")
     expected = {"source_sha256": digest, "edit": spec}
     with lock(destination.with_suffix(".lock")):
-        if destination.is_symlink() or receipt.is_symlink() or destination == source:
+        if (destination.is_symlink() or receipt.is_symlink()
+                or caption_path.is_symlink() or destination == source):
             raise ValueError("Unsafe export or receipt path")
+        if caption_path.exists() and sha256(caption_path) != spec["caption_sha256"]:
+            raise ValueError("Existing caption differs from the intended delivery")
         if destination.exists() and receipt.exists():
             recorded = json.loads(receipt.read_text())
             if any(recorded.get(key) != value for key, value in expected.items()):
@@ -234,7 +278,10 @@ def render(item, output_dir, source_screen=None):
             if recorded["screen"].get("version") != SCREEN_VERSION:
                 recorded["screen"] = validate_export(destination, source_video, expected_timeline)
                 write_json(receipt, recorded)
-            return {"path": str(destination), **recorded, "reused": True}
+            if not caption_path.exists():
+                raise ValueError("Existing export is missing its caption")
+            return {"path": str(destination), "caption_path": str(caption_path),
+                    **recorded, "reused": True}
         with tempfile.TemporaryDirectory(prefix=".render-", dir=output_dir) as directory:
             staged = Path(directory) / "export.mp4"
             encode(source, spec, staged)
@@ -250,9 +297,18 @@ def render(item, output_dir, source_screen=None):
                     os.fsync(stream.fileno())
                 destination.hardlink_to(staged)
                 sync_dir(output_dir)
+            if not caption_path.exists():
+                staged_caption = staged.with_suffix(".txt")
+                with staged_caption.open("wb") as stream:
+                    stream.write(item["caption"].encode("utf-8"))
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                caption_path.hardlink_to(staged_caption)
+                sync_dir(output_dir)
             recorded = {**expected, "sha256": final_hash, "screen": inspection}
             write_json(receipt, recorded)
-            return {"path": str(destination), **recorded, "reused": existing}
+            return {"path": str(destination), "caption_path": str(caption_path),
+                    **recorded, "reused": existing}
 
 
 def main():
