@@ -13,6 +13,8 @@ Apply this requirement to every future Maya export. When editing, choose one of 
 
 **Creative changes require approval.** Never add “Ad · I may earn a commission” or any other unapproved overlay, whether rendered into the MP4 or added with Studio Text. Keep the approved two-line hook, saved caption, and required native Paid partnership and AI-generated disclosures. Put the draft on HOLD when compliant disclosure is insufficient or unverified. Get approval for the exact wording, placement, and duration of any additional required treatment before applying it across videos.
 
+**Owner decision, December 11, 2026.** The owner rejected both the Studio text layer “Ad · I may earn a commission” and the small upper-right “Ad” badge preview. Never propose, reuse, or automatically apply either design. Preserve the approved two-line hooks, existing affiliate caption disclosures, and native Paid partnership and AI-generated labels. Keep the corrected creative private on publishing HOLD if disclosure remains unresolved.
+
 | Published Maya reference | Verified visual treatment | Local editor profile |
 | --- | --- | --- |
 | [Leopard set](https://www.tiktok.com/@maya._.finds/video/7715115421652782350) | Large white regular serif product title, flanked by charcoal hearts, with a smaller bold white sans-serif subtitle. Center both lines with visible glyphs around 51% and 58% of frame height. Use a fine dark edge and subtle shadow. The published copy reads “🖤 leopard set 🖤” and “matching set season”. | `serif` uses Georgia and Avenir Next Bold |
