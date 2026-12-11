@@ -7,6 +7,16 @@ Metricool exact @maya._.finds URLs, brand 7649128, observed 2026-12-11T14:58:59.
 - Raw source date counts Dec 6–10: 6/7/7/7/4; no Dec 11 rows returned. Vegas publication timestamps and today’s actual published count remain unknown. TKPO13 scale and TKPO15 rounding unverified; unequal ages prevent a volume-test conclusion.
 - Keep dark fitted leopard format as priority, not the hooded or retired waistband SKU. The six historical preflight concepts remain a candidate pool for five production slots; exact active offer and full-clip review still required. No fresh Shop sales/GMV/commission or independent native verification; existing dated commerce evidence outranks views but is not current. Do not escalate posting volume on these counts. Preserve latest mandatory two-line editor treatment, paused auto-edit and separate publisher pilot.
 
+### Auto-Edit product lookup
+
+Start in the signed-in @maya._.finds TikTok Showcase. Use newest first where a sort control is available. In the Studio product picker, open page 1 and use the default recent-first order when there is no sort control. Inspect only pages 1–10. Let every page settle, then compare the actual product photos and records with the unresolved seller references before advancing. Stop at page 10 even when the catalog has more pages.
+
+Read the [Showcase Lookup and Product Mapping tabs](https://docs.google.com/spreadsheets/d/1SbUqvXPwUEn02goR2ps2plWaZaL5_a5NpFjCWR2rK1U/edit) first. Reuse exact product IDs, listing links, source reference and generation records. If current evidence is missing, scan the ten pages once per run and record the pages inspected, seller product names, IDs, listing links, listing-level status and stock, and separately checked live variants. Open candidate seller listings by exact ID. Record account-level attachability and variant availability separately. Parent listing stock cannot clear an out-of-stock variant.
+
+Group footage by confirmed listing and compare each clip with the seller gallery. Use the garment's cut, details, pattern, labels and construction to find candidates across variant photos, then confirm the exact promoted variant. Record only confirmed IDs in Product Mapping. Record the specific reason for any hold in Auto-Edit Review. Preserve individual captions and verify that the caption describes the exact item offered. A pants-only listing cannot clear a two-piece product claim.
+
+Use the approved v3 hook treatments after verification. Save verified revisions and their exact source-to-export mappings in the existing review location. Keep creative readiness and publishing eligibility in separate fields and preserve existing reservations.
+
 ## Mandatory Auto-Edit hook and caption — December 11, 2026
 
 Apply this requirement to every future Maya export. When editing, choose one of the two treatments below, write both lines for the actual product and deliver a matching UTF-8 caption text file. Reuse the exact saved individual caption when one exists. Bind it to the source Drive file ID and SHA-256. Hold delivery if the two-line hook or caption is missing. The hook-free clean option and generic Arial Bold treatment are retired. This section supersedes earlier instructions about clean controls or optional hook overlays. Keep Auto-Schedule separate and preserve prior Approved files pending owner approval of any replacement.
