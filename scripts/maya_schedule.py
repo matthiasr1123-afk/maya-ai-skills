@@ -309,6 +309,20 @@ def approval_payload(batch):
              "qc_sha256": binding(item["qc"])} for item in batch["items"]]
 
 
+def check_batch_sound_rotation(batch):
+    """Do not accept a multi-draft batch with one repeated soundtrack."""
+    if len(batch["items"]) < 2:
+        return
+    tracks = [(row["manifest"]["sound_title"].strip().casefold(),
+               row["manifest"]["sound_artist"].strip().casefold())
+              for row in batch["items"]]
+    require(len(set(tracks)) > 1,
+            "Batch has only one soundtrack; rotate saved cleared audio before approval")
+    for left, right in zip(tracks, tracks[1:]):
+        if left == right:
+            require(False, "Adjacent drafts repeat the same soundtrack; rotate before approval")
+
+
 def record_approval(batch, event, at):
     require(batch["state"] == "running" and batch["shortfall"] == 0
             and all(item["state"] == "draft_verified" and qc_ready(item) for item in batch["items"]),
@@ -317,6 +331,7 @@ def record_approval(batch, event, at):
             and fresh(event["confirmed_at"], at) and instant(event["confirmed_at"]) >= max(
                 instant(item["draft_checked_at"]) for item in batch["items"])
             and bool(event["evidence"].strip()), "Approval must bind the exact staged batch")
+    check_batch_sound_rotation(batch)
     batch["approval"] = event
 
 
