@@ -15,9 +15,15 @@ Organize product shortlist -> reference analysis -> prompt -> generation -> QC -
 - Reconcile prior records and existing downloads before processing. Resume from the last verified checkpoint, retain original videos, avoid duplicates, and observe the user-specified historical boundary. If the boundary or a prior processing outcome cannot be established, hold ambiguous items for verification.
 - Store compact checkpoints in the established production records. Do not record private credentials or share sensitive account information.
 
+## Current Auto-Edit approval and scope
+
+Before an Auto-Edit run, verify the two existing December 11 tests in the Master Posting Queue's Auto-Edit Review tab. The published Maya references establish the visual treatments. Use the owner's decision on the exact rendered files to clear the template for batch processing. While either test remains pending, reuse or finish only those two review edits. The [local batch editor guide](docs/maya-local-batch-editor.md) governs the renderer revision, two-line hook and individual caption. This approval gate applies before the December 10 download and batch procedures below.
+
+After that gate clears, process unfinished footage only and work from checked local files first. Check source and export hashes, Drive receipts and scheduler reservations before downloading or editing. Protect assets in use by the scheduler. Use the established FFmpeg editor and supervisor to trim glitches and unnecessary static endings at normal speed, targeting 5–6 seconds where appropriate. Verify the render and Drive receipt before recording the exact MP4, caption, source and known seller reference or offer ID in the Master Posting Queue. Review copies stay outside active posting inventory. Auto-Edit makes no publishing submissions and incurs no spending.
+
 ## December 10 — supervised production queue (mandatory for download/edit runs)
 
-The supervisor owns the entire requested inventory, not a fixed six-video sample. Do not report COMPLETE while eligible work remains. Use the [local production supervisor](docs/maya-production-supervisor.md) for inventory, checkpointing, screening and qualified renders. Keep the documented browser, visual review and delivery gates in the existing tools.
+The supervisor owns the eligible inventory within the current approved scope. Do not report COMPLETE while eligible work remains. Use the [local production supervisor](docs/maya-production-supervisor.md) for inventory, checkpointing, screening and qualified renders. Keep the documented browser, visual review and delivery gates in the existing tools.
 
 - Single active run owner: reconcile any in-flight Work run before starting another; do not race downloads, renders, uploads or scheduling.
 - Load the latest checkpoint once. Historical boundary for the current recovery: https://gemini.google.com/u/1/app/9e7338de09f81b3b inclusive. Existing checkpoint: https://docs.google.com/document/d/1bPHUCAU7LUxV5Mnxrcj93cGj2AYZHLaP/edit. Preserve newer checkpoints if present.
