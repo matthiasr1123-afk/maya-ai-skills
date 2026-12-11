@@ -45,7 +45,7 @@ class SchedulerTest(unittest.TestCase):
                 "approved_sha256": sha256(path), "drive_id": f"drive-{number}",
                 "account": ACCOUNT, "filename": path.name, "caption": "Caption " + str(number),
                 "offer_id": str(10000000 + number % 2), "variant": "Black S", "anchor": "Black S",
-                "sound_title": "Song", "sound_artist": "Artist", "ai_label": "Creator labeled as AI-generated",
+                "sound_title": f"Song {number}", "sound_artist": "Artist", "ai_label": "Creator labeled as AI-generated",
                 "commercial_label": "Paid partnership", "audience": "Everyone", "ad_setting": "unchanged: off",
                 "terms": "Displayed terms", "path": str(path), "product_group": "pants" if number % 2 else "set",
                 "angle": "mirror" if number % 2 else "seated", "hook": f"Hook {number}", "reference": "ref",
@@ -230,6 +230,19 @@ class SchedulerTest(unittest.TestCase):
         self.assertEqual(self.call("status")["next"]["item"], 1)
         self.qc(1)
         self.assertEqual(self.call("status")["next"]["action"], "request_approval")
+
+    def test_batch_audio_rotation_blocks_repeated_music(self):
+        self.request["candidates"][0]["sound_title"] = "Only Song"
+        self.request["candidates"][1]["sound_title"] = "Only Song"
+        self.request["candidates"][2]["sound_title"] = "Only Song"
+        self.request["candidates"][3]["sound_title"] = "Only Song"
+        self.call("reserve", self.request)
+        for i in range(2):
+            _, event = self.prepare(i)
+            self.call("observe", event)
+            self.qc(i)
+        with self.assertRaisesRegex(ValueError, "only one soundtrack"):
+            self.approve()
 
     def test_independent_qc_hold_blocks_entire_batch(self):
         self.call("reserve", self.request)
