@@ -82,7 +82,11 @@ Prepare up to the owner's requested count within verified native capacity and ap
 
 Use Studio’s private draft control when it can retain the prepared post. Reopen the matching draft and read back the exact upload, caption, product anchor, named saved track, required labels and future local slot. Record the draft identifier or exact caption and the complete preflight in the Master Posting Queue. If a field does not survive a private draft save, preserve it in the queue and keep the verified composer open where supported. Record the actual state and any missing fields so the next session can resume without a second upload. Recheck exact settings and native slot availability before any approved submission.
 
-### Mandatory independent draft quality control
+### Creative change boundary — mandatory
+
+Never automatically add the Studio text layer “Ad · I may earn a commission”, or any other unapproved text overlay, to Maya footage or private drafts. The approved hook profiles are the creative baseline. Preserve required native commercial and AI disclosures. Affiliate disclosures must remain clear and conspicuous under applicable law; if an additional in-video disclosure is necessary, hold the draft until an approved compliant treatment is established. Do not publish with insufficient disclosure. Do not silently change captions or add new creative elements. During final QC compare all visible text against the approved creative and disclosure treatment; unexpected overlays are HOLD. Repair an unauthorized Studio layer in the existing private draft only when the resulting disclosure treatment is compliant; preserve source MP4s and reservations. Verify the full reopened preview after any correction. Apply this boundary to Auto-Edit, draft repair, scheduling and future production.
+
+## Mandatory independent draft quality control
 
 Before requesting publishing approval or making any submission, reopen the actual saved Studio draft as @maya._.finds and independently review that exact revision. A prepared queue row, previous scheduler check, cover thumbnail, or successful upload alone cannot satisfy this gate. Keep the draft private while reviewing.
 
