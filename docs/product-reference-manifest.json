@@ -478,7 +478,7 @@
   "next_run_priority": {
     "date": "2026-12-10",
     "timezone": "America/Los_Angeles",
-    "instruction": "Prioritize all five newly saved products in the next Run Maya six-image batch. Use exact saved references, winning car-seat and tight mirror angles, and existing QA. Sixth slot: proven eligible product; replace blocked products only with verified alternatives. Verify affiliate eligibility before publishing.",
+    "instruction": "Prioritize all five newly saved products in the next Run Maya five-image batch. Use exact saved references, winning car-seat and tight mirror angles, and existing QA. For a blocked product, use a proven eligible product with a verified reference as the replacement. Verify affiliate eligibility before publishing.",
     "saved_names": [
       "Maya — White Brown Stripe Quarter Zip Set",
       "Maya — Black Plaid Patchwork Corduroy Pants",

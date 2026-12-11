@@ -165,7 +165,14 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
         add("terms", lines(state).some(line => line.replace(/^\d+ text /, "") === m.terms)
             || terms && m.terms === "By posting, you agree to our Branded Content Policy and Music Usage Confirmation.");
         add("ad_setting", lines(state).some(line => line.replace(/^\d+ /, "") === m.ad_setting));
-        if (slotMatches(state, m.target_at)) {
+        if (m.mode === "UNTIMED_PRIVATE_DRAFT") {
+            if (m.target_at === null && has(state, /^\d+ radio button Now, Value: 1$/)
+                && has(state, /^\d+ radio button Schedule, Value: 0$/)
+                && !has(state, /Select date|Select time|list box (Hours|Minutes)/)) {
+                fields.target_at = null;
+                fields.untimed = true;
+            }
+        } else if (slotMatches(state, m.target_at)) {
             fields.target_at = m.target_at;
             fields.time_picker_closed = true;
         }
@@ -413,7 +420,11 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
         const missing = required.filter(key => observed[key] === undefined || observed[key] !== m[key]);
         if (observed.preview_caption !== m.caption) missing.push("preview_caption");
         if (!observed.timeline_saved) missing.push("timeline_saved");
-        if (!observed.time_picker_closed) missing.push("time_picker_closed");
+        if (m.mode === "UNTIMED_PRIVATE_DRAFT") {
+            if (observed.untimed !== true) missing.push("untimed");
+        } else if (!observed.time_picker_closed) {
+            missing.push("time_picker_closed");
+        }
         return {observed, missing, complete: missing.length === 0};
     }
 
@@ -544,7 +555,8 @@ function mayaShopVariant(surface, navigate) {
         const purchasable = state.split("\n").some(line => /^\s*\d+ button (?:Buy now|Add to cart)$/i.test(line))
             && !/^\s*\d+ (?:text|button) (?:Out of stock|Sold out|Unavailable)$/im.test(state);
         if (!(doc && exact && purchasable)) throw Error("The exact Shop variant and stock are not visible");
-        return {offer_id: m.offer_id, variant: m.variant, purchasable: true,
+        return {offer_id: m.offer_id, variant: m.variant, purchasable: true, in_stock: true,
+            evidence: "Exact selected variant and enabled purchase control on the exact Shop listing",
             checked_at: new Date().toISOString()};
     };
 }

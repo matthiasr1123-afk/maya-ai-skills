@@ -4,6 +4,7 @@
 function mayaStudio(app, read, integrity) {
     const studio = "https://www.tiktok.com/tiktokstudio/";
     const dispatched = new Set();
+    const privateMode = manifest => manifest.mode === "UNTIMED_PRIVATE_DRAFT";
     const snapshot = () => app.getAXState({emit: false, disableDiffing: true});
     const key = (value) => app.pressKey(value);
     const assert = (condition, message) => {
@@ -33,15 +34,17 @@ function mayaStudio(app, read, integrity) {
             "sound_title", "sound_artist", "ai_label", "commercial_label", "audience",
             "target_at", "ad_setting", "terms"];
         for (const field of keys) {
+            if (privateMode(expected) && field === "terms") continue;
             assert(observed[field] === expected[field], "Studio readback mismatch: " + field);
         }
-        assert(observed.time_picker_closed === true && observed.timeline_saved === true
+        assert((privateMode(expected) ? observed.untimed === true && observed.target_at === null
+            : observed.time_picker_closed === true) && observed.timeline_saved === true
             && observed.preview_caption === expected.caption, "Composer readback incomplete");
     };
     const openDraft = async (incoming, draftId) => {
         const manifest = structuredClone(incoming);
         assert(integrity, "Creative integrity guard required");
-        await integrity.validate(manifest);
+        await integrity.validate(manifest, {privateDraft: privateMode(manifest)});
         integrity.requirePreviewCapability();
         assert(/^\d{8,24}$/.test(draftId), "Native draft ID required");
         // The caller binds an isolated working window. Never navigate the owner's active composer.
@@ -50,18 +53,29 @@ function mayaStudio(app, read, integrity) {
         assert(observed.draft_id === draftId && observed.draft_private === true
             && observed.draft_reopened === true, "Private draft identity changed");
         assertComposer(observed, manifest);
-        return {...observed, creative_preview: await integrity.verifyPreview(manifest, observed)};
+        return {...observed, creative_preview: await integrity.verifyPreview(manifest, observed, {privateDraft: privateMode(manifest)})};
     };
 
     async function prepare(intent) {
         assert(intent.intent && ["prepare_draft", "reopen_draft"].includes(intent.action),
             "Checkpointed preparation intent required");
         const manifest = structuredClone(intent.manifest);
+        const privateDraft = privateMode(manifest);
+        if (privateDraft) {
+            const stock = intent.variant_evidence;
+            const age = Date.now() - Date.parse(stock?.checked_at);
+            assert(manifest.target_at === null && manifest.calendar_row === null
+                && manifest.publishing_status === "HOLD" && stock?.offer_id === manifest.offer_id
+                && stock.variant === manifest.variant && stock.purchasable === true && stock.in_stock === true
+                && (stock.stock == null || Number.isInteger(stock.stock) && stock.stock > 0)
+                && age >= 0 && age <= 15 * 60 * 1000 && typeof stock.evidence === "string"
+                && stock.evidence.trim(), "Untimed preparation requires the exact in-stock variant");
+        }
         if (intent.action === "reopen_draft") return openDraft(manifest, intent.draft_id);
 
         assert(integrity, "Creative integrity guard required");
         integrity.requirePreviewCapability();
-        await integrity.verifyUpload(manifest);
+        await integrity.verifyUpload(manifest, {privateDraft});
         assert(!dispatched.has(intent.intent), "Preparation intent already used; recover by readback");
         dispatched.add(intent.intent);
         await read.openEmptyComposer(manifest);
@@ -76,7 +90,7 @@ function mayaStudio(app, read, integrity) {
         state = await wait(value => value.includes("OKButton") && value.includes(manifest.filename),
             "the selected Approved filename");
         await read.assertSelectedFile(state, manifest.filename);
-        await integrity.verifyUpload(manifest);
+        await integrity.verifyUpload(manifest, {privateDraft});
         await click(/^\d+ button Open, ID: OKButton$/, state);
         state = await wait(value => value.includes(manifest.filename) && value.includes("text entry area"),
             "uploaded filename and description field");
@@ -85,10 +99,10 @@ function mayaStudio(app, read, integrity) {
         await read.attachExactShowcaseOffer({...manifest, variant_evidence: intent.variant_evidence});
         await read.attachAndReopenFavorite(manifest);
         await read.applyNativeDisclosures(manifest);
-        await read.setAndCommitLocalSlot(manifest);
+        if (!privateDraft) await read.setAndCommitLocalSlot(manifest);
         const observed = await read.composer(manifest);
         assertComposer(observed, manifest);
-        await integrity.verifyPreview(manifest, observed);
+        await integrity.verifyPreview(manifest, observed, {privateDraft});
         state = await snapshot();
         await click(/^\d+ button Save draft$/, state);
         // Draft-list resolution must return one unique ID or throw. An uncertain save is read-only recovery.
@@ -109,6 +123,9 @@ function mayaStudio(app, read, integrity) {
         assert(integrity, "Creative integrity guard required");
         integrity.requirePreviewCapability();
         const manifest = structuredClone(intent.manifest);
+        assert(!privateMode(manifest) && manifest.publishing_status !== "HOLD"
+            && typeof manifest.target_at === "string" && Date.parse(manifest.target_at) > Date.now(),
+        "Untimed or held drafts cannot be submitted");
         await integrity.verifyUpload(manifest);
         const observed = await read.composer(manifest);
         assertComposer(observed, manifest);

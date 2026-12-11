@@ -2,6 +2,7 @@
 function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
     const spreadsheet_id = "1SbUqvXPwUEn02goR2ps2plWaZaL5_a5NpFjCWR2rK1U";
     const queue = {title: "Posting Queue", sheetId: 1002254428, lastColumn: "W"};
+    const review = {title: "Auto-Edit Review", sheetId: 12112026, lastColumn: "N"};
     const calendar = {title: "Posting Calendar", sheetId: 1328113892, lastColumn: "F"};
     const approved = "1NNuxBGpg0p250bT_KB5sMOn56T12miMc";
     const scheduled = "1pRu-b7booavn_jCeLSmiwPsrIO7xGqoN";
@@ -56,23 +57,30 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
     }
 
     async function readRows(m) {
-        require(rowNumber(m.queue_row) && rowNumber(m.calendar_row), "Existing queue and calendar row required");
-        const got = await call("get_spreadsheet_cells", {
-            spreadsheet_id, cell_fields: fields,
-            ranges: [range(queue, 5), range(queue, m.queue_row), range(calendar, 5), range(calendar, m.calendar_row)],
-        });
-        for (const tab of [queue, calendar]) {
+        const privateMode = m.mode === "UNTIMED_PRIVATE_DRAFT";
+        require(rowNumber(m.queue_row) && (privateMode ? m.target_at === null && m.calendar_row === null
+            && m.publishing_status === "HOLD" : rowNumber(m.calendar_row)), "Exact queue and applicable calendar required");
+        const ranges = [range(queue, 5), range(queue, m.queue_row)];
+        if (!privateMode) ranges.push(range(calendar, 5), range(calendar, m.calendar_row));
+        const got = await call("get_spreadsheet_cells", {spreadsheet_id, cell_fields: fields, ranges});
+        for (const tab of privateMode ? [queue] : [queue, calendar]) {
             const header = rowCells(got, tab, 5);
             for (const [col, name] of Object.entries(signatures[tab.title])) {
                 require(value(header, col) === name, "Changed " + tab.title + " header " + name);
             }
         }
         const q = rowCells(got, queue, m.queue_row);
-        const c = rowCells(got, calendar, m.calendar_row);
         for (const [field, col] of Object.entries({caption: 2, offer_id: 9, filename: 10,
                                                   drive_id: 12, approved_sha256: 13})) {
             require(value(q, col) === m[field], "Queue " + field + " changed");
         }
+        if (privateMode) {
+            const status = value(q, 8);
+            const reserved = id(status, /^Reserved · verified private Studio draft (\d{8,24}) · untimed(?: · Publishing HOLD)?$/)
+                === m.draft_id && Boolean(m.draft_id);
+            return {q, reserved, written: false, unclaimed: /^(?:Ready|Eligible)(?: · .*)?$/.test(status)};
+        }
+        const c = rowCells(got, calendar, m.calendar_row);
         const [date, time] = wallTime(m.target_at);
         require(value(c, 0) === date && value(c, 1).toUpperCase() === time, "Calendar time changed");
         const qStatus = value(q, 8);
@@ -127,7 +135,8 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
             && age >= 0 && age < 5 * 60 * 1000 && m?.folder_id === approved
             && ticket.handoff_sha256 === await integrity.hash(m) && !uploads.has(ticket.intent),
         "New checkpointed Approved upload intent required");
-        await integrity.verifyUpload(m);
+        const options = {privateDraft: m.mode === "UNTIMED_PRIVATE_DRAFT"};
+        await integrity.verifyUpload(m, options);
         const lookup = await call("search", {topn: 2, best_effort_fetch: false,
             special_filter_query_str: "trashed = false and '" + approved + "' in parents and name = '" + m.filename + "'"});
         require(Array.isArray(lookup.results), "Unable to reconcile existing Approved exports");
@@ -139,7 +148,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
             return existing;
         }
         require(lookup.results.length === 0 && !lookup.next_page_token, "Conflicting Approved export names");
-        await integrity.verifyUpload(m);
+        await integrity.verifyUpload(m, options);
         uploads.add(ticket.intent);
         const saved = await call("upload_file", {file_uri: m.path, file_name: m.filename,
             mime_type: "video/mp4", parent_folder_id: approved});
@@ -156,6 +165,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
             "Draft, queue reservation, calendar reservation or Approved parent disagrees");
         return {queue_row: manifest.queue_row, calendar_row: manifest.calendar_row,
             draft_id: manifest.draft_id, target_at: manifest.target_at,
+            ...(manifest.mode === "UNTIMED_PRIVATE_DRAFT" ? {publishing_status: "HOLD"} : {}),
             caption: value(current.q, 2), offer_id: value(current.q, 9),
             hook: value(current.q, 3), variant: value(current.q, 15),
             sound: value(current.q, 19), queue_qc: qcFrom(current, manifest), ...media};
@@ -184,18 +194,89 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
         require(stable(current) === stable(before), "Sheet rows changed before reservation");
         const url = "https://www.tiktok.com/tiktokstudio/upload?from=creator_center&draft_id="
             + m.draft_id + "&open_editor=0";
-        const requests = [
-            writeCell(queue, m.queue_row, current.q, 8,
-                "Reserved · verified private Studio draft " + m.draft_id + " · " + m.target_at),
+        const privateMode = m.mode === "UNTIMED_PRIVATE_DRAFT";
+        require(!privateMode || observed.untimed === true, "Native draft has a posting time");
+        const requests = [writeCell(queue, m.queue_row, current.q, 8,
+            "Reserved · verified private Studio draft " + m.draft_id + " · "
+            + (privateMode ? "untimed · Publishing HOLD" : m.target_at))];
+        if (!privateMode) requests.push(
             writeCell(calendar, m.calendar_row, current.c, 3, "Reserved · private Studio draft awaiting approval"),
-            writeCell(calendar, m.calendar_row, current.c, 4, url),
-        ];
+            writeCell(calendar, m.calendar_row, current.c, 4, url));
+
         require(allowWrites, "Live workflow writes are disabled");
         await call("batch_update_spreadsheet", {spreadsheet_id, requests});
         return inspectDraft(m);
     }
 
+    async function reconcileRevision(proposal, manifest, clearance, {preview = true} = {}) {
+        require(integrity && proposal.status === "pending_exact_queue_revision"
+            && rowNumber(proposal.queue_row) && Number.isInteger(proposal.review_row) && proposal.review_row >= 2,
+        "Exact reviewed successor proposal required");
+        require(proposal.queue_row === manifest.queue_row && proposal.review_drive_id === manifest.drive_id
+            && proposal.review_sha256 === manifest.approved_sha256 && proposal.review_filename === manifest.filename
+            && proposal.offer_id === manifest.offer_id && proposal.caption === manifest.caption
+            && proposal.hook === manifest.hook && manifest.mode === "UNTIMED_PRIVATE_DRAFT",
+        "Auto-Edit successor no longer matches the approved private manifest");
+        await integrity.validate(manifest, {privateDraft: true});
+        const read = async () => {
+            const book = await call("get_spreadsheet_cells", {spreadsheet_id, cell_fields: fields,
+                ranges: [range(queue, 5), range(queue, proposal.queue_row), range(review, 1), range(review, proposal.review_row)]});
+            const header = rowCells(book, queue, 5);
+            const approvalHeader = rowCells(book, review, 1);
+            require(Object.entries(signatures[queue.title]).every(([col, expected]) => value(header, col) === expected)
+                && Object.entries({1: "Hook treatment", 2: "Hook text", 3: "Individual caption",
+                    6: "Review Drive file ID", 7: "Review SHA-256", 9: "Source Drive file ID",
+                    10: "Source SHA-256", 11: "Exact offer ID", 12: "Review status"})
+                    .every(([col, expected]) => value(approvalHeader, col) === expected),
+            "Queue or Auto-Edit Review columns changed");
+            return {q: rowCells(book, queue, proposal.queue_row), r: rowCells(book, review, proposal.review_row)};
+        };
+        const [current, media] = await Promise.all([read(), file(manifest)]);
+        const {q, r} = current;
+        require(media.drive_parent === approved && value(r, 6) === manifest.drive_id
+            && value(r, 7) === manifest.approved_sha256 && value(r, 9) === proposal.current_drive_id
+            && value(r, 10) === proposal.current_sha256 && value(r, 3) === manifest.caption
+            && value(r, 2) === proposal.hook
+            && value(r, 1).toLowerCase() === manifest.creative_approval.content.profile
+            && (value(r, 11) || value(q, 9)) === manifest.offer_id
+            && /^(?:visual approved|owner approved exact test|creative approved)/i.test(value(r, 12)),
+        "Reviewed media, source or creative approval changed");
+        if (value(q, 12) === manifest.drive_id && value(q, 13) === manifest.approved_sha256) {
+            require(value(q, 10) === manifest.filename && value(q, 2) === manifest.caption,
+                "Existing promoted revision has inconsistent queue fields");
+            return {action: "already_current", queue_row: proposal.queue_row};
+        }
+        require(value(q, 12) === proposal.current_drive_id && value(q, 13) === proposal.current_sha256
+            && /^(?:Ready|Eligible|Held)(?:$| · )/i.test(value(q, 8))
+            && !/\b(?:scheduled|published|reserv\w*|draft|fail\w*|pending|quarantin\w*)\b/i.test(value(q, 8)),
+        "Preserve the existing queue assignment or native receipt");
+        const age = Date.now() - Date.parse(clearance?.checked_at);
+        require(age >= 0 && age < 15 * 60 * 1000 && clearance?.native_clear === true
+            && clearance?.source_sha256 === proposal.current_sha256
+            && clearance?.approved_sha256 === manifest.approved_sha256, "Fresh exact duplicate reconciliation required");
+        const note = "V2 Auto-Edit Review row " + proposal.review_row + " · prior Drive " + proposal.current_drive_id
+            + " · SHA-256 " + proposal.current_sha256 + " · Publishing HOLD";
+        const updates = {
+            2: manifest.caption, 3: proposal.hook, 8: "Ready · untimed private preparation · Publishing HOLD",
+            9: manifest.offer_id, 10: manifest.filename, 11: "https://drive.google.com/file/d/" + manifest.drive_id + "/view",
+            12: manifest.drive_id, 13: manifest.approved_sha256,
+            20: [value(q, 20), note].filter(Boolean).join("\n"), 21: "HOLD",
+        };
+        if (preview) return {action: "proposed", queue_row: proposal.queue_row, changed_columns: Object.keys(updates)};
+        require(allowWrites, "Live workflow writes are disabled");
+        require(stable(await read()) === stable(current), "Queue or review changed before exact revision write");
+        const requests = Object.entries(updates).map(([col, contents]) =>
+            writeCell(queue, proposal.queue_row, q, Number(col), contents));
+        await call("batch_update_spreadsheet", {spreadsheet_id, requests});
+        const after = await read();
+        require(Object.entries(updates).every(([col, contents]) => value(after.q, col) === contents),
+            "Exact queue revision readback failed");
+        return {action: "verified_current", queue_row: proposal.queue_row};
+    }
+
     async function recordQC(m, qc, digest) {
+        require(m.mode !== "UNTIMED_PRIVATE_DRAFT" && m.publishing_status !== "HOLD",
+            "Private preparation cannot write publication clearance");
         require(/^[a-f0-9]{64}$/.test(digest) && qc.draft_id === m.draft_id
             && qc.observed?.approved_sha256 === m.approved_sha256 && qc.decision === "pass"
             && qc.reviewer && qc.evidence && qc.media?.full_decode,
@@ -227,6 +308,8 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
     }
 
     async function reconcile(plan, manifest) {
+        require(manifest.mode !== "UNTIMED_PRIVATE_DRAFT" && manifest.publishing_status !== "HOLD",
+            "Private preparation cannot reconcile a publishing receipt");
         const m = plan.expected;
         require(plan.from_parent === approved && m.drive_parent === scheduled && m.draft_id
             && ["scheduled", "published"].includes(m.queue_status) && m.calendar_status === m.queue_status,
@@ -275,7 +358,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
         return {...m};
     }
 
-    return {uploadApproved, inspectDraft, reserveDraft, recordQC, reconcile};
+    return {uploadApproved, inspectDraft, reserveDraft, reconcileRevision, recordQC, reconcile};
 }
 
 if (typeof module !== "undefined") module.exports = {mayaLiveWorkspace};

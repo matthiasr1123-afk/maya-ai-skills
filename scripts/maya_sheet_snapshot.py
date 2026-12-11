@@ -56,14 +56,15 @@ def blocking_records(queue, calendar, native):
             if (len(observed) == 1 and observed[0].get("state") == "private_draft"
                     and all(record[key] and record[key] == observed[0].get(key)
                             for key in ("drive_id", "approved_sha256"))
-                    and moment and observed[0].get("target_at") == slot(moment[0])):
+                    and (observed[0].get("target_at") == slot(moment[0]) if moment
+                         else "untimed" in status.casefold() and observed[0].get("target_at") is None)):
                 record = {**observed[0], **record}
                 if draft[1] in draft_by_id:
                     raise ValueError("Private draft is duplicated in the Master Posting Queue")
                 draft_by_id[draft[1]] = record
         results.append(record)
 
-    for index, row in rows(calendar, CALENDAR_HEADERS):
+    for index, row in rows(calendar, CALENDAR_HEADERS) if calendar is not None else ():
         date, time = row.get("Date"), row.get("Time")
         if not date or not time:
             break  # The existing calendar places notes after a blank row.

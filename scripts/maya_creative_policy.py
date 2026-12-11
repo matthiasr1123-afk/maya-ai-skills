@@ -91,7 +91,7 @@ def export_content(policy, *, asset_id, source_sha256, media_sha256, caption, pr
             "visible_text": visible_text, "disclosure": disclosure}
 
 
-def validate_approval(approval, *, at=None):
+def validate_approval(approval, *, at=None, private_draft=False):
     require(isinstance(approval, dict), "Verified final export QC required before upload")
     content = approval.get("content")
     require(isinstance(content, dict) and set(content) == set(CONTENT_FIELDS),
@@ -106,7 +106,8 @@ def validate_approval(approval, *, at=None):
     require(isinstance(expected, list) and len(expected) >= 2 and all(is_text(line) for line in expected),
             "Exact authorized visible text required")
     reject_automatic_overlay(" ".join(expected[:2]))
-    require_disclosure(content["disclosure"], content["caption"], expected)
+    if not private_draft:
+        require_disclosure(content["disclosure"], content["caption"], expected)
     qc = approval.get("final_export_qc")
     require(isinstance(qc, dict) and qc.get("decision") == "pass"
             and qc.get("full_playback") is True and qc.get("footage_matches") is True
@@ -126,9 +127,9 @@ def verify_local_bytes(path, expected):
     require(actual == expected, "Approved media bytes changed")
 
 
-def verify_manifest(manifest, *, verify_file=False, at=None):
+def verify_manifest(manifest, *, verify_file=False, at=None, private_draft=False):
     require_policy(manifest.get("creative_policy"))
-    content = validate_approval(manifest.get("creative_approval"), at=at)
+    content = validate_approval(manifest.get("creative_approval"), at=at, private_draft=private_draft)
     for field in ("creative_policy", "asset_id", "source_sha256", "caption"):
         require(manifest.get(field) == content[field], f"Approved creative {field} changed")
     require(manifest.get("approved_sha256", manifest.get("sha256")) == content["media_sha256"],
@@ -138,8 +139,8 @@ def verify_manifest(manifest, *, verify_file=False, at=None):
     return content
 
 
-def verify_preview(manifest, observation, *, draft_id, at=None):
-    content = verify_manifest(manifest, at=at)
+def verify_preview(manifest, observation, *, draft_id, at=None, private_draft=False):
+    content = verify_manifest(manifest, at=at, private_draft=private_draft)
     require(isinstance(observation, dict)
             and "draft_id" in observation and observation["draft_id"] == draft_id
             and observation.get("creative_binding") == digest(content)

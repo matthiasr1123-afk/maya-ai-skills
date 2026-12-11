@@ -30,7 +30,7 @@ test("private draft reopens by native ID and requires exact time and captions", 
 });
 
 test("submit depends on client policy and a unique final button", async () => {
-    const manifest = {caption: "Exact caption"};
+    const manifest = {caption: "Exact caption", target_at: "2099-12-13T13:00:00-08:00"};
     const intent = {action: "submit_once", intent: "checkpoint", draft_id: "12345678900", manifest,
         manifest_sha256: "fixture", qc: {decision: "pass", draft_id: "12345678900", manifest_sha256: "fixture"}};
     let confirmation = false;

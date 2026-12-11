@@ -12,7 +12,7 @@ const pin = {id: "maya-creative-integrity", version: 1,
 async function fixture() {
     const m = {creative_policy: pin, asset_id: "fixture", source_sha256: "a".repeat(64),
         approved_sha256: "b".repeat(64), caption: "Affiliate disclosure. Exact caption",
-        filename: "approved.mp4", path: "/tmp/approved.mp4"};
+        target_at: "2099-12-13T13:00:00-08:00", filename: "approved.mp4", path: "/tmp/approved.mp4"};
     const content = {creative_policy: pin, asset_id: m.asset_id, source_sha256: m.source_sha256,
         media_sha256: m.approved_sha256, caption: m.caption, profile: "serif",
         visible_text: ["♥Black trousers♥", "Look at the seams"], disclosure: {
@@ -100,4 +100,43 @@ test("Drive upload cannot transmit an unverified or changed export", async () =>
     await assert.rejects(workspace.uploadApproved(await ticket({...manifest, creative_approval: {
         content: m.creative_approval.content,
     }})), /export QC/);
+});
+
+test("an eligible untimed draft only clicks Save draft, with no timing or publishing clearance", async () => {
+    const {m, preview} = await fixture();
+    m.mode = "UNTIMED_PRIVATE_DRAFT";
+    m.target_at = null;
+    m.calendar_row = null;
+    m.publishing_status = "HOLD";
+    m.offer_id = "11111111";
+    m.variant = "exact variant";
+    m.creative_approval.content.disclosure = null;
+    const policy = mayaCreativeGuard({verifyFile: async () => m.approved_sha256,
+        readCreative: async (_manifest, observed) => ({...preview,
+            creative_binding: m.creative_approval.final_export_qc.binding_sha256, draft_id: observed.draft_id ?? null})});
+    m.creative_approval.final_export_qc.binding_sha256 = await policy.hash(m.creative_approval.content);
+    const variant_evidence = {offer_id: m.offer_id, variant: m.variant, stock: 2, in_stock: true,
+        purchasable: true, checked_at: new Date().toISOString(), evidence: "Fixture"};
+    const snapshots = ["10 button Select videos", "Picker", "11 text field PathTextField",
+        "11 text field PathTextField Value: " + m.path, "12 button Open, ID: OKButton\n" + m.filename,
+        m.filename + "\n13 text entry area (settable) Exact caption", "14 button Save draft\n15 button Post"];
+    const clicks = [];
+    let draftId;
+    const studio = mayaStudio({getAXState: async () => snapshots.shift(), click: async index => clicks.push(index),
+        pressKey: async () => {}, paste: async () => {}}, {
+        openEmptyComposer: async () => {}, assertSelectedFile: async () => {}, assertCaption: async () => {},
+        attachExactShowcaseOffer: async () => {}, attachAndReopenFavorite: async () => {},
+        applyNativeDisclosures: async () => {}, setAndCommitLocalSlot: async () => assert.fail("No time field write"),
+        composer: async () => ({...m, draft_id: draftId, untimed: true, timeline_saved: true,
+            preview_caption: m.caption, draft_reopened: Boolean(draftId), draft_private: Boolean(draftId)}),
+        findUniquePrivateDraft: async () => "12345678900",
+        navigateDedicated: async () => {draftId = "12345678900";},
+    }, policy);
+    const result = await studio.prepare({action: "prepare_draft", intent: "private", manifest: m, variant_evidence});
+    assert.equal(result.draft_private, true);
+    assert.deepEqual(clicks, [10, 11, 12, 13, 14]);
+    await assert.rejects(studio.submit({action: "submit_once", intent: "forged", manifest: m,
+        draft_id: draftId, manifest_sha256: "x",
+        qc: {decision: "pass", draft_id: draftId, manifest_sha256: "x"}}), /cannot be submitted/);
+    assert.deepEqual(clicks, [10, 11, 12, 13, 14]);
 });

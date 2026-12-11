@@ -28,12 +28,12 @@ RECORD_FIELDS = {
     "source_sha256", "source", "legacy", "prior_note", "reference", "image", "gemini",
     "affiliate", "product", "edit", "source_review", "final_review", "disposition", "drive",
     "historic_export", "drive_attempt", "publishing", "authorization", "native",
-    "creative_policy", "affiliate_disclosure_treatment",
+    "creative_policy", "affiliate_disclosure_treatment", "delivery_mode",
 }
 CREATIVE_QA_VERSION = 1
 VISUAL_CHECKS = ("movement", "anatomy", "framing", "face_framing", "garment_integrity")
 TERMINAL = {"held", "rejected", "browser_resolved", "verified_upload", "publish_eligible",
-            "scheduled_verified"}
+            "scheduled_verified", "private_delivery_verified"}
 
 
 def now():
@@ -180,6 +180,11 @@ def publish(item, record, digest, final, drive):
 def process(record, item, output, folder_id, commit):
     item.pop("drive_handoff", None)
     item.pop("publishing_handoff", None)
+    item.pop("queue_handoff", None)
+    delivery_mode = record.get("delivery_mode")
+    if delivery_mode not in (None, "UNTIMED_PRIVATE_DRAFT"):
+        raise ValueError("Unsupported Maya delivery mode")
+    private = delivery_mode == "UNTIMED_PRIVATE_DRAFT"
     digest = item.get("sha256")
     path = Path(item["source"]) if item.get("source") else None
     disposition = record.get("disposition", {})
@@ -275,8 +280,10 @@ def process(record, item, output, folder_id, commit):
                "caption_path": result["caption_path"], "caption_sha256": spec["caption_sha256"],
                "caption": edit["caption"], "creative_policy": record["creative_policy"],
                "creative_approval": {"content": content, "final_export_qc": review.get("creative_integrity")}}
+    if private:
+        handoff.update(mode=delivery_mode, target_at=None, publishing_status="HOLD")
     try:
-        verify_manifest(handoff, verify_file=True)
+        verify_manifest(handoff, verify_file=True, private_draft=private)
         if sha256(Path(result["caption_path"])) != spec["caption_sha256"]:
             raise ValueError("Approved caption sidecar bytes changed")
     except (ValueError, OSError) as error:
@@ -290,6 +297,16 @@ def process(record, item, output, folder_id, commit):
         return set_stage(item, "drive_gate", "Reconcile Approved by name and SHA-256 before an authorized upload, then read back the file.")
     verify_drive(receipt, folder_id, final, local)
     item["drive"] = receipt
+    item["queue_handoff"] = {
+        "asset_id": record["asset_id"], "source_sha256": digest,
+        "drive_id": receipt["id"], "approved_sha256": final, "filename": local.name,
+        "path": str(local), "caption": edit["caption"], "hook": edit["hook"] + " / " + edit["hook_subtitle"],
+        "creative_policy": handoff["creative_policy"], "creative_approval": handoff["creative_approval"],
+        **({"mode": delivery_mode, "target_at": None, "publishing_status": "HOLD"} if private else {}),
+    }
+    if private:
+        return set_stage(item, "private_delivery_verified",
+                         "Reconcile the exact queue revision for private draft preparation. Publishing HOLD.")
     publish(item, record, digest, final, receipt)
 
 
@@ -307,6 +324,7 @@ def reserve_drive_upload(root, asset_id):
         handoff = {key: value for key, value in saved.items() if key != "handoff_sha256"}
         if (creative_digest(handoff) != saved["handoff_sha256"] or handoff["asset_id"] != asset_id
                 or handoff["folder_id"] != state.get("approved_folder_id")
+                or handoff.get("mode") != record.get("delivery_mode")
                 or handoff["creative_policy"] != record.get("creative_policy")
                 or handoff["creative_approval"]["final_export_qc"] != record["final_review"].get("creative_integrity")
                 or handoff["creative_approval"]["content"]["disclosure"] != record.get("affiliate_disclosure_treatment")
@@ -314,7 +332,7 @@ def reserve_drive_upload(root, asset_id):
                 or handoff["caption"] != record["edit"].get("caption")
                 or sha256(Path(handoff["caption_path"])) != handoff["caption_sha256"]):
             raise ValueError("Approved Drive handoff changed; re-run final QC")
-        verify_manifest(handoff, verify_file=True)
+        verify_manifest(handoff, verify_file=True, private_draft=handoff.get("mode") == "UNTIMED_PRIVATE_DRAFT")
         ticket = {"action": "upload_approved_drive", "intent": uuid.uuid4().hex,
                   "at": now().isoformat(), "handoff": handoff, "handoff_sha256": saved["handoff_sha256"]}
         record["drive_attempt"] = {key: ticket[key] for key in ("intent", "at", "handoff_sha256")}

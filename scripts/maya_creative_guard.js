@@ -23,7 +23,11 @@ function mayaCreativeGuard({verifyFile, readCreative} = {}) {
     function normalize(value) {
         return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
     }
-    async function validate(manifest) {
+    async function validate(manifest, {privateDraft = false} = {}) {
+        if (privateDraft) {
+            require(manifest.mode === "UNTIMED_PRIVATE_DRAFT" && manifest.target_at === null
+                && manifest.publishing_status === "HOLD", "Untimed private-only intent required");
+        }
         const c = manifest.creative_approval?.content;
         const qc = manifest.creative_approval?.final_export_qc;
         require(canonical(manifest.creative_policy) === canonical(pin)
@@ -40,7 +44,7 @@ function mayaCreativeGuard({verifyFile, readCreative} = {}) {
             && !normalize(c.visible_text.slice(0, 2).join(" ")).includes("adimayearnacommission"),
         "Unexpected or forbidden automatic overlay");
         const d = c.disclosure;
-        require(d?.compliant === true && typeof d.in_video_required === "boolean"
+        require(privateDraft || d?.compliant === true && typeof d.in_video_required === "boolean"
             && [d.text, d.approved_by, d.evidence].every(hasText)
             && (d.mode === "existing_video" && c.visible_text.some(line => line.includes(d.text))
                 || d.mode === "caption" && !d.in_video_required && c.caption.includes(d.text)),
@@ -55,8 +59,8 @@ function mayaCreativeGuard({verifyFile, readCreative} = {}) {
         "Verified final export QC required before upload");
         return {content: c, binding};
     }
-    async function verifyUpload(manifest) {
-        const validated = await validate(manifest);
+    async function verifyUpload(manifest, options) {
+        const validated = await validate(manifest, options);
         require(typeof manifest.path === "string" && manifest.path.startsWith("/")
             && manifest.path.split("/").at(-1) === manifest.filename
             && /^[a-zA-Z0-9_.-]+\.mp4$/.test(manifest.filename),
@@ -65,8 +69,8 @@ function mayaCreativeGuard({verifyFile, readCreative} = {}) {
         require(await verifyFile(manifest.path) === validated.content.media_sha256, "Approved media bytes changed");
         return validated;
     }
-    async function verifyPreview(manifest, observed) {
-        const {binding, content} = await validate(manifest);
+    async function verifyPreview(manifest, observed, options) {
+        const {binding, content} = await validate(manifest, options);
         require(typeof readCreative === "function", "Native creative readback unavailable");
         const evidence = await readCreative(manifest, observed);
         const age = Date.now() - Date.parse(evidence?.checked_at);

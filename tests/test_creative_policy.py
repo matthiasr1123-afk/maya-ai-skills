@@ -115,6 +115,23 @@ class CreativeProductionTest(unittest.TestCase):
         self.assertEqual(Path(result["caption_path"]).read_text(encoding="utf-8"), self.caption)
         self.assertEqual(sha256(Path(result["path"])), result["sha256"])
 
+    def test_private_auto_edit_delivery_exports_queue_handoff_but_never_publishing_handoff(self):
+        self.record["delivery_mode"] = "UNTIMED_PRIVATE_DRAFT"
+        self.record.pop("affiliate_disclosure_treatment")
+        pending, _ = self.run_process()
+        self.review(pending)
+        self.record["drive"] = {"id": "existing-approved-id", "title": self.output.name,
+                                "checked_at": "2025-12-11T19:00:00Z", "evidence": "readback fixture",
+                                "parent_ids": ["approved-test-folder"], "mime_type": "video/mp4",
+                                "sha256_checksum": self.final_hash, "size": str(self.output.stat().st_size)}
+        ready, _ = self.run_process()
+        self.assertEqual(ready["status"], "private_delivery_verified")
+        self.assertEqual(ready["queue_handoff"]["approved_sha256"], self.final_hash)
+        self.assertEqual(ready["queue_handoff"]["drive_id"], self.record["drive"]["id"])
+        self.assertEqual(ready["queue_handoff"]["publishing_status"], "HOLD")
+        self.assertIsNone(ready["queue_handoff"]["target_at"])
+        self.assertNotIn("publishing_handoff", ready)
+
     def test_drive_intent_rechecks_media_and_does_not_reissue_after_restart(self):
         pending, _ = self.run_process()
         self.review(pending)

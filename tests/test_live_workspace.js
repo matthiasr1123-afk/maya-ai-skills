@@ -121,3 +121,96 @@ test("same live adapter resumes from uncertain Sheets and Drive responses", asyn
     assert.match(fx.c.values[5].formattedValue, /Prior failure retained/);
     assert.deepEqual(fx.file.parent_ids, [scheduled, "other-parent"]);
 });
+
+test("untimed private reservation reads and writes only the exact queue row", async () => {
+    const privateManifest = {...manifest, mode: "UNTIMED_PRIVATE_DRAFT", publishing_status: "HOLD",
+        target_at: null, calendar_row: null};
+    const base = fixture();
+    base.q.values[8] = base.cell("Ready · untimed private preparation · Publishing HOLD");
+    const timedCells = base.tools.mcp__codex_apps__google_drive_get_spreadsheet_cells;
+    const writes = [];
+    base.tools.mcp__codex_apps__google_drive_get_spreadsheet_cells = async params => {
+        assert.deepEqual(params.ranges, ["'Posting Queue'!A5:W5", "'Posting Queue'!A9:W9"]);
+        const result = await timedCells({...params, ranges: [...params.ranges,
+            "'Posting Calendar'!A5:F5", "'Posting Calendar'!A13:F13"]});
+        result.structuredContent.sheets = result.structuredContent.sheets.slice(0, 1);
+        return result;
+    };
+    base.tools.mcp__codex_apps__google_drive_batch_update_spreadsheet = async ({requests}) => {
+        writes.push(...requests);
+        assert.equal(requests.length, 1);
+        const update = requests[0].updateCells;
+        assert.deepEqual(update.start, {sheetId: 1002254428, rowIndex: 8, columnIndex: 8});
+        base.q.values[8] = base.cell(update.rows[0].values[0].userEnteredValue.stringValue);
+        return {structuredContent: {spreadsheetId}};
+    };
+    const adapter = mayaLiveWorkspace(base.tools, {allowWrites: true});
+    const observed = {...privateManifest, draft_private: true, draft_reopened: true, untimed: true};
+    const result = await adapter.reserveDraft(privateManifest, observed);
+    assert.equal(result.calendar_row, null);
+    assert.equal(result.publishing_status, "HOLD");
+    assert.match(base.q.values[8].formattedValue, /untimed · Publishing HOLD/);
+    await adapter.reserveDraft(privateManifest, observed);
+    assert.equal(writes.length, 1);
+    await assert.rejects(adapter.recordQC(privateManifest, {}, "ignored"), /cannot write publication clearance/);
+});
+
+test("exact Auto-Edit revision preview and simulated promotion preserve the source lineage", async () => {
+    const fx = fixture();
+    const successor = {...manifest, mode: "UNTIMED_PRIVATE_DRAFT", target_at: null, calendar_row: null,
+        publishing_status: "HOLD", drive_id: "new-file", approved_sha256: "b".repeat(64),
+        filename: "new.mp4", hook: "First / Second", creative_approval: {content: {profile: "outlined"}}};
+    const proposal = {status: "pending_exact_queue_revision", queue_row: manifest.queue_row, review_row: 2,
+        current_drive_id: manifest.drive_id, current_sha256: manifest.approved_sha256, hook: successor.hook,
+        review_drive_id: successor.drive_id, review_sha256: successor.approved_sha256,
+        review_filename: successor.filename, caption: successor.caption, offer_id: successor.offer_id};
+    const clearance = {native_clear: true, checked_at: new Date().toISOString(),
+        source_sha256: proposal.current_sha256, approved_sha256: successor.approved_sha256};
+    const reviewHeader = {1: "Hook treatment", 2: "Hook text", 3: "Individual caption",
+        6: "Review Drive file ID", 7: "Review SHA-256", 9: "Source Drive file ID", 10: "Source SHA-256",
+        11: "Exact offer ID", 12: "Review status"};
+    const reviewRow = {1: "Outlined", 2: successor.hook, 3: successor.caption, 6: successor.drive_id,
+        7: successor.approved_sha256, 9: manifest.drive_id, 10: manifest.approved_sha256,
+        11: successor.offer_id, 12: "Visual approved · Publishing HOLD"};
+    const grid = data => ({values: Array.from({length: 14}, (_, i) => fx.cell(data[i] ?? ""))});
+    const read = fx.tools.mcp__codex_apps__google_drive_get_spreadsheet_cells;
+    fx.tools.mcp__codex_apps__google_drive_get_spreadsheet_cells = async params => {
+        assert.deepEqual(params.ranges, ["'Posting Queue'!A5:W5", "'Posting Queue'!A9:W9",
+            "'Auto-Edit Review'!A1:N1", "'Auto-Edit Review'!A2:N2"]);
+        const result = await read({...params, ranges: ["'Posting Queue'!A5:W5", "'Posting Queue'!A9:W9",
+            "'Posting Calendar'!A5:F5", "'Posting Calendar'!A13:F13"]});
+        result.structuredContent.sheets.push({properties: {title: "Auto-Edit Review", sheetId: 12112026},
+            data: [{startRow: 0, rowData: [grid(reviewHeader), grid(reviewRow)]}]});
+        return result;
+    };
+    fx.tools.mcp__codex_apps__google_drive_get_file_metadata = async ({fileId}) => ({
+        structuredContent: {id: fileId, title: successor.filename, sha256_checksum: successor.approved_sha256,
+            mime_type: "video/mp4", parent_ids: [approved]},
+    });
+    let writes = 0;
+    fx.tools.mcp__codex_apps__google_drive_batch_update_spreadsheet = async ({requests}) => {
+        writes++;
+        for (const {updateCells} of requests) {
+            assert.equal(updateCells.start.sheetId, 1002254428);
+            fx.q.values[updateCells.start.columnIndex] = fx.cell(updateCells.rows[0].values[0].userEnteredValue.stringValue);
+        }
+        return {structuredContent: {spreadsheetId}};
+    };
+    const integrity = {validate: async (_m, options) => assert.equal(options.privateDraft, true)};
+    const adapter = mayaLiveWorkspace(fx.tools, {allowWrites: true, integrity});
+    await assert.rejects(adapter.reconcileRevision(proposal, successor, clearance), /Preserve/);
+    fx.q.values[8] = fx.cell("Ready");
+    const prepared = await adapter.reconcileRevision(proposal, successor, clearance);
+    assert.equal(prepared.action, "proposed");
+    assert.equal(fx.q.values[12].formattedValue, manifest.drive_id);
+    assert.equal(writes, 0);
+    await assert.rejects(mayaLiveWorkspace(fx.tools, {integrity})
+        .reconcileRevision(proposal, successor, clearance, {preview: false}), /writes are disabled/);
+    assert.equal((await adapter.reconcileRevision(proposal, successor, clearance, {preview: false})).action,
+        "verified_current");
+    assert.equal(fx.q.values[12].formattedValue, successor.drive_id);
+    assert.match(fx.q.values[20].formattedValue, new RegExp(manifest.approved_sha256));
+    assert.equal((await adapter.reconcileRevision(proposal, successor, clearance, {preview: false})).action,
+        "already_current");
+    assert.equal(writes, 1);
+});
