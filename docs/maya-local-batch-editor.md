@@ -1,8 +1,8 @@
 # Maya local batch editor
 
-## `Ren Maya auto edit`
+## `Run Maya AutoEdit`
 
-When Mike says “Ren Maya auto edit,” run Maya Auto-Edit on the full batch. First check the current GitHub creative brief, Gemini learning log, and this editor guide. Resume from the existing checkpoint and reconcile source and export hashes to avoid repeating completed work.
+When Mike says “Run Maya AutoEdit,” run Maya Auto-Edit on the full batch. First check the current GitHub creative brief, Gemini learning log, and this editor guide. Resume from the existing checkpoint and reconcile source and export hashes to avoid repeating completed work.
 
 1. Give every usable clip a short, product-specific opening hook with Maya’s approved typography, timing, and safe placement.
 2. Trim 10-second footage to the documented 5–6 second target at normal speed. Keep the strongest natural movement and cut glitches and static endings. Flag clean cuts that need to stay under 5 seconds for review.
