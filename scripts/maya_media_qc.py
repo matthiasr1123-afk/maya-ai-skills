@@ -8,7 +8,11 @@ CHECKS = ("hook_readable_and_product_specific", "full_playback", "clean_edits_an
           "engaging_opening_and_visible_product", "caption_matches_video",
           "saved_sound_audible_fitting_and_rotated", "exact_garment_offer_and_variant",
           "required_disclosures", "hq_slot_clear_and_rotation_verified",
-          "no_duplicate_or_near_duplicate")
+          "no_duplicate_or_near_duplicate", "motion_within_first_second", "music_currently_cleared")
+
+
+REVIEW_EVIDENCE = ("playback", "hook", "edit", "product", "caption", "music",
+                   "disclosures", "duplicates", "rotation")
 
 
 def inspect_media(path, digest):
@@ -42,16 +46,21 @@ def record(batch, event, at):
             and instant(item["draft_checked_at"]) <= instant(event["checked_at"]) <= at,
             "QC must follow preparation of this exact draft and manifest")
     reviewer = event["reviewer"].strip()
-    require(reviewer and reviewer.casefold() != item["prepared_by"].strip().casefold(),
-            "Final reviewer must be independent of the preparer")
+    require(reviewer and reviewer.casefold() != item["prepared_by"].strip().casefold()
+            and event.get("independent") is True and str(event.get("review_url", "")).startswith("https://"),
+            "Final reviewer and linked evidence must be independent of the preparer")
     require(event["decision"] in {"pass", "corrected", "hold"} and bool(event["evidence"].strip()),
             "An explicit QC decision and independent evidence are required")
     review = {key: event[key] for key in ("manifest_sha256", "draft_id", "checked_at",
-                                         "reviewer", "decision", "evidence")}
+                                         "reviewer", "review_url", "decision", "evidence")}
+    review.update(approved_sha256=manifest["approved_sha256"], drive_id=manifest["drive_id"])
     if review["decision"] in {"pass", "corrected"}:
         review["review_disposition"] = review["decision"]
         review["decision"] = "pass"
         details = event["observed"]
+        require(all(isinstance(event.get("review_evidence", {}).get(key), str)
+                    and event["review_evidence"][key].strip() for key in REVIEW_EVIDENCE),
+                "QC must retain evidence for each review category")
         lines = details.get("hook_lines")
         require(isinstance(lines, list) and len(lines) == 2
                 and all(isinstance(line, str) and line.strip() for line in lines)
@@ -63,8 +72,11 @@ def record(batch, event, at):
                 and all(event["checks"].get(key) is True for key in CHECKS)
                 and bool(event["sound_rotation_evidence"].strip()),
                 "QC did not verify all creative and matching criteria")
-        review.update(observed=details, checks=event["checks"],
+        review.update(observed=details, checks=event["checks"], review_evidence=event["review_evidence"],
                       sound_rotation_evidence=event["sound_rotation_evidence"],
                       media=inspect_media(Path(manifest["path"]), manifest["approved_sha256"]))
     item["qc"] = review
+    if review["decision"] == "hold":
+        item["state"] = "qc_hold"
+        batch["state"] = "held_on_qc"
     batch.pop("approval", None)

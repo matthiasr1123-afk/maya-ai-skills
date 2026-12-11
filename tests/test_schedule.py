@@ -12,7 +12,7 @@ scripts = root / "scripts"
 sys.path.insert(0, str(scripts if scripts.is_dir() else root / "bin"))
 from maya_affiliate_status import ACCOUNT
 from maya_batch_edit import sha256
-from maya_media_qc import CHECKS
+from maya_media_qc import CHECKS, REVIEW_EVIDENCE
 from maya_schedule import (COMPOSER, SCHEDULED_FOLDER, binding, run, slot)
 
 NOW = datetime.fromisoformat("2026-12-11T08:00:00-08:00")
@@ -47,7 +47,7 @@ class SchedulerTest(unittest.TestCase):
                 "approved_sha256": sha256(path), "drive_id": f"drive-{number}",
                 "account": ACCOUNT, "filename": path.name, "caption": "Caption " + str(number),
                 "offer_id": str(10000000 + number % 2), "variant": "Black S", "anchor": "Black S",
-                "sound_title": "Song", "sound_artist": "Artist", "ai_label": "Creator labeled as AI-generated",
+                "sound_title": f"Song {number}", "sound_artist": "Artist", "ai_label": "Creator labeled as AI-generated",
                 "commercial_label": "Paid partnership", "audience": "Everyone", "ad_setting": "unchanged: off",
                 "terms": "Displayed terms", "path": str(path), "product_group": "pants" if number % 2 else "set",
                 "angle": "mirror" if number % 2 else "seated", "hook": f"Hook {number}", "reference": "ref",
@@ -82,6 +82,8 @@ class SchedulerTest(unittest.TestCase):
         return {"item": i, "manifest_sha256": item["manifest_sha256"], "draft_id": item["draft_id"],
                 "checked_at": STAMP, "reviewer": "Independent reviewer", "decision": "pass",
                 "evidence": "Watched the exact reopened draft and compared the listing and playlist",
+                "independent": True, "review_url": "https://www.tiktok.com/tiktokstudio/content?tab=draft",
+                "review_evidence": dict.fromkeys(REVIEW_EVIDENCE, "Fixture observation"),
                 "checks": dict.fromkeys(CHECKS, True), "sound_rotation_evidence": "Compared neighboring clips",
                 "observed": {**observed, "typography_profile": "serif",
                              "hook_lines": observed["hook"].split(" ", 1)}, **overrides}
@@ -262,8 +264,6 @@ class SchedulerTest(unittest.TestCase):
             self.call("qc", review)
         with self.assertRaisesRegex(ValueError, "creative and matching"):
             self.call("qc", self.qc_review(0, checks=dict.fromkeys(CHECKS, False)))
-        self.call("qc", self.qc_review(0, decision="hold"))
-        self.assertEqual(self.call("status")["next"]["prior_review"]["decision"], "hold")
         with self.assertRaises(ValueError):
             self.begin_submit(prepared)
         first = self.pass_qc(0)["batch_sha256"]
@@ -276,8 +276,23 @@ class SchedulerTest(unittest.TestCase):
             self.call("begin", {**prepared, "action": "begin_submit",
                                 "queue_qc": {**self.queue_qc(0), "status": "HOLD"}})
         self.call("qc", self.qc_review(0, decision="hold"))
-        self.assertEqual(self.call("status")["next"]["action"], "final_qc")
+        self.assertEqual(self.call("status")["next"]["action"], "held_on_qc")
+        with self.assertRaises(ValueError):
+            self.begin_submit(prepared)
 
+    def test_repeated_track_stops_approval_after_independent_per_item_reviews(self):
+        for row in self.request["candidates"]:
+            row["sound_title"] = "One song"
+        self.call("reserve", self.request)
+        for index in range(2):
+            _, event = self.prepare(index)
+            self.call("observe", event)
+            self.pass_qc(index)
+        status = self.call("status")["next"]
+        self.assertEqual(status["action"], "sound_rotation_hold")
+        self.assertIn("only one soundtrack", status["reason"])
+        with self.assertRaisesRegex(ValueError, "only one soundtrack"):
+            self.call("approve", {"batch_sha256": "unused", "confirmed_at": STAMP, "evidence": "approval"})
 
     def test_qc_decode_checks_real_media_and_rejects_bad_bytes(self):
         from maya_batch_edit import FFMPEG, run_command

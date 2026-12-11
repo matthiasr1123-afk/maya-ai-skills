@@ -129,7 +129,7 @@ def create_plan(state, request, at):
     for batch in batches.values():
         for item in batch["items"]:
             if item["state"] != "planned":
-                draft_only = item["state"] == "draft_verified" and batch["state"] != "running"
+                draft_only = item["state"] in {"draft_verified", "qc_hold"} and batch["state"] != "running"
                 blocked.append({**item["manifest"], "draft_id": item.get("draft_id"),
                                 "state": "private_draft" if draft_only else item["state"],
                                 "occupies_slot": item["state"] != "failed"})
@@ -209,6 +209,8 @@ def create_plan(state, request, at):
                     usage[row["product_group"]] >= desired_groups.get(row["product_group"], 0),
                     sum(row["angle"] == other.get("angle") for other in adjacent),
                     sum(row["hook"] == other.get("hook") for other in day.values()),
+                    sum((row["sound_title"], row["sound_artist"])
+                        == (other.get("sound_title"), other.get("sound_artist")) for other in adjacent),
                     *(-metric for metric in row["rank"]), row["asset_id"])
 
         selected = min(available, key=priority)
@@ -259,11 +261,23 @@ def queue_qc_matches(item, evidence, at):
             and fresh(evidence["checked_at"], at))
 
 
+def sound_rotation_issue(batch):
+    tracks = [(item["manifest"]["sound_title"].strip().casefold(),
+               item["manifest"]["sound_artist"].strip().casefold()) for item in batch["items"]]
+    if len(tracks) > 1 and len(set(tracks)) == 1:
+        return "Batch has only one soundtrack; rotate saved cleared audio before approval"
+    if any(left == right for left, right in zip(tracks, tracks[1:])):
+        return "Adjacent drafts repeat the same soundtrack; rotate before approval"
+    return None
+
+
 def record_approval(batch, event, at):
     require(batch["state"] == "running" and batch["shortfall"] == 0
             and all(item["state"] == "draft_verified" and item.get("qc", {}).get("decision") == "pass"
                     for item in batch["items"]),
             "Approval requires independent final QC PASS for all requested private drafts")
+    issue = sound_rotation_issue(batch)
+    require(issue is None, issue)
     observed = event.get("queue_qc", [])
     require(len(observed) == len(batch["items"])
             and all(queue_qc_matches(item, read, at) for item, read in zip(batch["items"], observed)),
@@ -320,6 +334,9 @@ def next_action(batch):
                 return {"action": "final_qc", "item": i, "manifest": item["manifest"],
                         "manifest_sha256": item["manifest_sha256"], "draft_id": item["draft_id"],
                         "prior_review": item.get("qc")}
+        issue = sound_rotation_issue(batch)
+        if issue:
+            return {"action": "sound_rotation_hold", "reason": issue}
         payload = approval_payload(batch)
         return {"action": "request_approval", "batch_sha256": binding(payload), "items": payload,
                 "reviews": [item["qc"] for item in batch["items"]]}
@@ -376,7 +393,12 @@ def acknowledge(state, batch, event, at):
     scope = state["scope"]["scheduling"]
     if "manifest_sha256" in event:
         require(event["manifest_sha256"] == item["manifest_sha256"], "Observation manifest changed")
-    if kind == "draft" and item["state"] == "preparing":
+    if kind == "qc" and item["state"] == "draft_verified":
+        from maya_media_qc import record
+        record(batch, event, at)
+    elif kind == "draft" and item["state"] in {"preparing", "draft_verified"}:
+        require(item["state"] == "preparing" or not item.get("prepared_by"),
+                "Existing verified draft provenance already recorded")
         draft_id = draft_readback(item, event, at)
         duplicates = any(other is not item and other.get("draft_id") == draft_id
                          for other_batch in scope["execution_v2"]["batches"].values()
