@@ -1,19 +1,23 @@
 > **Active Maya handoff:** Read [the current production section](docs/maya-creative-brief.md#current-production-handoff--december-8-2026-las-vegas) from main before product selection, Gemini prompts or manual editing. Use verified commerce first and label provisional views-based decisions. Older product priorities and source instructions are historical when they conflict. Metricool is restored; use timestamped Metrics and independent native TikTok evidence as documented in the handoff.
 
+## December 11 — Permanent Run Maya batch size
+
+Each new Run Maya batch delivers five approved 9:16 images and five matching eight-second Gemini prompts, one per approved image. The existing product-reference and quality checks apply to every slot.
+
 ## December 11 commerce source check
 
 A historical TikTok Shop Creator Center Affiliate Orders XLSX was retrieved and parsed. Its latest observed order date is December 8; the source timezone and current Creator Compass totals are unverified. Exact video IDs matched Metricool and product IDs came from Shop order rows. This verifies historical attribution, with detailed order-date and settlement-date rollups in the private Maya HQ commerce record. A fresh native export, current offers and variant stock, and unattended creator API access were not verified. The [performance snapshot](maya-performance-snapshot.json) records source coverage and status.
 
 ## December 8 analytics restoration
 
-Metricool 7649128 returned 47 recent and 201 wider-window IDs. The refreshed snapshot preserves the earlier rows and native observations. Use the current creative brief for rankings and the six-concept allocation. TikTok Shop commerce attribution is unverified for the newer leopard breakout.
+Metricool 7649128 returned 47 recent and 201 wider-window IDs. The refreshed snapshot preserves the earlier rows and native observations. Use the current creative brief for rankings and the current five-image allocation. TikTok Shop commerce attribution is unverified for the newer leopard breakout.
 
 ## Gemini generation handoff
 
 Every Run Maya video follows the [Gemini browser workflow](gemini-prompt-engineer.md#gemini-browser-workflow). Start each clip in New Chat, use the normal composer with a 9:16 portrait image and matching prompt, and leave finished clips in Gemini for later download.
 
 ## December 6, 2026 · December posting decision
-The [December posting plan](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/docs/maya-december-posting-plan.md) governs Maya Finds posting and product priorities. Keep the Nov 30–Dec 6 experiment scheduled end; its realized groups and equal-age commerce are inconclusive. Dec 7–13 target seven only after verifying account health, exact eligible offers and fully reviewed unique videos. Use Las Vegas time. Six distinct Maya assets per Run Maya; Cozy discontinued. Prioritize attributed commission, sales and GMV, then age-matched views. Auto-edit stays paused. Preserve historical evidence and treat any prior contrary cadence or priorities as historical.
+The [December posting plan](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/docs/maya-december-posting-plan.md) governs Maya Finds posting and product priorities. Keep the Nov 30–Dec 6 experiment scheduled end; its realized groups and equal-age commerce are inconclusive. Dec 7–13 target seven only after verifying account health, exact eligible offers and fully reviewed unique videos. Use Las Vegas time. Five distinct Maya assets per Run Maya; Cozy discontinued. Prioritize attributed commission, sales and GMV, then age-matched views. Auto-edit stays paused. Preserve historical evidence and treat any prior contrary cadence or priorities as historical.
 
 
 ## Metricool daily verification — 2026-12-06
