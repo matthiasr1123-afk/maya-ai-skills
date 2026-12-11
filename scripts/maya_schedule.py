@@ -243,101 +243,45 @@ def draft_readback(item, event, at):
     return native_id
 
 
-QC_CHECKS = (
-    "full_playback", "on_screen_hook", "approved_hook_style", "edit_acceptable",
-    "opening_action", "product_visible", "product_match", "variant_match",
-    "caption_complete", "music_audible", "music_commercially_cleared",
-    "disclosures_correct", "duplicate_clear", "sound_rotation_checked",
-)
-QC_EVIDENCE = (
-    "playback", "hook", "edit", "product", "caption", "music",
-    "disclosure", "duplicate", "sound_rotation",
-)
-
-
-def record_qc(batch, item, event, at):
-    """Bind independent media and Shop QC to the exact saved native draft."""
-    manifest = item["manifest"]
-    require(fresh(event["checked_at"], at)
-            and instant(event["checked_at"]) >= instant(item["draft_checked_at"]),
-            "QC must follow the exact verified draft")
-    require(event.get("manifest_sha256") == item["manifest_sha256"]
-            and event.get("draft_id") == item["draft_id"]
-            and event.get("approved_sha256") == manifest["approved_sha256"]
-            and event.get("account") == manifest["account"],
-            "QC source, draft or account identity changed")
-    require(isinstance(event.get("reviewer"), str) and event["reviewer"].strip()
-            and event.get("independent") is True
-            and isinstance(event.get("review_url"), str) and event["review_url"].startswith("https://"),
-            "Independent reviewer and source required")
-    require(event.get("decision") in {"PASS", "HOLD"}, "QC must PASS or HOLD")
-    if event["decision"] == "HOLD":
-        require(isinstance(event.get("hold_reason"), str) and event["hold_reason"].strip(),
-                "QC hold needs a specific reason")
-        item["qc"] = event
-        item["state"] = "qc_hold"
-        batch["state"] = "held_on_qc"
-        return
-    checks = event.get("checks", {})
-    evidence = event.get("evidence", {})
-    require(isinstance(checks, dict) and all(checks.get(k) is True for k in QC_CHECKS),
-            "Every pre-publishing quality check must pass")
-    require(isinstance(evidence, dict) and all(isinstance(evidence.get(k), str)
-            and evidence[k].strip() for k in QC_EVIDENCE), "QC must retain review evidence")
-    observed = event.get("observed", {})
-    require(isinstance(observed, dict) and same(manifest, observed,
-            ("filename", "caption", "offer_id", "variant", "anchor",
-             "sound_title", "sound_artist", "ai_label", "commercial_label")),
-            "Final video, caption, native music, product or disclosures differ")
-    require(observed.get("on_screen_hook") == manifest["hook"]
-            and observed.get("draft_id") == item["draft_id"],
-            "Reviewed hook or native draft identity changed")
-    item["qc"] = event
-
-
-def qc_ready(item):
-    review = item.get("qc")
-    return (isinstance(review, dict) and review.get("decision") == "PASS"
-            and review.get("manifest_sha256") == item["manifest_sha256"]
-            and review.get("draft_id") == item["draft_id"]
-            and review.get("approved_sha256") == item["manifest"]["approved_sha256"])
-
-
 def approval_payload(batch):
     return [{**item["manifest"], "draft_id": item["draft_id"],
              "manifest_sha256": item["manifest_sha256"],
              "qc_sha256": binding(item["qc"])} for item in batch["items"]]
 
 
-def check_batch_sound_rotation(batch):
-    """Do not accept a multi-draft batch with one repeated soundtrack."""
-    if len(batch["items"]) < 2:
-        return
-    tracks = [(row["manifest"]["sound_title"].strip().casefold(),
-               row["manifest"]["sound_artist"].strip().casefold())
-              for row in batch["items"]]
-    require(len(set(tracks)) > 1,
-            "Batch has only one soundtrack; rotate saved cleared audio before approval")
-    for left, right in zip(tracks, tracks[1:]):
-        if left == right:
-            require(False, "Adjacent drafts repeat the same soundtrack; rotate before approval")
+def queue_qc_matches(item, evidence, at):
+    manifest = item["manifest"]
+    return (evidence.get("status") in {"PASS", "CORRECTED"}
+            and evidence.get("draft_id") == item["draft_id"]
+            and evidence.get("drive_id") == manifest["drive_id"]
+            and evidence.get("approved_sha256") == manifest["approved_sha256"]
+            and evidence.get("qc_sha256") == binding(item["qc"])
+            and fresh(evidence["checked_at"], at))
 
 
 def record_approval(batch, event, at):
     require(batch["state"] == "running" and batch["shortfall"] == 0
-            and all(item["state"] == "draft_verified" and qc_ready(item) for item in batch["items"]),
-            "Approval requires all requested private drafts verified")
+            and all(item["state"] == "draft_verified" and item.get("qc", {}).get("decision") == "pass"
+                    for item in batch["items"]),
+            "Approval requires independent final QC PASS for all requested private drafts")
+    observed = event.get("queue_qc", [])
+    require(len(observed) == len(batch["items"])
+            and all(queue_qc_matches(item, read, at) for item, read in zip(batch["items"], observed)),
+            "Approval requires the same current QC pass in the Master Posting Queue")
     require(event["batch_sha256"] == binding(approval_payload(batch))
             and fresh(event["confirmed_at"], at) and instant(event["confirmed_at"]) >= max(
-                instant(item["draft_checked_at"]) for item in batch["items"])
+                instant(item["qc"]["checked_at"]) for item in batch["items"])
             and bool(event["evidence"].strip()), "Approval must bind the exact staged batch")
-    check_batch_sound_rotation(batch)
     batch["approval"] = event
 
 
 def approve_item(batch, item, event, at):
+    require(item.get("qc", {}).get("decision") == "pass", "Independent final QC PASS required")
+    require(queue_qc_matches(item, event.get("queue_qc", {}), at),
+            "Master Posting Queue QC hold, revision mismatch or missing readback")
     approval = batch.get("approval")
-    require(approval and qc_ready(item) and approval["batch_sha256"] == binding(approval_payload(batch)),
+    require(approval and fresh(approval["confirmed_at"], at)
+            and approval["batch_sha256"] == binding(approval_payload(batch)),
             "Exact batch approval required")
     require(fresh(event["checked_at"], at) and instant(event["checked_at"]) >= instant(approval["confirmed_at"])
             and draft_readback(item, event, at) == item["draft_id"]
@@ -368,19 +312,21 @@ def next_action(batch):
         if item["state"] == "planned":
             return {"action": "begin_prepare", "item": i, "manifest": item["manifest"],
                     "manifest_sha256": item["manifest_sha256"]}
-    for i, item in enumerate(batch["items"]):
-        if item["state"] == "draft_verified" and not qc_ready(item):
-            return {"action": "request_qc", "item": i, "draft_id": item["draft_id"],
-                    "manifest": item["manifest"], "manifest_sha256": item["manifest_sha256"]}
     if not batch.get("approval"):
         if batch["shortfall"]:
             return {"action": "shortfall", "prepared": len(batch["items"]), "requested": batch["requested"]}
+        for i, item in enumerate(batch["items"]):
+            if item.get("qc", {}).get("decision") != "pass":
+                return {"action": "final_qc", "item": i, "manifest": item["manifest"],
+                        "manifest_sha256": item["manifest_sha256"], "draft_id": item["draft_id"],
+                        "prior_review": item.get("qc")}
         payload = approval_payload(batch)
-        return {"action": "request_approval", "batch_sha256": binding(payload), "items": payload}
+        return {"action": "request_approval", "batch_sha256": binding(payload), "items": payload,
+                "reviews": [item["qc"] for item in batch["items"]]}
     for i, item in enumerate(batch["items"]):
         if item["state"] == "draft_verified":
             return {"action": "begin_submit", "item": i, "manifest": item["manifest"],
-                    "draft_id": item["draft_id"]}
+                    "draft_id": item["draft_id"], "qc": item["qc"], "qc_sha256": binding(item["qc"])}
     return {"action": "complete"}
 
 
@@ -410,10 +356,11 @@ def begin(batch, event, at):
         item["state"] = "submitting"
     item["intent"] = uuid.uuid4().hex
     item["intent_at"] = at.isoformat()
-    return {"action": ("reopen_draft" if item.get("draft_id") else "prepare_draft")
+    return {"item": event["item"], "action": ("reopen_draft" if item.get("draft_id") else "prepare_draft")
             if preparing else "submit_once", "intent": item["intent"],
             "manifest_sha256": item["manifest_sha256"], "manifest": manifest,
-            "draft_id": item.get("draft_id")}
+            "draft_id": item.get("draft_id"), "qc": item.get("qc"),
+            "variant_evidence": event.get("variant_evidence")}
 
 
 def acknowledge(state, batch, event, at):
@@ -429,9 +376,7 @@ def acknowledge(state, batch, event, at):
     scope = state["scope"]["scheduling"]
     if "manifest_sha256" in event:
         require(event["manifest_sha256"] == item["manifest_sha256"], "Observation manifest changed")
-    if kind == "qc" and item["state"] == "draft_verified":
-        record_qc(batch, item, event, at)
-    elif kind == "draft" and item["state"] == "preparing":
+    if kind == "draft" and item["state"] == "preparing":
         draft_id = draft_readback(item, event, at)
         duplicates = any(other is not item and other.get("draft_id") == draft_id
                          for other_batch in scope["execution_v2"]["batches"].values()
@@ -441,7 +386,9 @@ def acknowledge(state, batch, event, at):
                                            for row in local_blocks(state)), "Draft belongs to another asset")
         require(draft_id not in batch["existing_draft_ids"] or manifest["draft_id"] == draft_id,
                 "New draft resolved to an existing unrelated draft ID")
-        item.update(draft_id=draft_id, state="draft_verified", draft_checked_at=event["checked_at"])
+        require(bool(event.get("prepared_by", "").strip()), "Draft preparation identity required")
+        item.update(draft_id=draft_id, state="draft_verified", draft_checked_at=event["checked_at"],
+                    prepared_by=event["prepared_by"])
         if batch["shortfall"] and all(row["state"] == "draft_verified" for row in batch["items"]):
             batch["state"] = "shortfall"
     elif kind == "receipt" and item["state"] == "submitting":
@@ -520,6 +467,10 @@ def run(root, command, batch_id=None, event=None, *, at=None):
                 return reconciliation(item)
             if command == "begin":
                 result = begin(batch, event, at)
+            elif command == "qc":
+                from maya_media_qc import record
+                record(batch, event, at)
+                result = next_action(batch)
             elif command == "approve":
                 record_approval(batch, event, at)
                 result = next_action(batch)
@@ -540,7 +491,7 @@ def main(args):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", required=True, type=Path)
     parser.add_argument("command", choices=("plan", "reserve", "status", "begin",
-                                            "approve", "observe", "reconciliation"))
+                                            "approve", "qc", "observe", "reconciliation"))
     parser.add_argument("batch_id", nargs="?")
     parser.add_argument("--event", type=Path, help="Private JSON input for this stage")
     options = parser.parse_args(args)

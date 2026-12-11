@@ -5,13 +5,15 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 root = Path(__file__).resolve().parents[1]
 scripts = root / "scripts"
 sys.path.insert(0, str(scripts if scripts.is_dir() else root / "bin"))
 from maya_affiliate_status import ACCOUNT
 from maya_batch_edit import sha256
-from maya_schedule import (COMPOSER, QC_CHECKS, QC_EVIDENCE, SCHEDULED_FOLDER, create_plan, run, slot)
+from maya_media_qc import CHECKS
+from maya_schedule import (COMPOSER, SCHEDULED_FOLDER, binding, run, slot)
 
 NOW = datetime.fromisoformat("2026-12-11T08:00:00-08:00")
 TARGETS = [f"2026-12-{day}T{hour}:00:00-08:00"
@@ -45,7 +47,7 @@ class SchedulerTest(unittest.TestCase):
                 "approved_sha256": sha256(path), "drive_id": f"drive-{number}",
                 "account": ACCOUNT, "filename": path.name, "caption": "Caption " + str(number),
                 "offer_id": str(10000000 + number % 2), "variant": "Black S", "anchor": "Black S",
-                "sound_title": f"Song {number}", "sound_artist": "Artist", "ai_label": "Creator labeled as AI-generated",
+                "sound_title": "Song", "sound_artist": "Artist", "ai_label": "Creator labeled as AI-generated",
                 "commercial_label": "Paid partnership", "audience": "Everyone", "ad_setting": "unchanged: off",
                 "terms": "Displayed terms", "path": str(path), "product_group": "pants" if number % 2 else "set",
                 "angle": "mirror" if number % 2 else "seated", "hook": f"Hook {number}", "reference": "ref",
@@ -68,37 +70,45 @@ class SchedulerTest(unittest.TestCase):
         observed.update(draft_id=token["draft_id"] or str(16000000 + i),
                         time_picker_closed=True, timeline_saved=True, draft_private=True,
                         draft_reopened=True, preview_caption=observed["caption"])
-        event = self.ready(kind="draft", item=i, intent=token["intent"], readback=observed)
+        event = self.ready(kind="draft", item=i, intent=token["intent"], readback=observed,
+                           prepared_by="First reviewer")
         return token, event
 
-    def qc(self, i, *, decision="PASS", changes=None):
-        batch = self.call("status")["batch"]
-        item = batch["items"][i]
-        m = item["manifest"]
-        observed = {key: m[key] for key in
-                    ("filename", "caption", "offer_id", "variant", "anchor",
-                     "sound_title", "sound_artist", "ai_label", "commercial_label")}
-        observed.update(draft_id=item["draft_id"], on_screen_hook=m["hook"])
-        report = {"kind": "qc", "item": i, "intent": item["intent"],
-                  "checked_at": STAMP, "manifest_sha256": item["manifest_sha256"],
-                  "draft_id": item["draft_id"], "approved_sha256": m["approved_sha256"],
-                  "account": ACCOUNT, "reviewer": "Independent QC",
-                  "review_url": "https://www.tiktok.com/tiktokstudio/content?tab=draft",
-                  "independent": True, "decision": decision,
-                  "checks": {key: True for key in QC_CHECKS},
-                  "evidence": {key: "Verified native and full playback" for key in QC_EVIDENCE},
-                  "observed": observed, "hold_reason": "Hook missing" if decision == "HOLD" else ""}
-        if changes:
-            report.update(changes)
-        return self.call("observe", report)
+    def qc_review(self, i, **overrides):
+        item = self.call("status")["batch"]["items"][i]
+        observed = {key: item["manifest"][key] for key in ("approved_sha256", "hook", "caption",
+                    "sound_title", "sound_artist", "offer_id", "variant", "commercial_label", "ai_label",
+                    "target_at")}
+        return {"item": i, "manifest_sha256": item["manifest_sha256"], "draft_id": item["draft_id"],
+                "checked_at": STAMP, "reviewer": "Independent reviewer", "decision": "pass",
+                "evidence": "Watched the exact reopened draft and compared the listing and playlist",
+                "checks": dict.fromkeys(CHECKS, True), "sound_rotation_evidence": "Compared neighboring clips",
+                "observed": {**observed, "typography_profile": "serif",
+                             "hook_lines": observed["hook"].split(" ", 1)}, **overrides}
+
+    def pass_qc(self, i):
+        with patch("maya_media_qc.inspect_media", return_value={"full_decode": True}):
+            return self.call("qc", self.qc_review(i))
 
     def approve(self):
         approval = self.call("status")["next"]
+        while approval["action"] == "final_qc":
+            approval = self.pass_qc(approval["item"])
         return self.call("approve", {"batch_sha256": approval["batch_sha256"],
-                                     "confirmed_at": STAMP, "evidence": "Owner accepted displayed terms"})
+                                     "confirmed_at": STAMP, "evidence": "Owner accepted displayed terms",
+                                     "queue_qc": [self.queue_qc(i) for i in range(self.request["count"])]})
+
+    def queue_qc(self, index):
+        item = self.call("status")["batch"]["items"][index]
+        if "qc" not in item:
+            return {}
+        return {"draft_id": item["draft_id"], "drive_id": item["manifest"]["drive_id"],
+                "approved_sha256": item["manifest"]["approved_sha256"], "status": "PASS",
+                "qc_sha256": binding(item["qc"]), "checked_at": STAMP}
 
     def begin_submit(self, event):
-        return self.call("begin", {**event, "action": "begin_submit"})
+        return self.call("begin", {**event, "action": "begin_submit",
+                                   "queue_qc": self.queue_qc(event["item"])})
 
     def receipt(self, i, token, state="scheduled"):
         m = token["manifest"]
@@ -160,11 +170,6 @@ class SchedulerTest(unittest.TestCase):
             _, event = self.prepare(i)
             self.call("observe", event)
             prepared.append(event)
-        with self.assertRaises(ValueError):
-            self.call("approve", {"batch_sha256": "premature", "confirmed_at": STAMP,
-                                  "evidence": "not QC reviewed"})
-        self.qc(0)
-        self.qc(1)
         self.approve()
         for i, event in enumerate(prepared):
             token = self.begin_submit(event)
@@ -194,8 +199,6 @@ class SchedulerTest(unittest.TestCase):
         self.call("observe", first)
         _, second = self.prepare(1)
         self.call("observe", second)
-        self.qc(0)
-        self.qc(1)
         self.approve()
         pending = self.begin_submit(first)
         receipt = self.receipt(0, pending, "failed")
@@ -216,44 +219,6 @@ class SchedulerTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.begin_submit(event)
 
-    def test_qc_rejects_wrong_hook_and_unreviewed_submission(self):
-        self.call("reserve", self.request)
-        for i in range(2):
-            _, event = self.prepare(i)
-            self.call("observe", event)
-        self.assertEqual(self.call("status")["next"]["action"], "request_qc")
-        with self.assertRaises(ValueError):
-            self.qc(0, changes={"observed": {}})
-        self.assertEqual(self.call("status")["next"]["action"], "request_qc")
-        self.qc(0)
-        self.assertEqual(self.call("status")["next"]["action"], "request_qc")
-        self.assertEqual(self.call("status")["next"]["item"], 1)
-        self.qc(1)
-        self.assertEqual(self.call("status")["next"]["action"], "request_approval")
-
-    def test_batch_audio_rotation_blocks_repeated_music(self):
-        self.request["candidates"][0]["sound_title"] = "Only Song"
-        self.request["candidates"][1]["sound_title"] = "Only Song"
-        self.request["candidates"][2]["sound_title"] = "Only Song"
-        self.request["candidates"][3]["sound_title"] = "Only Song"
-        self.call("reserve", self.request)
-        for i in range(2):
-            _, event = self.prepare(i)
-            self.call("observe", event)
-            self.qc(i)
-        with self.assertRaisesRegex(ValueError, "only one soundtrack"):
-            self.approve()
-
-    def test_independent_qc_hold_blocks_entire_batch(self):
-        self.call("reserve", self.request)
-        for i in range(2):
-            _, event = self.prepare(i)
-            self.call("observe", event)
-        self.qc(0, decision="HOLD")
-        self.assertEqual(self.call("status")["next"]["action"], "held_on_qc")
-        with self.assertRaises(ValueError):
-            self.qc(1)
-
     def test_stale_snapshot_wrong_offset_changed_file_and_approval(self):
         with self.assertRaises(ValueError):
             slot("2026-07-01T13:00:00-08:00")
@@ -273,10 +238,62 @@ class SchedulerTest(unittest.TestCase):
             self.call("observe", event)
         with self.assertRaises(ValueError):
             self.call("approve", {"batch_sha256": "other", "confirmed_at": STAMP, "evidence": "old approval"})
-        self.qc(0)
-        self.qc(1)
         with self.assertRaises(ValueError):
             self.begin_submit(event)
+
+
+    def test_missing_rejected_or_self_review_cannot_approve(self):
+        self.request["count"] = 1
+        self.call("reserve", self.request)
+        _, prepared = self.prepare(0)
+        self.call("observe", prepared)
+        self.assertEqual(self.call("status")["next"]["action"], "final_qc")
+        with self.assertRaisesRegex(ValueError, "independent final QC PASS"):
+            self.call("approve", {"batch_sha256": "fake", "confirmed_at": STAMP, "evidence": "approval"})
+        with self.assertRaisesRegex(ValueError, "independent of the preparer"):
+            self.call("qc", self.qc_review(0, reviewer=" first REVIEWER "))
+        with self.assertRaisesRegex(ValueError, "two actual on-screen hook lines"):
+            review = self.qc_review(0)
+            review["observed"]["hook_lines"] = [review["observed"]["hook"]]
+            self.call("qc", review)
+        with self.assertRaisesRegex(ValueError, "creative and matching"):
+            review = self.qc_review(0)
+            review["observed"]["sound_artist"] = "Same title, wrong artist"
+            self.call("qc", review)
+        with self.assertRaisesRegex(ValueError, "creative and matching"):
+            self.call("qc", self.qc_review(0, checks=dict.fromkeys(CHECKS, False)))
+        self.call("qc", self.qc_review(0, decision="hold"))
+        self.assertEqual(self.call("status")["next"]["prior_review"]["decision"], "hold")
+        with self.assertRaises(ValueError):
+            self.begin_submit(prepared)
+        first = self.pass_qc(0)["batch_sha256"]
+        with self.assertRaisesRegex(ValueError, "same current QC pass"):
+            self.call("approve", {"batch_sha256": first, "confirmed_at": STAMP, "evidence": "approval",
+                                  "queue_qc": [{**self.queue_qc(0), "status": "HOLD"}]})
+        self.call("approve", {"batch_sha256": first, "confirmed_at": STAMP, "evidence": "approval",
+                              "queue_qc": [self.queue_qc(0)]})
+        with self.assertRaisesRegex(ValueError, "QC hold"):
+            self.call("begin", {**prepared, "action": "begin_submit",
+                                "queue_qc": {**self.queue_qc(0), "status": "HOLD"}})
+        self.call("qc", self.qc_review(0, decision="hold"))
+        self.assertEqual(self.call("status")["next"]["action"], "final_qc")
+
+
+    def test_qc_decode_checks_real_media_and_rejects_bad_bytes(self):
+        from maya_batch_edit import FFMPEG, run_command
+        from maya_media_qc import inspect_media
+
+        path = self.root / "technical.mp4"
+        run_command([FFMPEG, "-nostdin", "-v", "error", "-f", "lavfi", "-i",
+                     "color=c=navy:s=90x160:d=0.2", "-pix_fmt", "yuv420p", str(path)])
+        verified = inspect_media(path, sha256(path))
+        self.assertTrue(verified["full_decode"])
+        self.assertEqual((verified["width"], verified["height"]), (90, 160))
+        with self.assertRaisesRegex(ValueError, "hash"):
+            inspect_media(path, "wrong")
+        path.write_bytes(b"undecodable")
+        with self.assertRaises(ValueError):
+            inspect_media(path, sha256(path))
 
 
 if __name__ == "__main__":

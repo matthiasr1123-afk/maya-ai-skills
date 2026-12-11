@@ -23,7 +23,8 @@ test("private draft reopens by native ID and requires exact time and captions", 
 
 test("submit depends on client policy and a unique final button", async () => {
     const manifest = {caption: "Exact caption"};
-    const intent = {action: "submit_once", intent: "checkpoint", draft_id: "12345678900", manifest};
+    const intent = {action: "submit_once", intent: "checkpoint", draft_id: "12345678900", manifest,
+        manifest_sha256: "fixture", qc: {decision: "pass", draft_id: "12345678900", manifest_sha256: "fixture"}};
     let confirmation = false;
     let hits = [];
     let controls = "20 button Schedule";
@@ -36,6 +37,7 @@ test("submit depends on client policy and a unique final button", async () => {
         assertExactOpenDraft: async () => true,
         assertFinalConfirmationControl: async () => confirmation,
     });
+    await assert.rejects(studio.submit({...intent, qc: null}), /QC PASS/);
     await assert.rejects(studio.submit(intent), /confirmation unavailable/);
     assert.deepEqual(hits, []);
     confirmation = true;
@@ -44,6 +46,8 @@ test("submit depends on client policy and a unique final button", async () => {
     assert.deepEqual(hits, []);
     controls = "20 button Schedule";
     await studio.submit(intent);
+    assert.deepEqual(hits, [20]);
+    await assert.rejects(studio.submit(intent), /already used/);
     assert.deepEqual(hits, [20]);
 });
 

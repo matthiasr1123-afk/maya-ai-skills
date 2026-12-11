@@ -3,6 +3,7 @@
 // functions for the running client. This library never connects to Chrome itself.
 function mayaStudio(app, read) {
     const studio = "https://www.tiktok.com/tiktokstudio/";
+    const dispatched = new Set();
     const snapshot = () => app.getAXState({emit: false, disableDiffing: true});
     const key = (value) => app.pressKey(value);
     const assert = (condition, message) => {
@@ -54,6 +55,8 @@ function mayaStudio(app, read) {
         const manifest = intent.manifest;
         if (intent.action === "reopen_draft") return openDraft(manifest, intent.draft_id);
 
+        assert(!dispatched.has(intent.intent), "Preparation intent already used; recover by readback");
+        dispatched.add(intent.intent);
         await read.openEmptyComposer(manifest);
         let state = await wait(value => /^\s*\d+ button Select videos$/m.test(value), "empty upload control");
         await click(/^\d+ button Select videos$/, state);
@@ -71,7 +74,7 @@ function mayaStudio(app, read) {
             "uploaded filename and description field");
         await fill(/^\d+ text entry area \(settable\)/, state, manifest.caption);
         await read.assertCaption(manifest);
-        await read.attachExactShowcaseOffer(manifest);
+        await read.attachExactShowcaseOffer({...manifest, variant_evidence: intent.variant_evidence});
         await read.attachAndReopenFavorite(manifest);
         await read.applyNativeDisclosures(manifest);
         await read.setAndCommitLocalSlot(manifest);
@@ -86,12 +89,20 @@ function mayaStudio(app, read) {
     async function submit(intent) {
         assert(intent.action === "submit_once" && intent.intent && intent.draft_id,
             "Checkpointed submission intent required");
+        assert(intent.qc?.decision === "pass"
+            && intent.qc.draft_id === intent.draft_id
+            && intent.qc.manifest_sha256 === intent.manifest_sha256,
+        "Checkpointed final QC PASS required");
+        assert(!dispatched.has(intent.intent), "Submission intent already used; recover by readback");
         // This control MUST run through the action-time policy. A denied call or transport
         // exception is an unknown outcome and must be resolved by observe(), never re-clicked.
         assertComposer(await read.composer(intent.manifest), intent.manifest);
         const state = await snapshot();
         assert(await read.assertExactOpenDraft(state, intent.draft_id), "Wrong draft before final click");
         assert(await read.assertFinalConfirmationControl(intent, state), "Action-time confirmation unavailable");
+        const scheduleButton = state.split("\n").filter(line => /^\s*\d+ button Schedule$/.test(line));
+        assert(scheduleButton.length === 1, "Expected one final Schedule button");
+        dispatched.add(intent.intent);
         await click(/^\d+ button Schedule$/, state, "final Schedule button");
     }
 
