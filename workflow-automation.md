@@ -4,6 +4,10 @@ Read MAYA-FINDS-HQ.md first, then its current creative handoff, maya-performance
 
 ## Mandatory publishing handoff — current contract
 
+### Fast-path scheduling execution — December 10 manual baseline
+Owner reports a successful manual TikTok Studio scheduling submission in approximately 15 seconds, with product attached, no selected music, and a visible future scheduled row. Actual publication remains unverified. For a prepared eligible queue entry, reuse recorded evidence and check only changed or missing fields; do not repeat inventory, analytics, caption creation, historical audits or rendering. Resolve duplicate uncertainty using available lineage and native evidence; hold only affected entries. Use native Studio and immutable Approved bytes. Keep applicable disclosure and native label requirements. Music selection is a separate capability test; do not assume it is required for technical acceptance, and use no added audio only when authorized and appropriate. First test one eligible entry, with a five-minute active browser target; if blocked, record the exact step and stop rather than repeat broad audits. Verify settled receipt and later publication separately. No bulk expansion until acceptance passes. No new spending or schedule changes.
+
+
 **Caption and publishing settings — current owner direction.** Draft one creative line and two to four relevant hashtags. The Post caption contains only those two elements. Do not add a commission line, an ad caption prefix, a separate disclosure-caption field or an automatic overlay. Preserve Approved footage and existing posts. If TikTok or applicable rules require commercial or AI labeling or another disclosure for a specific post and the owner declines it, keep that post on hold with no submission. A caption draft does not establish publishing eligibility. Any separately authorized footage correction goes through the editing stage and requires a new Approved Drive file ID and verified hash.
 
 
