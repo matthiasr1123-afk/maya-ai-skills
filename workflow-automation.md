@@ -93,3 +93,12 @@ For Run Maya Auto-Schedule, prefer Maya's existing saved native TikTok commercia
 The owner confirmed current commercial use for Maya's saved sounds and separately confirmed acceptance of TikTok's submission terms for the pilot. Add the exact saved track through Studio Favorites, save, then reopen the timeline to verify persistence even when the parent preview still says Original sound. The pilot used this verified native timeline check.
 
 The one native submission produced a post ID and initially reported Processing. Studio then showed Failed to publish. The information icon gave a generic error and Retry did not show a future slot or confirm whether it preserves scheduling. Zero posts were confirmed scheduled. Keep the failed ID in the private queue, avoid a blind retry, and require another explicitly future-dated pilot and a successful native readback before bulk scheduling.
+
+
+### Failed native pilot recovery — December 10, 2026
+
+Observed pilot ID 7717889466253282573 transitioned Processing -> Failed to publish with only generic "Something went wrong. Please try again." No successful scheduling receipt; all bulk submissions remain gated. Treat failure reason as unknown. Do NOT click Retry without confirming whether it preserves the original future time and whether the failed post is still linked to a native draft.
+
+Before another submission, read native Posts/Scheduled/Failed/Published lists and account status, and inspect the failed post and any notices. Reconcile exact original file, product attachment, native sound, commercial/AI labeling, intended local slot and account. Check for evidence of a draft or hidden/private live post. Record findings and exact state.
+
+The recovery test should use the same authorized signed-in normal Chrome session, not unsupported automation or private APIs. If native Studio offers a clear option to edit/reschedule failed content, verify that the target is FUTURE local time before submitting. If Retry is ambiguous, do not use it; if appropriate create exactly one new future-dated pilot from the verified derivative after reconciling the failed ID and confirming no duplicate. Compare this one controlled result; if it fails again, stop live submissions and report evidence for account/support troubleshooting. Do not attempt 79 uploads to diagnose one failure. Before broad scheduling, require actual native scheduled post ID and readback of time, product, labels and sound. Keep the user's existing schedules untouched and spend $0.
