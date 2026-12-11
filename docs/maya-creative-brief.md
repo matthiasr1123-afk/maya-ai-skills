@@ -11,6 +11,8 @@ Metricool exact @maya._.finds URLs, brand 7649128, observed 2026-12-11T14:58:59.
 
 Apply this requirement to every future Maya export. When editing, choose one of the two treatments below, write both lines for the actual product and deliver a matching UTF-8 caption text file. Reuse the exact saved individual caption when one exists. Bind it to the source Drive file ID and SHA-256. Hold delivery if the two-line hook or caption is missing. The hook-free clean option and generic Arial Bold treatment are retired. This section supersedes earlier instructions about clean controls or optional hook overlays. Keep Auto-Schedule separate and preserve prior Approved files pending owner approval of any replacement.
 
+**Creative changes require approval.** Never add “Ad · I may earn a commission” or any other unapproved overlay, whether rendered into the MP4 or added with Studio Text. Keep the approved two-line hook, saved caption, and required native Paid partnership and AI-generated disclosures. Put the draft on HOLD when compliant disclosure is insufficient or unverified. Get approval for the exact wording, placement, and duration of any additional required treatment before applying it across videos.
+
 | Published Maya reference | Verified visual treatment | Local editor profile |
 | --- | --- | --- |
 | [Leopard set](https://www.tiktok.com/@maya._.finds/video/7715115421652782350) | Large white regular serif product title, flanked by charcoal hearts, with a smaller bold white sans-serif subtitle. Center both lines with visible glyphs around 51% and 58% of frame height. Use a fine dark edge and subtle shadow. The published copy reads “🖤 leopard set 🖤” and “matching set season”. | `serif` uses Georgia and Avenir Next Bold |
