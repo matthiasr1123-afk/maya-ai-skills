@@ -11,7 +11,7 @@ scripts = root / "scripts"
 sys.path.insert(0, str(scripts if scripts.is_dir() else root / "bin"))
 from maya_affiliate_status import ACCOUNT
 from maya_batch_edit import sha256
-from maya_schedule import (COMPOSER, SCHEDULED_FOLDER, create_plan, run, slot)
+from maya_schedule import (COMPOSER, QC_CHECKS, QC_EVIDENCE, SCHEDULED_FOLDER, create_plan, run, slot)
 
 NOW = datetime.fromisoformat("2026-12-11T08:00:00-08:00")
 TARGETS = [f"2026-12-{day}T{hour}:00:00-08:00"
@@ -70,6 +70,27 @@ class SchedulerTest(unittest.TestCase):
                         draft_reopened=True, preview_caption=observed["caption"])
         event = self.ready(kind="draft", item=i, intent=token["intent"], readback=observed)
         return token, event
+
+    def qc(self, i, *, decision="PASS", changes=None):
+        batch = self.call("status")["batch"]
+        item = batch["items"][i]
+        m = item["manifest"]
+        observed = {key: m[key] for key in
+                    ("filename", "caption", "offer_id", "variant", "anchor",
+                     "sound_title", "sound_artist", "ai_label", "commercial_label")}
+        observed.update(draft_id=item["draft_id"], on_screen_hook=m["hook"])
+        report = {"kind": "qc", "item": i, "intent": item["intent"],
+                  "checked_at": STAMP, "manifest_sha256": item["manifest_sha256"],
+                  "draft_id": item["draft_id"], "approved_sha256": m["approved_sha256"],
+                  "account": ACCOUNT, "reviewer": "Independent QC",
+                  "review_url": "https://www.tiktok.com/tiktokstudio/content?tab=draft",
+                  "independent": True, "decision": decision,
+                  "checks": {key: True for key in QC_CHECKS},
+                  "evidence": {key: "Verified native and full playback" for key in QC_EVIDENCE},
+                  "observed": observed, "hold_reason": "Hook missing" if decision == "HOLD" else ""}
+        if changes:
+            report.update(changes)
+        return self.call("observe", report)
 
     def approve(self):
         approval = self.call("status")["next"]
@@ -139,6 +160,11 @@ class SchedulerTest(unittest.TestCase):
             _, event = self.prepare(i)
             self.call("observe", event)
             prepared.append(event)
+        with self.assertRaises(ValueError):
+            self.call("approve", {"batch_sha256": "premature", "confirmed_at": STAMP,
+                                  "evidence": "not QC reviewed"})
+        self.qc(0)
+        self.qc(1)
         self.approve()
         for i, event in enumerate(prepared):
             token = self.begin_submit(event)
@@ -168,6 +194,8 @@ class SchedulerTest(unittest.TestCase):
         self.call("observe", first)
         _, second = self.prepare(1)
         self.call("observe", second)
+        self.qc(0)
+        self.qc(1)
         self.approve()
         pending = self.begin_submit(first)
         receipt = self.receipt(0, pending, "failed")
@@ -188,6 +216,31 @@ class SchedulerTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.begin_submit(event)
 
+    def test_qc_rejects_wrong_hook_and_unreviewed_submission(self):
+        self.call("reserve", self.request)
+        for i in range(2):
+            _, event = self.prepare(i)
+            self.call("observe", event)
+        self.assertEqual(self.call("status")["next"]["action"], "request_qc")
+        with self.assertRaises(ValueError):
+            self.qc(0, changes={"observed": {}})
+        self.assertEqual(self.call("status")["next"]["action"], "request_qc")
+        self.qc(0)
+        self.assertEqual(self.call("status")["next"]["action"], "request_qc")
+        self.assertEqual(self.call("status")["next"]["item"], 1)
+        self.qc(1)
+        self.assertEqual(self.call("status")["next"]["action"], "request_approval")
+
+    def test_independent_qc_hold_blocks_entire_batch(self):
+        self.call("reserve", self.request)
+        for i in range(2):
+            _, event = self.prepare(i)
+            self.call("observe", event)
+        self.qc(0, decision="HOLD")
+        self.assertEqual(self.call("status")["next"]["action"], "held_on_qc")
+        with self.assertRaises(ValueError):
+            self.qc(1)
+
     def test_stale_snapshot_wrong_offset_changed_file_and_approval(self):
         with self.assertRaises(ValueError):
             slot("2026-07-01T13:00:00-08:00")
@@ -207,6 +260,8 @@ class SchedulerTest(unittest.TestCase):
             self.call("observe", event)
         with self.assertRaises(ValueError):
             self.call("approve", {"batch_sha256": "other", "confirmed_at": STAMP, "evidence": "old approval"})
+        self.qc(0)
+        self.qc(1)
         with self.assertRaises(ValueError):
             self.begin_submit(event)
 
