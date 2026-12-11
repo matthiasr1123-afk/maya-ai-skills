@@ -3,6 +3,7 @@
 import argparse
 from contextlib import contextmanager
 import fcntl
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -124,12 +125,25 @@ def screen(path, data=None):
 
 
 def edit_spec(item):
+    spec = {"version": RENDER_VERSION}
+    if "keep_frames" in item:
+        ranges = item["keep_frames"]
+        if not isinstance(ranges, list) or not ranges:
+            raise ValueError("keep_frames must contain one or more frame ranges")
+        end = 0
+        for bounds in ranges:
+            if (not isinstance(bounds, list) or len(bounds) != 2
+                    or any(type(frame) is not int for frame in bounds)
+                    or not end <= bounds[0] < bounds[1]):
+                raise ValueError("Frame ranges must be ordered, nonoverlapping [start, end) pairs")
+            end = bounds[1]
+        spec["keep_frames"] = ranges
     style = item.get("style", "standard")
     hook = item.get("hook", "").strip()
     if style == "clean":
         if hook or "hook_y" in item or "hook_seconds" in item:
             raise ValueError("Clean takes cannot specify an overlay")
-        return {"version": RENDER_VERSION, "style": style}
+        return {**spec, "style": style}
     if style not in FONTS:
         raise ValueError("Choose standard, seasonal or clean")
     if not hook or len(hook) > 32 or len(hook.splitlines()) != 1 or "\x00" in hook:
@@ -138,29 +152,34 @@ def edit_spec(item):
     seconds = float(item.get("hook_seconds", 2.0))
     if not 0.12 <= height <= 0.68 or not 1 <= seconds <= 3:
         raise ValueError("Hook placement or timing out of range")
-    return {"version": RENDER_VERSION, "hook": hook, "style": style, "hook_y": height,
+    return {**spec, "hook": hook, "style": style, "hook_y": height,
             "hook_seconds": seconds, "font_sha256": sha256(FONT_DIR / FONTS[style])}
 
 
 def encode(source, spec, staged):
     command = [FFMPEG, "-nostdin", "-v", "error", "-xerror", "-i", str(source),
                "-map", "0:v:0", "-map_metadata", "0"]
+    filters = []
+    if "keep_frames" in spec:
+        selected = "+".join(f"between(n,{start},{end - 1})" for start, end in spec["keep_frames"])
+        filters.extend([f"select='{selected}'", "setpts=N/FRAME_RATE/TB"])
     if spec["style"] != "clean":
         (staged.parent / "hook.txt").write_text(spec["hook"], encoding="utf-8")
         font = FONT_DIR / FONTS[spec["style"]]
-        filters = (
+        filters.append(
             f"drawtext=fontfile={font}:"
             "textfile=hook.txt:expansion=none:fontcolor=white:fontsize=w*0.047:"
             f"borderw=2:bordercolor=black@0.85:x=(w-tw)/2:y=h*{spec['hook_y']}:"
             f"enable='lt(t,{spec['hook_seconds']})'"
         )
-        command.extend(["-vf", filters])
+    if filters:
+        command.extend(["-vf", ",".join(filters)])
     command += ["-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
                 "-movflags", "+faststart", str(staged)]
     run_command(command, cwd=staged.parent)
 
 
-def validate_export(path, source_video, source_screen):
+def validate_export(path, source_video, expected_timeline):
     data = metadata(path)
     video = video_stream(data)
     if (len(data["streams"]) != 1 or video["codec_name"] != "h264"
@@ -169,9 +188,9 @@ def validate_export(path, source_video, source_screen):
             or any(video[key] != source_video[key] for key in ("width", "height"))):
         raise ValueError("Expected a silent H.264 MP4 with source framing")
     inspection = screen(path, data)
-    if (inspection["frames"] != source_screen["frames"]
-            or abs(inspection["seconds"] - source_screen["seconds"]) > 0.04):
-        raise ValueError("Export does not preserve the source timeline")
+    if (inspection["frames"] != expected_timeline["frames"]
+            or abs(inspection["seconds"] - expected_timeline["seconds"]) > 0.04):
+        raise ValueError("Export does not match the intended timeline")
     return inspection
 
 
@@ -186,6 +205,20 @@ def render(item, output_dir, source_screen=None):
     if source_screen is None:
         source_screen = screen(source)
     spec = edit_spec(item)
+    expected_timeline = source_screen
+    if "keep_frames" in spec:
+        ranges = spec["keep_frames"]
+        if ranges[-1][1] > source_screen["frames"]:
+            raise ValueError("Frame range extends past the source")
+        fps = Fraction(source_video.get("r_frame_rate", "0"))
+        if (fps <= 0 or Fraction(source_video.get("avg_frame_rate", "0")) != fps
+                or abs(source_screen["seconds"] - source_screen["frames"] / fps) > 0.04):
+            raise ValueError("Frame-range edits require constant-frame-rate footage")
+        count = sum(end - start for start, end in ranges)
+        seconds = float(count / fps)
+        if count < 2 or spec.get("hook_seconds", 0) >= seconds:
+            raise ValueError("Retained footage must be playable and outlast its overlay")
+        expected_timeline = {"frames": count, "seconds": seconds}
     destination = output_dir / f"maya-{digest[:20]}.mp4"
     receipt = destination.with_suffix(".render.json")
     expected = {"source_sha256": digest, "edit": spec}
@@ -199,7 +232,7 @@ def render(item, output_dir, source_screen=None):
             if sha256(destination) != recorded["sha256"]:
                 raise ValueError("Existing export hash does not match its render receipt")
             if recorded["screen"].get("version") != SCREEN_VERSION:
-                recorded["screen"] = validate_export(destination, source_video, source_screen)
+                recorded["screen"] = validate_export(destination, source_video, expected_timeline)
                 write_json(receipt, recorded)
             return {"path": str(destination), **recorded, "reused": True}
         with tempfile.TemporaryDirectory(prefix=".render-", dir=output_dir) as directory:
@@ -209,7 +242,7 @@ def render(item, output_dir, source_screen=None):
             existing = destination.exists()
             if existing and sha256(destination) != final_hash:
                 raise ValueError("Unreceipted export differs from the intended render")
-            inspection = validate_export(staged, source_video, source_screen)
+            inspection = validate_export(staged, source_video, expected_timeline)
             if sha256(source) != digest:
                 raise ValueError("Source changed during rendering")
             if not existing:
