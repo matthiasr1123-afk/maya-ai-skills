@@ -82,3 +82,55 @@ Owner requested more visually engaging scenes. Inspected the saved dark leopard 
 - [Noely-Palazzo-Pants-Teal-Foyer.png](https://chatgpt.com/library?file_id=libfile_6699b3850bfc8191b4ac9374e1730555&account_id=personal). Teal foyer and brass mirror with checker stone floor. Clean single-button front and long hems remain visible.
 
 All six separate PNGs were checked against the seller references and verified at 936 × 1664. No videos generated or published.
+
+## Owner-approved background revisions — Gemini prompts
+
+Owner approved all six revised stills. These prompts pair with the revised PNGs above. The original-image prompts remain in the historical record. Gemini renders have not been run.
+
+### 1. White quarter-zip · Cognac car
+
+White-Quarter-Zip-Cognac-Car.png
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create an 8-second, full-bleed vertical 9:16 iPhone-style outfit video in one continuous take. Begin within the first second as the seated model slides her left sneaker a few centimeters forward along the floor mat. Ease it back and repeat the movement gently through the final seconds so the hem and knee folds visibly shift. Keep her hands resting on her thighs, both shoes and cuffs visible, and the full collar in frame. Preserve the white fabric, brown zip trim, paired elbow bands, cuff and sweater-hem piping, white drawstrings, and two brown stripes per leg. Keep the open-door angle, cognac leather, and rainy brick storefront. Use gentle handheld micro-movement from the start while preserving camera distance, tilt, and crop. Keep the face out of view. Keep anatomy and fabric movement natural. Silent. No added text, logos, watermark, or UI.
+```
+
+### 2. Patchwork corduroy · Bedroom mirror
+
+Corduroy-Pants-Bedroom-Mirror.png
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create an 8-second, full-bleed vertical 9:16 iPhone-style outfit video in one continuous take. Within the first second, the model softens the viewer-left knee and shifts her weight onto the other foot. Ease through center and repeat the shallow weight shift through the last seconds, keeping both clogs planted and her hands resting at her waist. Preserve the black corduroy ribs, tied waistband, long plaid star at the viewer-left knee, curved plaid insert on the viewer-right lower leg, and small plaid inset by the viewer-right pocket. Keep the tight brass-mirror crop, shutter light, and burgundy rug. Use gentle handheld micro-movement from the start while preserving camera distance, tilt, and crop. Keep the face out of view. Keep anatomy and fabric movement natural. Silent. No added text, logos, watermark, or UI.
+```
+
+### 3. Checkerboard pants · Blue-cloth car
+
+Checkerboard-Pants-Blue-Cloth-Car.png
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create an 8-second, full-bleed vertical 9:16 iPhone-style outfit video in one continuous take. Within the first second, slide the viewer-left sneaker a few centimeters forward on the floor so the folds at the bent knee visibly loosen. Draw it back slowly, then repeat a smaller slide through the last seconds. Keep the other sneaker grounded, both shoes visible, and both hands in their starting pocket positions. Preserve the camel-and-black check size and alignment, silver button, dark belt loops, pocket stitching, fly, and hems. Keep the close downward angle, blue woven seat, and diagonal sunlight. Use gentle handheld micro-movement from the start while preserving camera distance, tilt, and crop. Keep the face out of view. Keep anatomy and fabric movement natural. Silent. No added text, logos, watermark, or UI.
+```
+
+### 4. Mustard track pants · Sunlit loft
+
+Mustard-Track-Pants-Sunlit-Loft.png
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create an 8-second, full-bleed vertical 9:16 iPhone-style outfit video in one continuous take. Within the first second, shift weight toward the viewer-right foot and soften the opposite knee so the baggy fabric moves visibly above the sneakers. Ease back through center and repeat a small shift through the last seconds. Keep both shoes planted, the phone at its starting height, and the free hand in its pocket. Preserve the mustard tone, waist tie, knee folds, black hem toggles, and exactly three continuous charcoal stripes per leg. Keep the brick loft, mirror crop, and window-grid shadows. Use gentle handheld micro-movement from the start while preserving camera distance, tilt, and crop. Keep the face out of view. Keep anatomy and fabric movement natural. Silent. No added text, logos, watermark, or UI.
+```
+
+### 5. Tanming contrast-stitch pants · Green kitchen
+
+Tanming-Pants-Green-Kitchen.png
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create an 8-second, full-bleed vertical 9:16 iPhone-style outfit video in one continuous take. Within the first second, the model bends the viewer-right knee slightly and transfers weight onto the viewer-left foot. Ease back through center and repeat the gentle shift so the fabric moves around the knee and hem through the final seconds. Keep both sneakers planted and her hands in their starting positions. Preserve the beige fabric, flat ties, gathered waistband, brown overlock seams, slanted pockets, and angular thigh panels. Keep the close kitchen angle, green cabinets, and dark tile. Use gentle handheld micro-movement from the start while preserving camera distance, tilt, and crop. Keep the face out of view. Keep anatomy and fabric movement natural. Silent. No added text, logos, watermark, or UI.
+```
+
+### 6. Noely palazzo pants · Teal foyer
+
+Noely-Palazzo-Pants-Teal-Foyer.png
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create an 8-second, full-bleed vertical 9:16 iPhone-style outfit video in one continuous take. Within the first second, shift weight toward the viewer-left foot and soften the opposite knee so the wide pant legs begin to sway. Ease back through center and repeat a smaller shift through the last seconds. Keep both pointed flats planted and visible, the phone at its starting height, and the free arm relaxed. Preserve the chocolate color, smooth waistband, single center button, clean front, and long wide hems. Keep the brass mirror, teal doors, and warm foyer light. Use gentle handheld micro-movement from the start while preserving camera distance, tilt, and crop. Keep the face out of view. Keep anatomy and fabric movement natural. Silent. No added text, logos, watermark, or UI.
+```
