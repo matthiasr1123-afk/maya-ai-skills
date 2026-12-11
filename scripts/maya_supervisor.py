@@ -27,7 +27,7 @@ RECORD_FIELDS = {
     "historic_export", "drive_attempt", "publishing", "authorization", "native",
 }
 CREATIVE_QA_VERSION = 1
-VISUAL_CHECKS = ("movement", "anatomy", "framing", "faceless", "garment_integrity")
+VISUAL_CHECKS = ("movement", "anatomy", "framing", "face_framing", "garment_integrity")
 TERMINAL = {"held", "rejected", "browser_resolved", "verified_upload", "publish_eligible",
             "scheduled_verified"}
 
@@ -53,7 +53,8 @@ def timestamp(value):
 
 
 def accepted(review, digest, binding, *, final=False):
-    checks = review.get("checks", {})
+    checks = dict(review.get("checks", {}))
+    checks.setdefault("face_framing", checks.get("faceless"))
     required = (*VISUAL_CHECKS, "edit") if final else VISUAL_CHECKS
     return (review.get("decision") == "pass" and review.get("sha256") == digest
             and review.get("binding") == binding and review.get("full_playback") is True
@@ -226,7 +227,7 @@ def process(record, item, output, folder_id, commit):
     review = record.get("source_review", {})
     if not accepted(review, digest, binding) or (inspection["freezes"] and not values(review, "freeze_resolution")):
         status = "legacy_upload" if historical else "source_review_gate"
-        return set_stage(item, status, "Review the entire original for recurring subject movement, anatomy, faceless framing, garment integrity and freeze flags.")
+        return set_stage(item, status, "Review the entire original for subject movement, anatomy, face framing and garment integrity. Identify usable frame ranges for repairable defects.")
     if not values(record.get("edit", {}), "format", "evidence", "brief_revision"):
         return set_stage(item, "edit_spec_gate", "Record the documented format, hook or clean treatment and its evidence.")
     spec = edit_spec(record["edit"])
@@ -235,7 +236,7 @@ def process(record, item, output, folder_id, commit):
     set_stage(item, "render_pending", "Render the approved edit spec.")
     commit()
     result = render({"source": str(path), "sha256": digest, **{
-        key: record["edit"][key] for key in ("hook", "style", "hook_y", "hook_seconds")
+        key: record["edit"][key] for key in ("hook", "style", "hook_y", "hook_seconds", "keep_frames")
         if key in record["edit"]}}, output, inspection)
     reused = result.pop("reused")
     item["render"] = result
@@ -246,7 +247,7 @@ def process(record, item, output, folder_id, commit):
     })
     review = record.get("final_review", {})
     if not accepted(review, final, final_binding, final=True) or (result["screen"]["freezes"] and not values(review, "freeze_resolution")):
-        return set_stage(item, "final_review_gate", "Review the full export for recurring movement, anatomy, faceless framing, garment integrity and the intended edit.")
+        return set_stage(item, "final_review_gate", "Review the full export for natural movement, clean cuts, acceptable face framing, garment integrity and the intended edit.")
     local = Path(result["path"])
     receipt = record.get("drive", {})
     handoff = {"asset_id": record["asset_id"], "source_sha256": digest, "sha256": final,
