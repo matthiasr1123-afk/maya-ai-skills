@@ -263,6 +263,9 @@ def process(record, item, output, folder_id, commit):
 
 
 def main():
+    if sys.argv[1:2] == ["schedule"]:
+        from maya_schedule import main as schedule_main
+        return schedule_main(sys.argv[2:])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, required=True, help="Private durable queue and exports")
     parser.add_argument("--sources", type=Path, help="Directory containing local Gemini originals")
