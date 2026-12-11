@@ -4,6 +4,8 @@ Run from a checkout on the existing Mac with Python 3.11+, FFmpeg Full, FFprobe 
 
 The owner approved both December 11 hook profiles. The repository includes renderer version 3 and its matching supervisor. Confirm both Mac executables match the same revision before invoking the installed path. For production acceptance, use `--only` for each of three unfinished, unreserved sources. Expand to routine use only after all three exports, captions, Drive receipts and queue entries verify.
 
+**Creative check before handoff.** Never add “Ad · I may earn a commission” or any other unapproved overlay, whether rendered into the MP4 or added with Studio Text. Keep the approved two-line hook, saved caption, and required native Paid partnership and AI-generated disclosures. Put the draft on HOLD when compliant disclosure is insufficient or unverified. Get approval for the exact wording, placement, and duration of any additional required treatment before applying it across videos. Record the approved visible text against the export and the reopened private draft before issuing a publishing handoff.
+
 Exact launch command for the prepared Mac workspace:
 
 ```sh
