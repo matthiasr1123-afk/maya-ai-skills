@@ -1,0 +1,19 @@
+{
+  "statuses": [
+    "creative ready · publishing hold",
+    "visual approved",
+    "visual approved · publishing hold",
+    "owner approved exact test",
+    "owner approved exact test · serif profile approved dec 11",
+    "creative approved",
+    "creative approved · publishing hold"
+  ],
+  "profiles": {
+    "serif": "serif",
+    "serif v3": "serif",
+    "outlined": "outlined",
+    "outlined v3": "outlined"
+  },
+  "delivery_status": "Ready · untimed private preparation · Publishing HOLD",
+  "review_folder": "1REmnGExLLF1exP8ipzMPt3H6OEaZXhsc"
+}

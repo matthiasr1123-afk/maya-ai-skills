@@ -4,7 +4,7 @@ import unittest
 
 import test_schedule
 from maya_creative_policy import digest
-from maya_handoff import APPROVED, reconcile_revisions
+from maya_handoff import APPROVED, REVIEW_SCHEMA, reconcile_revisions
 from maya_schedule import UNTIMED_PRIVATE_DRAFT
 
 QUEUE = ["Post caption", "Posting status", "Offer ID", "Approved filename", "Drive file ID", "Approved SHA-256"]
@@ -93,6 +93,26 @@ class UntimedTest(unittest.TestCase):
         another = {**self.request, "batch_id": "another"}
         plan = test_schedule.run(self.fixture.root, "plan", event=another, at=test_schedule.NOW)
         self.assertEqual(plan["items"], [])
+        self.assertIn("Reserved", plan["holds"][0]["reason"])
+
+    def test_review_copy_with_publishing_hold_is_selectable_for_untimed_preparation(self):
+        candidate = self.candidate
+        snapshot = self.request["snapshot"]
+        reviewed = {**candidate, "drive_id": "review-original"}
+        snapshot["drive_inventory"][reviewed["drive_id"]] = drive(reviewed, REVIEW_SCHEMA["review_folder"])
+        snapshot["sheet_review"].append(["Outlined v3", "Hook / 1  ♡", candidate["caption"],
+            reviewed["drive_id"], candidate["approved_sha256"], "predecessor", "b" * 64,
+            candidate["offer_id"], "Creative ready · Publishing HOLD"])
+        snapshot["sheet_queue"][1] = qa_row(candidate, REVIEW_SCHEMA["delivery_status"])
+        candidate["publishing_status"] = "HOLD"
+        self.assertEqual(reconcile_revisions(snapshot["sheet_queue"], snapshot["sheet_review"],
+            snapshot["drive_inventory"])[6]["status"], "current_approved_revision")
+        plan = self.call("plan", self.request)
+        self.assertEqual(len(plan["items"]), 1, plan)
+
+        snapshot["records"].append({"drive_id": candidate["drive_id"], "state": "private_draft"})
+        plan = self.call("plan", self.request)
+        self.assertFalse(plan["items"])
         self.assertIn("Reserved", plan["holds"][0]["reason"])
 
     def test_sold_out_or_missing_exact_variant_blocks_private_intent(self):

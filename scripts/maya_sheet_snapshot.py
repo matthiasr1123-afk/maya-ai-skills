@@ -33,6 +33,7 @@ def blocking_records(queue, calendar, native):
     Untimed drafts block asset reuse. A calendar entry with any unknown status
     blocks its slot. The dated HQ policy and native snapshot remain independent.
     """
+    from maya_handoff import REVIEW_SCHEMA
     from maya_schedule import VEGAS, slot
 
     results = []
@@ -40,6 +41,8 @@ def blocking_records(queue, calendar, native):
     media_by_post = {}
     for index, row in rows(queue, QUEUE_HEADERS):
         status = (row.get("Posting status") or "").strip()
+        if status.casefold() == REVIEW_SCHEMA["delivery_status"].casefold():
+            continue
         if not re.search(r"fail|quarantin|publish|schedul|pending|reserv|draft", status, re.I):
             continue
         record = {"drive_id": row.get("Drive file ID"), "approved_sha256": row.get("Approved SHA-256"),

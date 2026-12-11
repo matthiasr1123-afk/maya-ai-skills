@@ -1,5 +1,5 @@
 // Use the installed Google Drive connector from the authorized host tools object.
-function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
+function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema, journal, hashText, creativePolicy} = {}) {
     const spreadsheet_id = "1SbUqvXPwUEn02goR2ps2plWaZaL5_a5NpFjCWR2rK1U";
     const queue = {title: "Posting Queue", sheetId: 1002254428, lastColumn: "W"};
     const review = {title: "Auto-Edit Review", sheetId: 12112026, lastColumn: "N"};
@@ -8,8 +8,12 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
     const scheduled = "1pRu-b7booavn_jCeLSmiwPsrIO7xGqoN";
     const account = "@maya._.finds";
     const uploads = new Set();
+    const schema = reviewSchema ?? (typeof require === "function" ? require("./maya_review_schema.json") : null);
+    const lower = value => String(value ?? "").trim().toLowerCase();
+    const profileOf = value => schema?.profiles[lower(value)];
+    const approvedReview = value => schema?.statuses.includes(lower(value));
     const fields = "formattedValue,userEnteredValue,effectiveValue,dataValidation,chipRuns,hyperlink,textFormatRuns,note";
-    const require = (ok, message) => { if (!ok) throw Error(message); };
+    const insist = (ok, message) => { if (!ok) throw Error(message); };
     const signatures = {
         "Posting Queue": {2: "Post caption", 8: "Posting status", 9: "Offer ID", 10: "Approved filename",
             12: "Drive file ID", 13: "Approved SHA-256", 20: "Acceptance evidence and blocker",
@@ -20,7 +24,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
 
     async function call(action, args) {
         const result = await tools["mcp__codex_apps__google_drive_" + action](args);
-        require(!result.isError && result.structuredContent, "Google connector " + action + " failed");
+        insist(!result.isError && result.structuredContent, "Google connector " + action + " failed");
         return result.structuredContent;
     }
 
@@ -31,12 +35,12 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
     const stable = (value) => JSON.stringify(value);
 
     function nativeId(value) {
-        require(typeof value === "string" && /^\d{8,24}$/.test(value), "Invalid native ID");
+        insist(typeof value === "string" && /^\d{8,24}$/.test(value), "Invalid native ID");
         return value;
     }
 
     function rowCells(book, tab, row) {
-        require(book.spreadsheetId === spreadsheet_id, "Wrong spreadsheet");
+        insist(book.spreadsheetId === spreadsheet_id, "Wrong spreadsheet");
         const sheet = book.sheets?.find(s => s.properties?.sheetId === tab.sheetId
             && s.properties?.title === tab.title);
         const position = row - 1;
@@ -51,14 +55,14 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
 
     function wallTime(stamp) {
         const parts = stamp.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):00[+-]\d{2}:\d{2}$/);
-        require(parts, "An exact slot with offset is required");
+        insist(parts, "An exact slot with offset is required");
         const hour = Number(parts[2]);
         return [parts[1], (hour % 12 || 12) + ":" + parts[3] + (hour >= 12 ? " PM" : " AM")];
     }
 
     async function readRows(m) {
         const privateMode = m.mode === "UNTIMED_PRIVATE_DRAFT";
-        require(rowNumber(m.queue_row) && (privateMode ? m.target_at === null && m.calendar_row === null
+        insist(rowNumber(m.queue_row) && (privateMode ? m.target_at === null && m.calendar_row === null
             && m.publishing_status === "HOLD" : rowNumber(m.calendar_row)), "Exact queue and applicable calendar required");
         const ranges = [range(queue, 5), range(queue, m.queue_row)];
         if (!privateMode) ranges.push(range(calendar, 5), range(calendar, m.calendar_row));
@@ -66,13 +70,13 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
         for (const tab of privateMode ? [queue] : [queue, calendar]) {
             const header = rowCells(got, tab, 5);
             for (const [col, name] of Object.entries(signatures[tab.title])) {
-                require(value(header, col) === name, "Changed " + tab.title + " header " + name);
+                insist(value(header, col) === name, "Changed " + tab.title + " header " + name);
             }
         }
         const q = rowCells(got, queue, m.queue_row);
         for (const [field, col] of Object.entries({caption: 2, offer_id: 9, filename: 10,
                                                   drive_id: 12, approved_sha256: 13})) {
-            require(value(q, col) === m[field], "Queue " + field + " changed");
+            insist(value(q, col) === m[field], "Queue " + field + " changed");
         }
         if (privateMode) {
             const status = value(q, 8);
@@ -82,7 +86,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
         }
         const c = rowCells(got, calendar, m.calendar_row);
         const [date, time] = wallTime(m.target_at);
-        require(value(c, 0) === date && value(c, 1).toUpperCase() === time, "Calendar time changed");
+        insist(value(c, 0) === date && value(c, 1).toUpperCase() === time, "Calendar time changed");
         const qStatus = value(q, 8);
         const cStatus = value(c, 3);
         const stagedId = id(qStatus, /^Reserved · verified private Studio draft (\d{8,24}) · /);
@@ -108,10 +112,10 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
             fileId: m.drive_id, fields: "id,name,parents,mimeType,sha256Checksum,trashed,modifiedTime",
         });
         const parents = data.parent_ids ?? [];
-        require(data.id === m.drive_id && data.title === m.filename
+        insist(data.id === m.drive_id && data.title === m.filename
             && data.mime_type === "video/mp4" && data.sha256_checksum === m.approved_sha256,
         "Drive file, filename, MIME type or SHA-256 changed");
-        require(parents.includes(approved) !== parents.includes(scheduled),
+        insist(parents.includes(approved) !== parents.includes(scheduled),
             "Drive file is not in exactly one Maya inventory folder");
         return {drive_id: data.id, filename: data.title, approved_sha256: data.sha256_checksum,
             drive_parent: parents.includes(approved) ? approved : scheduled, parents: [...parents].sort()};
@@ -128,10 +132,10 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
     }
 
     async function uploadApproved(ticket) {
-        require(allowWrites && integrity, "Authorized policy-checked Drive upload is disabled");
+        insist(allowWrites && integrity, "Authorized policy-checked Drive upload is disabled");
         const m = ticket.handoff;
         const age = Date.now() - Date.parse(ticket.at);
-        require(ticket.action === "upload_approved_drive" && /^[a-f0-9]{32}$/.test(ticket.intent)
+        insist(ticket.action === "upload_approved_drive" && /^[a-f0-9]{32}$/.test(ticket.intent)
             && age >= 0 && age < 5 * 60 * 1000 && m?.folder_id === approved
             && ticket.handoff_sha256 === await integrity.hash(m) && !uploads.has(ticket.intent),
         "New checkpointed Approved upload intent required");
@@ -139,29 +143,29 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
         await integrity.verifyUpload(m, options);
         const lookup = await call("search", {topn: 2, best_effort_fetch: false,
             special_filter_query_str: "trashed = false and '" + approved + "' in parents and name = '" + m.filename + "'"});
-        require(Array.isArray(lookup.results), "Unable to reconcile existing Approved exports");
+        insist(Array.isArray(lookup.results), "Unable to reconcile existing Approved exports");
         if (lookup.results.length === 1 && !lookup.next_page_token) {
             const match = lookup.results[0].id;
-            require(match, "Existing Drive export identity unavailable");
+            insist(match, "Existing Drive export identity unavailable");
             const existing = await file({...m, drive_id: match, approved_sha256: m.sha256});
-            require(existing.drive_parent === approved, "Existing export moved outside Approved");
+            insist(existing.drive_parent === approved, "Existing export moved outside Approved");
             return existing;
         }
-        require(lookup.results.length === 0 && !lookup.next_page_token, "Conflicting Approved export names");
+        insist(lookup.results.length === 0 && !lookup.next_page_token, "Conflicting Approved export names");
         await integrity.verifyUpload(m, options);
         uploads.add(ticket.intent);
         const saved = await call("upload_file", {file_uri: m.path, file_name: m.filename,
             mime_type: "video/mp4", parent_folder_id: approved});
-        require(saved.success === true && saved.id, "Approved upload response is uncertain; reconcile by name and hash");
+        insist(saved.success === true && saved.id, "Approved upload response is uncertain; reconcile by name and hash");
         const verified = await file({...m, drive_id: saved.id, approved_sha256: m.sha256});
-        require(verified.drive_parent === approved, "Uploaded export is outside Approved");
+        insist(verified.drive_parent === approved, "Uploaded export is outside Approved");
         return verified;
     }
 
     async function inspectDraft(manifest) {
         nativeId(manifest.draft_id);
         const [current, media] = await Promise.all([readRows(manifest), file(manifest)]);
-        require(current.reserved && media.drive_parent === approved,
+        insist(current.reserved && media.drive_parent === approved,
             "Draft, queue reservation, calendar reservation or Approved parent disagrees");
         return {queue_row: manifest.queue_row, calendar_row: manifest.calendar_row,
             draft_id: manifest.draft_id, target_at: manifest.target_at,
@@ -173,7 +177,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
 
     function writeCell(tab, row, cells, col, text) {
         const cell = cells[col] ?? {};
-        require(!cell.userEnteredValue?.formulaValue && !cell.dataValidation
+        insist(!cell.userEnteredValue?.formulaValue && !cell.dataValidation
             && !cell.chipRuns?.length && !cell.textFormatRuns?.length
             && (!cell.hyperlink || cell.hyperlink === cell.userEnteredValue?.stringValue),
         "Unsafe structured cell in " + tab.title + " row " + row + ", column " + (col + 1));
@@ -183,19 +187,19 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
 
     async function reserveDraft(m, observed) {
         nativeId(m.draft_id);
-        require(observed.draft_id === m.draft_id && observed.draft_private === true
+        insist(observed.draft_id === m.draft_id && observed.draft_private === true
             && observed.draft_reopened === true && observed.filename === m.filename
             && observed.caption === m.caption && observed.target_at === m.target_at
             && observed.offer_id === m.offer_id, "Exact reopened native draft required");
         const [before, media] = await Promise.all([readRows(m), file(m)]);
         if (before.reserved) return inspectDraft(m);
-        require(before.unclaimed && media.drive_parent === approved, "Sheet rows are not open for this draft");
+        insist(before.unclaimed && media.drive_parent === approved, "Sheet rows are not open for this draft");
         const current = await readRows(m);
-        require(stable(current) === stable(before), "Sheet rows changed before reservation");
+        insist(stable(current) === stable(before), "Sheet rows changed before reservation");
         const url = "https://www.tiktok.com/tiktokstudio/upload?from=creator_center&draft_id="
             + m.draft_id + "&open_editor=0";
         const privateMode = m.mode === "UNTIMED_PRIVATE_DRAFT";
-        require(!privateMode || observed.untimed === true, "Native draft has a posting time");
+        insist(!privateMode || observed.untimed === true, "Native draft has a posting time");
         const requests = [writeCell(queue, m.queue_row, current.q, 8,
             "Reserved · verified private Studio draft " + m.draft_id + " · "
             + (privateMode ? "untimed · Publishing HOLD" : m.target_at))];
@@ -203,16 +207,16 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
             writeCell(calendar, m.calendar_row, current.c, 3, "Reserved · private Studio draft awaiting approval"),
             writeCell(calendar, m.calendar_row, current.c, 4, url));
 
-        require(allowWrites, "Live workflow writes are disabled");
+        insist(allowWrites, "Live workflow writes are disabled");
         await call("batch_update_spreadsheet", {spreadsheet_id, requests});
         return inspectDraft(m);
     }
 
     async function reconcileRevision(proposal, manifest, clearance, {preview = true} = {}) {
-        require(integrity && proposal.status === "pending_exact_queue_revision"
+        insist(integrity && proposal.status === "pending_exact_queue_revision"
             && rowNumber(proposal.queue_row) && Number.isInteger(proposal.review_row) && proposal.review_row >= 2,
         "Exact reviewed successor proposal required");
-        require(proposal.queue_row === manifest.queue_row && proposal.review_drive_id === manifest.drive_id
+        insist(proposal.queue_row === manifest.queue_row && proposal.review_drive_id === manifest.drive_id
             && proposal.review_sha256 === manifest.approved_sha256 && proposal.review_filename === manifest.filename
             && proposal.offer_id === manifest.offer_id && proposal.caption === manifest.caption
             && proposal.hook === manifest.hook && manifest.mode === "UNTIMED_PRIVATE_DRAFT",
@@ -223,7 +227,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
                 ranges: [range(queue, 5), range(queue, proposal.queue_row), range(review, 1), range(review, proposal.review_row)]});
             const header = rowCells(book, queue, 5);
             const approvalHeader = rowCells(book, review, 1);
-            require(Object.entries(signatures[queue.title]).every(([col, expected]) => value(header, col) === expected)
+            insist(Object.entries(signatures[queue.title]).every(([col, expected]) => value(header, col) === expected)
                 && Object.entries({1: "Hook treatment", 2: "Hook text", 3: "Individual caption",
                     6: "Review Drive file ID", 7: "Review SHA-256", 9: "Source Drive file ID",
                     10: "Source SHA-256", 11: "Exact offer ID", 12: "Review status"})
@@ -233,25 +237,25 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
         };
         const [current, media] = await Promise.all([read(), file(manifest)]);
         const {q, r} = current;
-        require(media.drive_parent === approved && value(r, 6) === manifest.drive_id
+        insist(media.drive_parent === approved && value(r, 6) === manifest.drive_id
             && value(r, 7) === manifest.approved_sha256 && value(r, 9) === proposal.current_drive_id
             && value(r, 10) === proposal.current_sha256 && value(r, 3) === manifest.caption
             && value(r, 2) === proposal.hook
-            && value(r, 1).toLowerCase() === manifest.creative_approval.content.profile
+            && profileOf(value(r, 1)) === manifest.creative_approval.content.profile
             && (value(r, 11) || value(q, 9)) === manifest.offer_id
-            && /^(?:visual approved|owner approved exact test|creative approved)/i.test(value(r, 12)),
+            && approvedReview(value(r, 12)),
         "Reviewed media, source or creative approval changed");
         if (value(q, 12) === manifest.drive_id && value(q, 13) === manifest.approved_sha256) {
-            require(value(q, 10) === manifest.filename && value(q, 2) === manifest.caption,
+            insist(value(q, 10) === manifest.filename && value(q, 2) === manifest.caption,
                 "Existing promoted revision has inconsistent queue fields");
             return {action: "already_current", queue_row: proposal.queue_row};
         }
-        require(value(q, 12) === proposal.current_drive_id && value(q, 13) === proposal.current_sha256
+        insist(value(q, 12) === proposal.current_drive_id && value(q, 13) === proposal.current_sha256
             && /^(?:Ready|Eligible|Held)(?:$| · )/i.test(value(q, 8))
             && !/\b(?:scheduled|published|reserv\w*|draft|fail\w*|pending|quarantin\w*)\b/i.test(value(q, 8)),
         "Preserve the existing queue assignment or native receipt");
         const age = Date.now() - Date.parse(clearance?.checked_at);
-        require(age >= 0 && age < 15 * 60 * 1000 && clearance?.native_clear === true
+        insist(age >= 0 && age < 15 * 60 * 1000 && clearance?.native_clear === true
             && clearance?.source_sha256 === proposal.current_sha256
             && clearance?.approved_sha256 === manifest.approved_sha256, "Fresh exact duplicate reconciliation required");
         const note = "V2 Auto-Edit Review row " + proposal.review_row + " · prior Drive " + proposal.current_drive_id
@@ -263,32 +267,257 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
             20: [value(q, 20), note].filter(Boolean).join("\n"), 21: "HOLD",
         };
         if (preview) return {action: "proposed", queue_row: proposal.queue_row, changed_columns: Object.keys(updates)};
-        require(allowWrites, "Live workflow writes are disabled");
-        require(stable(await read()) === stable(current), "Queue or review changed before exact revision write");
+        insist(allowWrites, "Live workflow writes are disabled");
+        insist(stable(await read()) === stable(current), "Queue or review changed before exact revision write");
         const requests = Object.entries(updates).map(([col, contents]) =>
             writeCell(queue, proposal.queue_row, q, Number(col), contents));
         await call("batch_update_spreadsheet", {spreadsheet_id, requests});
         const after = await read();
-        require(Object.entries(updates).every(([col, contents]) => value(after.q, col) === contents),
+        insist(Object.entries(updates).every(([col, contents]) => value(after.q, col) === contents),
             "Exact queue revision readback failed");
         return {action: "verified_current", queue_row: proposal.queue_row};
     }
 
+    function fileId(text) {
+        return id(text, /^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)\/view(?:[?#].*)?$/);
+    }
+
+    async function metadata(fileId) {
+        const data = await call("get_file_metadata", {
+            fileId, fields: "id,name,parents,mimeType,size,sha256Checksum,trashed,webViewLink",
+        });
+        insist(data.id === fileId && data.trashed !== true, "Exact Drive file not available");
+        return data;
+    }
+
+    async function reviewRow(spec) {
+        const got = await call("get_spreadsheet_cells", {spreadsheet_id, cell_fields: fields, ranges: [
+            range(queue, 5), range(queue, spec.queue_row), range(review, 1), range(review, spec.review_row),
+        ]});
+        const h = rowCells(got, queue, 5);
+        const rh = rowCells(got, review, 1);
+        insist(Object.entries({...signatures[queue.title], 3: "Existing hook", 11: "Exact Drive link",
+            22: "Dec 11 QC evidence"}).every(([c, name]) => value(h, c) === name)
+            && Object.entries({1: "Hook treatment", 2: "Hook text", 3: "Individual caption", 4: "Caption file",
+                5: "Review MP4", 6: "Review Drive file ID", 7: "Review SHA-256", 9: "Source Drive file ID",
+                10: "Source SHA-256", 11: "Exact offer ID", 12: "Review status", 13: "QC"})
+                .every(([c, name]) => value(rh, c) === name), "Exact review and queue headers required");
+        return {q: rowCells(got, queue, spec.queue_row), r: rowCells(got, review, spec.review_row)};
+    }
+
+    async function competingQueueRow(spec, deliveredId) {
+        const got = await call("get_spreadsheet_range", {
+            spreadsheet_id, sheet_name: queue.title, range: "I6:N1000",
+        });
+        const hashes = new Set([spec.predecessor_sha256, spec.review_sha256]);
+        const ids = new Set([spec.predecessor_id, spec.review_id, deliveredId].filter(Boolean));
+        insist(Array.isArray(got.values), "Master Posting Queue inventory readback unavailable");
+        return got.values.some((row, index) => index + 6 !== spec.queue_row
+            && (ids.has(row[4]) || hashes.has(row[5])));
+    }
+
+    async function approvedCopies(source) {
+        const matches = [];
+        let page;
+        const seen = new Set();
+        do {
+            const listed = await call("list_folder_page", {
+                url: "https://drive.google.com/drive/folders/" + approved, page_size: 100,
+                ...(page ? {page_token: page} : {}),
+            });
+            insist(Array.isArray(listed.files), "Approved inventory readback failed");
+            const plausible = listed.files.filter(entry => entry.title === source.title
+                || entry.mime_type === "video/mp4" && (entry.size == null || String(entry.size) === String(source.size)));
+            matches.push(...await Promise.all(plausible.map(entry => metadata(entry.id))));
+            page = listed.next_page_token;
+            insist(!page || !seen.has(page), "Repeated Approved folder page");
+            seen.add(page);
+        } while (page);
+        return matches.filter(entry => entry.title === source.title || entry.sha256_checksum === source.sha256_checksum);
+    }
+
+    function reviewEvidence(r, spec) {
+        const profile = profileOf(value(r, 1));
+        const lines = value(r, 2).split(" / ").map(part => part.trim());
+        insist(approvedReview(value(r, 12)) && profile && lines.length === 2 && lines.every(Boolean),
+            "Recognized approved creative status and two-line hook profile required");
+        const hook = profile === "serif" ? [lines[0].replace(/^♥(.*)♥$/, "$1"), lines[1]]
+            : [lines[0], lines[1].replace(/ +♡$/, "")];
+        const expected = profile === "serif" ? ["♥" + hook[0] + "♥", hook[1]]
+            : [hook[0], hook[1] + "  ♡"];
+        insist(stable(lines) === stable(expected)
+            && !hook.join(" ").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")
+                .includes("adimayearnacommission"), "Unexpected or prohibited visible overlay");
+        const evidence = value(r, 13);
+        const captionHash = id(evidence, /Exact saved caption preserved, SHA-256 ([a-f0-9]{64})\./);
+        const rawHash = id(evidence, /Raw .+ SHA-256 ([a-f0-9]{64})\./);
+        insist(captionHash && rawHash && new RegExp("\\bPosting Queue row " + spec.queue_row + "\\.")
+            .test(evidence) && /Decoded all \d+ export frames/.test(evidence)
+            && evidence.includes("visually checked the full timeline and typography")
+            && evidence.includes("MP4 and caption hashes matched Drive"),
+        "Full creative QC and exact row, source and caption evidence required");
+        return {profile, hook: hook.join(" / "), visible: lines, evidence, captionHash, rawHash};
+    }
+
+    async function deliverReviewed(spec, {preview = true, includeHandoff = false} = {}) {
+        insist(schema && integrity && creativePolicy && typeof hashText === "function",
+            "Shared schema, policy and caption checksum verification required");
+        insist(rowNumber(spec.queue_row) && Number.isInteger(spec.review_row) && spec.review_row >= 2
+            && [spec.predecessor_id, spec.review_id].every(v => typeof v === "string" && /^[A-Za-z0-9_-]+$/.test(v))
+            && [spec.predecessor_sha256, spec.review_sha256].every(v => typeof v === "string" && /^[a-f0-9]{64}$/.test(v))
+            && spec.review_id !== spec.predecessor_id && spec.review_sha256 !== spec.predecessor_sha256,
+        "Exact reviewed delivery identity required");
+        const key = "review:" + spec.queue_row + ":" + spec.review_sha256;
+        let checkpoint = !preview && journal ? await journal.read(key) : null;
+        const [sheet, source, predecessor] = await Promise.all([
+            reviewRow(spec), metadata(spec.review_id), metadata(spec.predecessor_id),
+        ]);
+        const {q, r} = sheet;
+        const qa = reviewEvidence(r, spec);
+        const caption = value(r, 3);
+        const offer = value(r, 11);
+        insist(value(r, 6) === spec.review_id && fileId(value(r, 5)) === spec.review_id
+            && value(r, 7) === spec.review_sha256 && value(r, 9) === spec.predecessor_id
+            && value(r, 10) === spec.predecessor_sha256 && /^[0-9]{8,24}$/.test(offer)
+            && (!value(q, 9) || value(q, 9) === offer) && value(q, 2) === caption
+            && await hashText(caption) === qa.captionHash, "Review-to-Queue source, offer or caption mismatch");
+        const captionId = fileId(value(r, 4));
+        insist(captionId && captionId !== spec.review_id, "Exact reviewed caption sidecar required");
+        const sidecar = await metadata(captionId);
+        insist(sidecar.mime_type === "text/plain" && sidecar.parent_ids?.includes(schema.review_folder)
+            && sidecar.sha256_checksum === qa.captionHash, "Reviewed caption sidecar checksum or parent changed");
+        insist(source.mime_type === "video/mp4" && source.parent_ids?.includes(schema.review_folder)
+            && source.sha256_checksum === spec.review_sha256 && /^.+\.mp4$/i.test(source.title) && Number(source.size) > 0
+            && predecessor.mime_type === "video/mp4" && predecessor.parent_ids?.includes(approved)
+            && predecessor.sha256_checksum === spec.predecessor_sha256, "Review or predecessor Drive evidence changed");
+        const currentId = value(q, 12);
+        const currentHash = value(q, 13);
+        const currentStatus = value(q, 8);
+        const protectedStatus = /^(?:scheduled|published)\b|\b(?:reserv\w*|draft|fail\w*|pending verification|quarantin\w*|unresolved|processing|retry)\b/i;
+        const currentSuccessor = currentHash === spec.review_sha256 && currentStatus === schema.delivery_status;
+        insist(currentSuccessor || !protectedStatus.test(currentStatus)
+            && /^(?:Ready|Eligible|Held)(?:$| · )/i.test(currentStatus)
+            && currentId === spec.predecessor_id && currentHash === spec.predecessor_sha256
+            && fileId(value(q, 11)) === spec.predecessor_id && value(q, 10) === predecessor.title
+            && ["", "HOLD"].includes(value(q, 21)), "Preserve scheduled, reserved, published or unresolved queue media");
+        const matches = await approvedCopies(source);
+        insist(matches.length <= 1, "Multiple Approved copies match the exact revision");
+        let delivered = matches[0];
+        const confirmCopy = entry => insist(entry && entry.id !== source.id && entry.title === source.title
+            && entry.sha256_checksum === source.sha256_checksum && String(entry.size) === String(source.size)
+            && entry.mime_type === "video/mp4" && entry.parent_ids?.length === 1 && entry.parent_ids[0] === approved,
+        "Approved copy filename, SHA-256, size or parent differs");
+        if (delivered) confirmCopy(delivered);
+        if (currentSuccessor) {
+            insist(delivered?.id === currentId && value(q, 10) === source.title && fileId(value(q, 11)) === currentId
+                && value(q, 3) === qa.hook && value(q, 9) === offer && value(q, 21) === "HOLD"
+                && (q[22]?.note ?? "").includes("V2 reviewed revision " + spec.review_id),
+            "Queue reports delivery without the exact Approved copy and lineage");
+            const line = (q[22]?.note ?? "").split("\n").reverse()
+                .find(entry => entry.startsWith("V2 creative handoff: "));
+            insist(line, "Verified Queue creative evidence missing");
+            const handoff = JSON.parse(line.slice("V2 creative handoff: ".length));
+            insist(handoff.drive_id === currentId && handoff.approved_sha256 === source.sha256_checksum
+                && handoff.caption === caption && handoff.hook === qa.hook && handoff.offer_id === offer
+                && handoff.queue_row === spec.queue_row && handoff.filename === source.title
+                && stable(handoff.creative_approval?.content?.visible_text) === stable(qa.visible),
+            "Existing Queue creative handoff differs from the reviewed revision");
+            await integrity.validate(handoff, {privateDraft: true});
+            if (!preview && allowWrites && checkpoint?.stage === "sheet_intent" && checkpoint.id === currentId) {
+                insist(await journal.compareSet(key, checkpoint, {...checkpoint, stage: "complete"}),
+                    "Concurrent Review delivery changed its checkpoint");
+            }
+            return {action: "already_delivered", queue_row: spec.queue_row, id: currentId,
+                title: source.title, sha256: source.sha256_checksum, parent_id: approved,
+                ...(includeHandoff ? {queue_handoff: handoff} : {})};
+        }
+        insist(!await competingQueueRow(spec, delivered?.id), "A competing queue row already owns this revision");
+        const content = {creative_policy: creativePolicy, asset_id: "source-" + qa.rawHash,
+            source_sha256: qa.rawHash, media_sha256: spec.review_sha256, caption,
+            profile: qa.profile, visible_text: qa.visible, disclosure: null};
+        const creativeApproval = {content, final_export_qc: {decision: "pass", full_playback: true,
+            footage_matches: true, unexpected_text_layers: 0, visible_text: qa.visible,
+            binding_sha256: await integrity.hash(content), reviewer: "Recorded Auto-Edit creative QC",
+            checked_at: new Date().toISOString(), evidence: "Auto-Edit Review row " + spec.review_row + ". " + qa.evidence}};
+        const handoff = {mode: "UNTIMED_PRIVATE_DRAFT", target_at: null, calendar_row: null, publishing_status: "HOLD",
+            creative_policy: creativePolicy, creative_approval: creativeApproval, asset_id: content.asset_id,
+            source_sha256: content.source_sha256, approved_sha256: spec.review_sha256, filename: source.title,
+            caption, offer_id: offer, hook: qa.hook, queue_row: spec.queue_row};
+        await integrity.validate(handoff, {privateDraft: true});
+        const identity = {queue_row: spec.queue_row, title: source.title, sha256: source.sha256_checksum, parent_id: approved};
+        for (const col of [3, 8, 9, 10, 11, 12, 13, 20, 21, 22]) {
+            writeCell(queue, spec.queue_row, q, col, value(q, col));
+        }
+        if (preview) return {action: delivered ? "recover_existing_copy" : "proposed_delivery", ...identity};
+        insist(allowWrites && journal, "Reviewed delivery writes are disabled or lack a durable journal");
+
+        const save = async next => {
+            insist(await journal.compareSet(key, checkpoint, next), "Concurrent Review delivery changed its checkpoint");
+            checkpoint = next;
+        };
+        if (!delivered) {
+            insist(!checkpoint, "Earlier Drive copy is unresolved; inspect the Approved folder before another copy");
+            insist(stable(await reviewRow(spec)) === stable(sheet)
+                && !await competingQueueRow(spec), "Queue or review changed before the Drive copy");
+            await save({stage: "copy_intent", ...identity, review_id: source.id});
+            const copied = await call("copy_file", {
+                url: "https://drive.google.com/file/d/" + source.id + "/view",
+                parent_folder: approved, new_title: source.title,
+            });
+            insist(copied.success === true && copied.id, "Drive copy response uncertain; reconcile by exact SHA-256");
+            delivered = await metadata(copied.id);
+            confirmCopy(delivered);
+        }
+        insist(!checkpoint?.id || checkpoint.id === delivered.id, "A different Approved copy was previously pinned");
+        const beforeWrite = await approvedCopies(source);
+        insist(beforeWrite.length === 1 && beforeWrite[0].id === delivered.id, "Concurrent Approved inventory changed");
+        insist(stable(await reviewRow(spec)) === stable(sheet) && !await competingQueueRow(spec, delivered.id),
+            "Queue or review changed before writing the Approved successor");
+        const queueReceipt = {...handoff, drive_id: delivered.id};
+        const lineage = "V2 reviewed revision " + source.id + " · prior Drive " + spec.predecessor_id
+            + " · SHA-256 " + spec.predecessor_sha256 + " · Posting status " + currentStatus;
+        const evidence = [value(q, 20), lineage, "Prior filename " + value(q, 10) + " · prior hook " + value(q, 3)]
+            .filter(Boolean).join("\n");
+        const updates = {3: qa.hook, 8: schema.delivery_status, 9: offer, 10: delivered.title,
+            11: "https://drive.google.com/file/d/" + delivered.id + "/view", 12: delivered.id, 13: spec.review_sha256,
+            20: evidence, 21: "HOLD", 22: "Reviewed revision delivered · Publishing HOLD"};
+        const requests = Object.entries(updates).map(([col, contents]) =>
+            writeCell(queue, spec.queue_row, q, Number(col), contents));
+        const qc = requests.find(req => req.updateCells.start.columnIndex === 22).updateCells;
+        qc.fields += ",note";
+        qc.rows[0].values[0].note = [q[22]?.note, value(q, 22), lineage,
+            "V2 creative handoff: " + JSON.stringify(queueReceipt)].filter(Boolean).join("\n");
+        await save({stage: "sheet_intent", ...identity, id: delivered.id, review_id: source.id, queue_handoff: queueReceipt});
+        insist(stable(await reviewRow(spec)) === stable(sheet), "Queue changed after the pending write checkpoint");
+        await call("batch_update_spreadsheet", {spreadsheet_id, requests});
+        const after = await reviewRow(spec);
+        insist(Object.entries(updates).every(([col, result]) => value(after.q, col) === result)
+            && after.q[22]?.note === qc.rows[0].values[0].note && stable(after.r) === stable(r),
+        "Exact completed Queue revision or preserved Review readback failed");
+        confirmCopy(await metadata(delivered.id));
+        const stillReview = await metadata(source.id);
+        insist(stillReview.sha256_checksum === source.sha256_checksum
+            && stillReview.parent_ids?.includes(schema.review_folder), "Review original changed");
+        await save({...checkpoint, stage: "complete"});
+        return {action: "delivered", ...identity, id: delivered.id,
+            ...(includeHandoff ? {queue_handoff: queueReceipt} : {})};
+    }
+
     async function recordQC(m, qc, digest) {
-        require(m.mode !== "UNTIMED_PRIVATE_DRAFT" && m.publishing_status !== "HOLD",
+        insist(m.mode !== "UNTIMED_PRIVATE_DRAFT" && m.publishing_status !== "HOLD",
             "Private preparation cannot write publication clearance");
-        require(/^[a-f0-9]{64}$/.test(digest) && qc.draft_id === m.draft_id
+        insist(/^[a-f0-9]{64}$/.test(digest) && qc.draft_id === m.draft_id
             && qc.observed?.approved_sha256 === m.approved_sha256 && qc.decision === "pass"
             && qc.reviewer && qc.evidence && qc.media?.full_decode,
         "Bound, independent creative and media QC required");
         const [before, media] = await Promise.all([readRows(m), file(m)]);
-        require(before.reserved && media.drive_parent === approved, "QC target is not the reserved Approved draft");
+        insist(before.reserved && media.drive_parent === approved, "QC target is not the reserved Approved draft");
         const existing = qcFrom(before, m);
         if (existing.qc_sha256 === digest && ["PASS", "CORRECTED"].includes(existing.status)) return existing;
-        require(!value(before.q, 21) || existing.status === "HOLD" && qc.review_disposition === "corrected",
+        insist(!value(before.q, 21) || existing.status === "HOLD" && qc.review_disposition === "corrected",
             "Existing QC disposition requires independent reconciliation before replacement");
         const current = await readRows(m);
-        require(stable(current) === stable(before), "QC evidence changed before write");
+        insist(stable(current) === stable(before), "QC evidence changed before write");
         const status = qc.review_disposition === "corrected" ? "CORRECTED" : "PASS";
         const note = [
             "V2 independent QC: " + digest,
@@ -300,32 +529,32 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
         evidence.updateCells.fields += ",note";
         evidence.updateCells.rows[0].values[0].note = note;
         const requests = [writeCell(queue, m.queue_row, current.q, 21, status), evidence];
-        require(allowWrites, "Live workflow writes are disabled");
+        insist(allowWrites, "Live workflow writes are disabled");
         await call("batch_update_spreadsheet", {spreadsheet_id, requests});
         const after = qcFrom(await readRows(m), m);
-        require(after.qc_sha256 === digest && after.status === status, "QC write readback failed");
+        insist(after.qc_sha256 === digest && after.status === status, "QC write readback failed");
         return after;
     }
 
     async function reconcile(plan, manifest) {
-        require(manifest.mode !== "UNTIMED_PRIVATE_DRAFT" && manifest.publishing_status !== "HOLD",
+        insist(manifest.mode !== "UNTIMED_PRIVATE_DRAFT" && manifest.publishing_status !== "HOLD",
             "Private preparation cannot reconcile a publishing receipt");
         const m = plan.expected;
-        require(plan.from_parent === approved && m.drive_parent === scheduled && m.draft_id
+        insist(plan.from_parent === approved && m.drive_parent === scheduled && m.draft_id
             && ["scheduled", "published"].includes(m.queue_status) && m.calendar_status === m.queue_status,
         "Settled Maya reconciliation plan required");
         nativeId(m.post_id);
         nativeId(m.draft_id);
         for (const key of ["drive_id", "approved_sha256", "filename", "caption", "offer_id",
                            "target_at", "queue_row", "calendar_row", "draft_id"]) {
-            require(m[key] === manifest[key], "Reconciliation is not bound to the manifest: " + key);
+            insist(m[key] === manifest[key], "Reconciliation is not bound to the manifest: " + key);
         }
         const [before, media] = await Promise.all([readRows(m), file(m)]);
-        require(before.written || before.reserved, "Existing Sheet rows do not authorize this receipt binding");
+        insist(before.written || before.reserved, "Existing Sheet rows do not authorize this receipt binding");
         if (!before.written) {
-            require(media.drive_parent === approved, "Drive moved before the receipt was verified");
+            insist(media.drive_parent === approved, "Drive moved before the receipt was verified");
             const current = await readRows(m);
-            require(stable(current) === stable(before), "Master Posting Queue changed before write");
+            insist(stable(current) === stable(before), "Master Posting Queue changed before write");
             const title = m.queue_status.replace(/^./, c => c.toUpperCase()) + " · native Studio verified";
             const line = "V2 draft " + m.draft_id + " → post " + m.post_id + " · " + m.target_at;
             const url = "https://www.tiktok.com/" + account + "/video/" + m.post_id;
@@ -336,29 +565,29 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
                 writeCell(calendar, m.calendar_row, current.c, 4, url),
                 writeCell(calendar, m.calendar_row, current.c, 5, [value(current.c, 5), line].filter(Boolean).join("\n")),
             ];
-            require(allowWrites, "Live workflow writes are disabled");
+            insist(allowWrites, "Live workflow writes are disabled");
             await call("batch_update_spreadsheet", {spreadsheet_id, requests});
-            require((await readRows(m)).written, "Sheet receipt readback failed");
+            insist((await readRows(m)).written, "Sheet receipt readback failed");
         }
         const preMove = await file(m);
         if (preMove.drive_parent === approved) {
-            require(allowWrites, "Live workflow writes are disabled");
+            insist(allowWrites, "Live workflow writes are disabled");
             await call("update_file", {fileId: m.drive_id, removeParents: approved, addParents: scheduled});
             const moved = await file(m);
             const expectedParents = preMove.parents.filter(parent => parent !== approved).concat(scheduled).sort();
-            require(stable(moved.parents) === stable(expectedParents), "Drive parent readback changed unrelated parents");
+            insist(stable(moved.parents) === stable(expectedParents), "Drive parent readback changed unrelated parents");
         }
         const [after, currentMedia] = await Promise.all([readRows(m), file(m)]);
-        require(after.written && currentMedia.drive_parent === scheduled, "Reconciliation readback is incomplete");
+        insist(after.written && currentMedia.drive_parent === scheduled, "Reconciliation readback is incomplete");
         return {...afterVerified(m, after), drive_parent: currentMedia.drive_parent};
     }
 
     function afterVerified(m, rows) {
-        require(rows.written, "Sheet receipt was not verified");
+        insist(rows.written, "Sheet receipt was not verified");
         return {...m};
     }
 
-    return {uploadApproved, inspectDraft, reserveDraft, reconcileRevision, recordQC, reconcile};
+    return {uploadApproved, inspectDraft, reserveDraft, reconcileRevision, deliverReviewed, recordQC, reconcile};
 }
 
 if (typeof module !== "undefined") module.exports = {mayaLiveWorkspace};

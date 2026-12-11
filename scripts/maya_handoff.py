@@ -1,7 +1,11 @@
 """Reconcile exact Auto-Edit and Posting Queue revisions without rewriting history."""
+import json
+from pathlib import Path
 import re
 
 from maya_sheet_snapshot import QUEUE_HEADERS, rows
+
+REVIEW_SCHEMA = json.loads(Path(__file__).with_name("maya_review_schema.json").read_text())
 
 APPROVED = "1NNuxBGpg0p250bT_KB5sMOn56T12miMc"
 REVIEW_HEADERS = {"Hook treatment", "Hook text", "Individual caption", "Review Drive file ID",
@@ -18,7 +22,11 @@ def media(row):
 
 def reviewed(row):
     state = (row.get("Review status") or "").strip().casefold()
-    return state.split("·")[0].strip() in {"visual approved", "owner approved exact test", "creative approved"}
+    return state in REVIEW_SCHEMA["statuses"]
+
+
+def review_profile(value):
+    return REVIEW_SCHEMA["profiles"].get((value or "").strip().casefold())
 
 
 def review_records(values):
@@ -55,9 +63,16 @@ def reconcile_revisions(queue, review, drive, native=()):
         present = inventory_entry(drive, current)
         status = row.get("Posting status") or ""
         report = {"queue_row": index, "current_drive_id": current[0], "current_sha256": current[1]}
+        def copies_review(revision):
+            review_id = revision.get("Review Drive file ID")
+            reviewed_file = inventory_entry(drive, (review_id, revision.get("Review SHA-256")))
+            return (present and reviewed_file and current[1] == revision.get("Review SHA-256")
+                    and present.get("title") == reviewed_file.get("title")
+                    and APPROVED in (present.get("parent_ids") or []))
+
         revisions = [(i, r) for i, r in reviews if current in (
             (r.get("Source Drive file ID"), r.get("Source SHA-256")),
-            (r.get("Review Drive file ID"), r.get("Review SHA-256")))]
+            (r.get("Review Drive file ID"), r.get("Review SHA-256"))) or copies_review(r)]
         # A matching predecessor ID with different bytes is a contradiction,
         # never evidence of a successor for the current version of that file.
         inconsistent = any(r.get("Source Drive file ID") == current[0]
@@ -80,14 +95,17 @@ def reconcile_revisions(queue, review, drive, native=()):
             report["review_filename"] = promoted.get("title") if promoted else None
             report["review_in_approved"] = bool(promoted and APPROVED in (promoted.get("parent_ids") or []))
             hooks = [line.strip() for line in (approved.get("Hook text") or "").split(" / ")]
-            if ((approved.get("Hook treatment") or "").casefold() not in {"outlined", "serif"}
+            profile = review_profile(approved.get("Hook treatment"))
+            report["profile"] = profile
+            if (profile is None
                     or len(hooks) != 2 or not all(hooks)):
                 report["status"] = "missing_approved_two_line_hook"
             elif not report["caption"] or not replacement[0] or not HASH.fullmatch(replacement[1] or ""):
                 report["status"] = "incomplete_review_identity"
             elif not promoted:
                 report["status"] = "review_drive_identity_unverified"
-            elif current == replacement:
+            elif current == replacement or copies_review(approved):
+                report["review_in_approved"] = bool(present and APPROVED in (present.get("parent_ids") or []))
                 another = any(other != index and media(ancestor) == predecessor
                               and (POSTED.match(ancestor.get("Posting status") or "")
                                    or RESERVED.search(ancestor.get("Posting status") or ""))
