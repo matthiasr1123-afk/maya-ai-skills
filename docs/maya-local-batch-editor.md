@@ -1,5 +1,16 @@
 # Maya local batch editor
 
+## `Ren Maya auto edit`
+
+When Mike says “Ren Maya auto edit,” run Maya Auto-Edit on the full batch. First check the current GitHub creative brief, Gemini learning log, and this editor guide. Resume from the existing checkpoint and reconcile source and export hashes to avoid repeating completed work.
+
+1. Give every usable clip a short, product-specific opening hook with Maya’s approved typography, timing, and safe placement.
+2. Trim 10-second footage to the documented 5–6 second target at normal speed. Keep the strongest natural movement and cut glitches and static endings. Flag clean cuts that need to stay under 5 seconds for review.
+3. Check the rendered hooks, framing, product details, and cuts through the end. Export silent vertical MP4s and verify every upload by Drive readback.
+4. Preserve the originals and existing Approved files. Deliver one Drive review link with any short-cut exceptions, and wait for Mike’s sign-off before posting.
+
+## Running the local editor
+
 Run from the repository on the Mac with FFmpeg Full, FFprobe and Python 3. Use a JSON array with one object per visually reviewed source. Each object needs `source`, full `sha256`, and a short product-specific `hook`. Optional fields are `style` (standard, seasonal or clean), `hook_y` (vertical fraction, default 0.18), and `hook_seconds` (default 2). Review the complete source for motion, anatomy, face framing and garment integrity. Partial face visibility can pass when incidental. A prominent face can pass an explicit owner review of that take. Record exact reference details when available. For repairable glitches or still stretches, set optional `keep_frames` to ordered, nonoverlapping retained frame ranges. Each range is zero-based and end-exclusive. For example, `[[0, 72], [96, 144]]` keeps frames 0–71 and 96–143 and joins them in order. The option requires a constant-frame-rate source.
 
 ```sh
