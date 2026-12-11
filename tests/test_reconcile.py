@@ -74,4 +74,3 @@ class ReconciliationTest(unittest.TestCase):
             apply_receipt(self.plan, self.sheets, self.drive)
         self.assertEqual(self.sheets.writes, 0)
         self.assertEqual(self.drive.moves, 0)
-
