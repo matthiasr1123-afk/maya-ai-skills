@@ -1,5 +1,9 @@
 > **Active Maya handoff:** Read [the current production section](docs/maya-creative-brief.md#current-production-handoff--december-8-2026-las-vegas) from main before product selection, Gemini prompts or manual editing. Use verified commerce first and label provisional views-based decisions. Older product priorities and source instructions are historical when they conflict. Metricool is restored; use timestamped Metrics and independent native TikTok evidence as documented in the handoff.
 
+## December 11 commerce source check
+
+A historical TikTok Shop Creator Center Affiliate Orders XLSX was retrieved and parsed. Its latest observed order date is December 8; the source timezone and current Creator Compass totals are unverified. Exact video IDs matched Metricool and product IDs came from Shop order rows. This verifies historical attribution, with detailed order-date and settlement-date rollups in the private Maya HQ commerce record. A fresh native export, current offers and variant stock, and unattended creator API access were not verified. The [performance snapshot](maya-performance-snapshot.json) records source coverage and status.
+
 ## December 8 analytics restoration
 
 Metricool 7649128 returned 47 recent and 201 wider-window IDs. The refreshed snapshot preserves the earlier rows and native observations. Use the current creative brief for rankings and the six-concept allocation. TikTok Shop commerce attribution is unverified for the newer leopard breakout.
