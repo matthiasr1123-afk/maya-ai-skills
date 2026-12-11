@@ -83,7 +83,7 @@ Completion requires each discovered output to have an evidenced saved/duplicate/
 
 ### Calendar-only runs
 
-Build the calendar from the latest HQ-approved dated posting plan and native Studio records. Record occupied slots and place only independently eligible videos into open slots. Keep the Post caption limited to its creative line and hashtags. Do not add disclosure copy, overlays, or apply any publishing settings in a calendar-only run. Leave the submission on hold if a mandatory platform setting or applicable disclosure is declined. Never assume an experiment continues past its approved end date. Use actual publication counts, comparable-age views, attributed commission, orders and GMV to reevaluate before setting a later cadence. Keep the calendar in the existing master posting queue.
+Build the calendar from the latest HQ-approved dated posting plan and native Studio records. Record occupied slots and place only independently eligible videos into open slots. Keep the Post caption limited to its creative line and hashtags. Calendar planning carries no disclosure-generation step. Use the existing clean Post caption and exact Approved asset. Never create disclosure caption text or footage overlays, and never apply any TikTok posting settings from calendar planning. Leave the submission on hold if a mandatory platform setting or applicable disclosure is declined. Never assume an experiment continues past its approved end date. Use actual publication counts, comparable-age views, attributed commission, orders and GMV to reevaluate before setting a later cadence. Keep the calendar in the existing master posting queue.
 
 ### Creative review before each scheduling run
 
