@@ -5,6 +5,13 @@ const {join} = require("node:path");
 const scripts = join(__dirname, "../scripts/maya_studio.js");
 const {mayaStudio} = require(existsSync(scripts) ? scripts : "../bin/maya_studio.js");
 
+const checked = {
+    validate: async () => {},
+    requirePreviewCapability: () => {},
+    verifyUpload: async () => {},
+    verifyPreview: async () => ({evidence: "fixture"}),
+};
+
 test("private draft reopens by native ID and requires exact time and captions", async () => {
     const manifest = {caption: "Exact caption", target_at: "2026-12-13T13:00:00-08:00"};
     let opened;
@@ -14,8 +21,9 @@ test("private draft reopens by native ID and requires exact time and captions", 
     const studio = mayaStudio({}, {
         navigateDedicated: async url => {opened = url;},
         composer: async () => observed,
-    });
-    assert.deepEqual(await studio.openDraft(manifest, "12345678900"), observed);
+    }, checked);
+    assert.deepEqual(await studio.openDraft(manifest, "12345678900"),
+        {...observed, creative_preview: {evidence: "fixture"}});
     assert.match(opened, /draft_id=12345678900/);
     observed.time_picker_closed = false;
     await assert.rejects(studio.openDraft(manifest, "12345678900"), /incomplete/);
@@ -36,7 +44,7 @@ test("submit depends on client policy and a unique final button", async () => {
             preview_caption: manifest.caption}),
         assertExactOpenDraft: async () => true,
         assertFinalConfirmationControl: async () => confirmation,
-    });
+    }, checked);
     await assert.rejects(studio.submit({...intent, qc: null}), /QC PASS/);
     await assert.rejects(studio.submit(intent), /confirmation unavailable/);
     assert.deepEqual(hits, []);

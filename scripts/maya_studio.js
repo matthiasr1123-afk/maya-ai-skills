@@ -1,7 +1,7 @@
 // Run inside the approved computer-use session with a dedicated Maya Chrome window.
 // The caller supplies the actual authorized App handle and the native readback
 // functions for the running client. This library never connects to Chrome itself.
-function mayaStudio(app, read) {
+function mayaStudio(app, read, integrity) {
     const studio = "https://www.tiktok.com/tiktokstudio/";
     const dispatched = new Set();
     const snapshot = () => app.getAXState({emit: false, disableDiffing: true});
@@ -38,7 +38,11 @@ function mayaStudio(app, read) {
         assert(observed.time_picker_closed === true && observed.timeline_saved === true
             && observed.preview_caption === expected.caption, "Composer readback incomplete");
     };
-    const openDraft = async (manifest, draftId) => {
+    const openDraft = async (incoming, draftId) => {
+        const manifest = structuredClone(incoming);
+        assert(integrity, "Creative integrity guard required");
+        await integrity.validate(manifest);
+        integrity.requirePreviewCapability();
         assert(/^\d{8,24}$/.test(draftId), "Native draft ID required");
         // The caller binds an isolated working window. Never navigate the owner's active composer.
         await read.navigateDedicated(studio + "upload?from=creator_center&draft_id=" + draftId + "&open_editor=0");
@@ -46,15 +50,18 @@ function mayaStudio(app, read) {
         assert(observed.draft_id === draftId && observed.draft_private === true
             && observed.draft_reopened === true, "Private draft identity changed");
         assertComposer(observed, manifest);
-        return observed;
+        return {...observed, creative_preview: await integrity.verifyPreview(manifest, observed)};
     };
 
     async function prepare(intent) {
         assert(intent.intent && ["prepare_draft", "reopen_draft"].includes(intent.action),
             "Checkpointed preparation intent required");
-        const manifest = intent.manifest;
+        const manifest = structuredClone(intent.manifest);
         if (intent.action === "reopen_draft") return openDraft(manifest, intent.draft_id);
 
+        assert(integrity, "Creative integrity guard required");
+        integrity.requirePreviewCapability();
+        await integrity.verifyUpload(manifest);
         assert(!dispatched.has(intent.intent), "Preparation intent already used; recover by readback");
         dispatched.add(intent.intent);
         await read.openEmptyComposer(manifest);
@@ -69,6 +76,7 @@ function mayaStudio(app, read) {
         state = await wait(value => value.includes("OKButton") && value.includes(manifest.filename),
             "the selected Approved filename");
         await read.assertSelectedFile(state, manifest.filename);
+        await integrity.verifyUpload(manifest);
         await click(/^\d+ button Open, ID: OKButton$/, state);
         state = await wait(value => value.includes(manifest.filename) && value.includes("text entry area"),
             "uploaded filename and description field");
@@ -78,7 +86,9 @@ function mayaStudio(app, read) {
         await read.attachAndReopenFavorite(manifest);
         await read.applyNativeDisclosures(manifest);
         await read.setAndCommitLocalSlot(manifest);
-        assertComposer(await read.composer(manifest), manifest);
+        const observed = await read.composer(manifest);
+        assertComposer(observed, manifest);
+        await integrity.verifyPreview(manifest, observed);
         state = await snapshot();
         await click(/^\d+ button Save draft$/, state);
         // Draft-list resolution must return one unique ID or throw. An uncertain save is read-only recovery.
@@ -96,7 +106,13 @@ function mayaStudio(app, read) {
         assert(!dispatched.has(intent.intent), "Submission intent already used; recover by readback");
         // This control MUST run through the action-time policy. A denied call or transport
         // exception is an unknown outcome and must be resolved by observe(), never re-clicked.
-        assertComposer(await read.composer(intent.manifest), intent.manifest);
+        assert(integrity, "Creative integrity guard required");
+        integrity.requirePreviewCapability();
+        const manifest = structuredClone(intent.manifest);
+        await integrity.verifyUpload(manifest);
+        const observed = await read.composer(manifest);
+        assertComposer(observed, manifest);
+        await integrity.verifyPreview(manifest, observed);
         const state = await snapshot();
         assert(await read.assertExactOpenDraft(state, intent.draft_id), "Wrong draft before final click");
         assert(await read.assertFinalConfirmationControl(intent, state), "Action-time confirmation unavailable");

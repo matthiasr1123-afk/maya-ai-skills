@@ -1,11 +1,12 @@
 // Use the installed Google Drive connector from the authorized host tools object.
-function mayaLiveWorkspace(tools, {allowWrites = false} = {}) {
+function mayaLiveWorkspace(tools, {allowWrites = false, integrity} = {}) {
     const spreadsheet_id = "1SbUqvXPwUEn02goR2ps2plWaZaL5_a5NpFjCWR2rK1U";
     const queue = {title: "Posting Queue", sheetId: 1002254428, lastColumn: "W"};
     const calendar = {title: "Posting Calendar", sheetId: 1328113892, lastColumn: "F"};
     const approved = "1NNuxBGpg0p250bT_KB5sMOn56T12miMc";
     const scheduled = "1pRu-b7booavn_jCeLSmiwPsrIO7xGqoN";
     const account = "@maya._.finds";
+    const uploads = new Set();
     const fields = "formattedValue,userEnteredValue,effectiveValue,dataValidation,chipRuns,hyperlink,textFormatRuns,note";
     const require = (ok, message) => { if (!ok) throw Error(message); };
     const signatures = {
@@ -116,6 +117,36 @@ function mayaLiveWorkspace(tools, {allowWrites = false} = {}) {
         return {status: value(rows.q, 21), draft_id: m.draft_id, drive_id: m.drive_id,
             approved_sha256: m.approved_sha256, qc_sha256: note.split("\n")[1] === identity ? digest : null,
             checked_at: new Date().toISOString()};
+    }
+
+    async function uploadApproved(ticket) {
+        require(allowWrites && integrity, "Authorized policy-checked Drive upload is disabled");
+        const m = ticket.handoff;
+        const age = Date.now() - Date.parse(ticket.at);
+        require(ticket.action === "upload_approved_drive" && /^[a-f0-9]{32}$/.test(ticket.intent)
+            && age >= 0 && age < 5 * 60 * 1000 && m?.folder_id === approved
+            && ticket.handoff_sha256 === await integrity.hash(m) && !uploads.has(ticket.intent),
+        "New checkpointed Approved upload intent required");
+        await integrity.verifyUpload(m);
+        const lookup = await call("search", {topn: 2, best_effort_fetch: false,
+            special_filter_query_str: "trashed = false and '" + approved + "' in parents and name = '" + m.filename + "'"});
+        require(Array.isArray(lookup.results), "Unable to reconcile existing Approved exports");
+        if (lookup.results.length === 1 && !lookup.next_page_token) {
+            const match = lookup.results[0].id;
+            require(match, "Existing Drive export identity unavailable");
+            const existing = await file({...m, drive_id: match, approved_sha256: m.sha256});
+            require(existing.drive_parent === approved, "Existing export moved outside Approved");
+            return existing;
+        }
+        require(lookup.results.length === 0 && !lookup.next_page_token, "Conflicting Approved export names");
+        await integrity.verifyUpload(m);
+        uploads.add(ticket.intent);
+        const saved = await call("upload_file", {file_uri: m.path, file_name: m.filename,
+            mime_type: "video/mp4", parent_folder_id: approved});
+        require(saved.success === true && saved.id, "Approved upload response is uncertain; reconcile by name and hash");
+        const verified = await file({...m, drive_id: saved.id, approved_sha256: m.sha256});
+        require(verified.drive_parent === approved, "Uploaded export is outside Approved");
+        return verified;
     }
 
     async function inspectDraft(manifest) {
@@ -244,7 +275,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false} = {}) {
         return {...m};
     }
 
-    return {inspectDraft, reserveDraft, recordQC, reconcile};
+    return {uploadApproved, inspectDraft, reserveDraft, recordQC, reconcile};
 }
 
 if (typeof module !== "undefined") module.exports = {mayaLiveWorkspace};

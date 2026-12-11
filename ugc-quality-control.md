@@ -10,6 +10,10 @@ Inspect actual Gemini outputs for product accuracy, realism, reference fidelity,
 4. **Retention:** product visible in first second, compelling framing, bright coordinated styling, natural iPhone texture, simple pacing.
 5. **Compliance:** no fabricated product details, unsupported claims, misleading effects, watermarks, platform UI, or music without appropriate commercial rights. Check current rules when needed.
 
+## Maya pre-publishing creative check
+
+Reopen the exact saved private draft and compare every visible word in the full preview and editable Studio text timeline with the approved hook and any explicitly approved disclosure treatment. Unexpected text, a missing required native label, or unverified disclosure adequacy is **HOLD**. Never add “Ad · I may earn a commission” or any other unapproved overlay, whether rendered into the MP4 or added with Studio Text. Keep the approved two-line hook, saved caption, and required native Paid partnership and AI-generated disclosures. Put the draft on HOLD when compliant disclosure is insufficient or unverified. Get approval for the exact wording, placement, and duration of any additional required treatment before applying it across videos. For an authorized in-place correction, preserve the source, hook, caption, music, Shop anchor, and native labels. Reopen the same draft ID and verify every affected check before recording CORRECTED.
+
 ## Verdict
 **POST:** product accurate, realistic enough, no meaningful compliance risk, and clear first-second hook.
 **REGENERATE:** one major but fixable problem with a high-probability specific adjustment; do not suggest multiple simultaneous changes.

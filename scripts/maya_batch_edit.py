@@ -14,6 +14,8 @@ import subprocess
 import sys
 import tempfile
 
+from maya_creative_policy import POLICY, require_policy, render_visible_text
+
 FFMPEG = "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
 FFPROBE = "/opt/homebrew/opt/ffmpeg-full/bin/ffprobe"
 FONT_DIR = Path("/System/Library/Fonts")
@@ -21,7 +23,7 @@ FONTS = {
     "serif": ("Supplemental/Georgia.ttf", "Avenir Next.ttc", "Supplemental/Arial Unicode.ttf"),
     "outlined": ("Avenir Next.ttc", "Supplemental/Arial Unicode.ttf"),
 }
-RENDER_VERSION = 3
+RENDER_VERSION = POLICY["renderer_version"]
 SCREEN_VERSION = 1
 
 
@@ -128,7 +130,12 @@ def screen(path, data=None):
 
 
 def edit_spec(item):
-    spec = {"version": RENDER_VERSION}
+    allowed = {"creative_policy", "source", "sha256", "asset_id", "style", "hook", "hook_subtitle",
+               "caption", "keep_frames", "approved_source_text", "format", "evidence", "brief_revision"}
+    if set(item) - allowed:
+        raise ValueError("Unsupported Maya render fields or creative overlay controls")
+    require_policy(item.get("creative_policy"))
+    spec = {"version": RENDER_VERSION, "creative_policy": item["creative_policy"]}
     if "keep_frames" in item:
         ranges = item["keep_frames"]
         if not isinstance(ranges, list) or not ranges:
@@ -150,6 +157,8 @@ def edit_spec(item):
         if not value or len(value) > limit or len(value.splitlines()) != 1 or re.search(r"[{}\\\x00]", value):
             raise ValueError(f"Use a single line of at most {limit} plain-text characters for {field}")
         spec[field] = value
+    spec["visible_text"] = render_visible_text(style, spec["hook"], spec["hook_subtitle"],
+                                              item.get("approved_source_text"))
     caption = item.get("caption")
     if not isinstance(caption, str) or not caption.strip() or "\x00" in caption:
         raise ValueError("An individual caption is required for every export")
@@ -198,6 +207,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 def encode(source, spec, staged):
+    require_policy(spec.get("creative_policy"))
+    render_visible_text(spec["style"], spec["hook"], spec["hook_subtitle"])
     command = [FFMPEG, "-nostdin", "-v", "error", "-xerror", "-i", str(source),
                "-map", "0:v:0", "-map", "0:a?", "-map_metadata", "0"]
     filters = []
@@ -235,6 +246,7 @@ def validate_export(path, source_video, expected_timeline):
 
 
 def render(item, output_dir, source_screen=None):
+    spec = edit_spec(item)
     source = Path(item["source"]).expanduser().resolve(strict=True)
     digest = sha256(source)
     if item["sha256"] != digest:
@@ -244,7 +256,6 @@ def render(item, output_dir, source_screen=None):
         raise ValueError(f"Expected portrait footage: {source}")
     if source_screen is None:
         source_screen = screen(source)
-    spec = edit_spec(item)
     expected_timeline = source_screen
     if "keep_frames" in spec:
         ranges = spec["keep_frames"]

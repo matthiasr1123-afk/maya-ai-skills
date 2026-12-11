@@ -1,10 +1,14 @@
 # Maya local batch editor
 
+The [creative integrity contract](maya-creative-integrity.md) requires a policy pin in every render input and final export QC before MP4 delivery. Use the existing v3 profiles.
+
 ## Run Maya Auto-Edit
 
 Check the [current creative brief](maya-creative-brief.md#mandatory-auto-edit-hook-and-caption--december-11-2026), the [production supervisor checkpoint](maya-production-supervisor.md) and the Master Posting Queue. The owner approved both exact December 11 test exports. Use the outlined and serif profiles for future edits. The approval is recorded in the Master Posting Queue’s Auto-Edit Review tab. The test assets remain in their review folder.
 
 Process only unfinished footage. Reconcile local and Drive source and export SHA-256 hashes, prior receipts and scheduler reservations before downloading or rendering. Exclude assets in use by the scheduler. Batch eligible local work first and preserve raw and existing Approved files.
+
+**Creative change boundary.** Never add “Ad · I may earn a commission” or any other unapproved overlay, whether rendered into the MP4 or added with Studio Text. Keep the approved two-line hook, saved caption, and required native Paid partnership and AI-generated disclosures. Put the draft on HOLD when compliant disclosure is insufficient or unverified. Get approval for the exact wording, placement, and duration of any additional required treatment before applying it across videos.
 
 1. Use the creative brief's `serif` or `outlined` profile. Write two short product-specific lines and display the hook from the first through the last frame. Inspect the hook at full size over the actual garment.
 2. Keep the best natural movement and cut glitches and unnecessary static endings. Target 5–6 seconds at normal speed where appropriate. Record the reason for a different duration. Keep the established runtime for a hook-only review unless the review calls for a new cut.

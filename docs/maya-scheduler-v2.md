@@ -1,5 +1,7 @@
 # Maya Scheduler V2
 
+Apply the [creative integrity contract](maya-creative-integrity.md) to every new manifest and upload. Exact native creative proof is also required before final submission.
+
 The scheduler is a subcommand of the existing production supervisor. Its batch state lives in `scope.scheduling.execution_v2` in the existing private `queue.json`. It uses the existing supervisor lock and durable JSON writer. Rendering, generation, creative approval, and the established Approved Drive folder remain upstream.
 
 ## Evidence

@@ -3,6 +3,7 @@ import math
 from pathlib import Path
 
 from maya_batch_edit import FFMPEG, metadata, portrait, run_command, sha256, video_stream
+from maya_creative_policy import verify_preview
 
 CHECKS = ("hook_readable_and_product_specific", "full_playback", "clean_edits_and_motion",
           "engaging_opening_and_visible_product", "caption_matches_video",
@@ -58,6 +59,7 @@ def record(batch, event, at):
         review["review_disposition"] = review["decision"]
         review["decision"] = "pass"
         details = event["observed"]
+        verify_preview(manifest, details.get("creative_preview"), draft_id=item["draft_id"], at=at)
         require(all(isinstance(event.get("review_evidence", {}).get(key), str)
                     and event["review_evidence"][key].strip() for key in REVIEW_EVIDENCE),
                 "QC must retain evidence for each review category")

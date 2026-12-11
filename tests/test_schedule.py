@@ -13,6 +13,7 @@ sys.path.insert(0, str(scripts if scripts.is_dir() else root / "bin"))
 from maya_affiliate_status import ACCOUNT
 from maya_batch_edit import sha256
 from maya_media_qc import CHECKS, REVIEW_EVIDENCE
+from maya_creative_policy import digest, export_content, policy_pin, render_visible_text
 from maya_schedule import (COMPOSER, SCHEDULED_FOLDER, binding, run, slot)
 
 NOW = datetime.fromisoformat("2026-12-11T08:00:00-08:00")
@@ -43,9 +44,9 @@ class SchedulerTest(unittest.TestCase):
     def candidate(self, number):
         path = self.root / f"{number}.mp4"
         path.write_bytes(str(number).encode())
-        return {"asset_id": str(number), "source_sha256": f"{number:064x}",
+        row = {"asset_id": str(number), "source_sha256": f"{number:064x}",
                 "approved_sha256": sha256(path), "drive_id": f"drive-{number}",
-                "account": ACCOUNT, "filename": path.name, "caption": "Caption " + str(number),
+                "account": ACCOUNT, "filename": path.name, "caption": "Affiliate disclosure. Caption " + str(number),
                 "offer_id": str(10000000 + number % 2), "variant": "Black S", "anchor": "Black S",
                 "sound_title": f"Song {number}", "sound_artist": "Artist", "ai_label": "Creator labeled as AI-generated",
                 "commercial_label": "Paid partnership", "audience": "Everyone", "ad_setting": "unchanged: off",
@@ -53,6 +54,32 @@ class SchedulerTest(unittest.TestCase):
                 "angle": "mirror" if number % 2 else "seated", "hook": f"Hook {number}", "reference": "ref",
                 "sound_evidence": "Favorite", "disclosure_evidence": "Preview", "rank": [number, 0, 0, 0],
                 "queue_row": number + 5, "approval_mode": "batch", "eligible": True}
+        return self.bind_creative(row)
+
+    def bind_creative(self, row):
+        row["creative_policy"] = policy_pin()
+        content = export_content(row["creative_policy"], asset_id=row["asset_id"],
+                                 source_sha256=row["source_sha256"], media_sha256=row["approved_sha256"],
+                                 caption=row["caption"], profile="serif",
+                                 visible_text=render_visible_text("serif", *row["hook"].split(" ", 1)),
+                                 disclosure={"mode": "caption", "text": "Affiliate disclosure.",
+                                             "in_video_required": False, "compliant": True,
+                                             "approved_by": "Reviewer", "evidence": "Fixture review"})
+        row["creative_approval"] = {"content": content, "final_export_qc": {
+            "decision": "pass", "full_playback": True, "footage_matches": True,
+            "unexpected_text_layers": 0, "binding_sha256": digest(content),
+            "visible_text": content["visible_text"], "reviewer": "Export reviewer",
+            "evidence": "Full export reviewed", "checked_at": STAMP,
+        }}
+        return row
+
+    @staticmethod
+    def creative_readback(manifest, draft_id):
+        content = manifest["creative_approval"]["content"]
+        return {"creative_binding": digest(content), "visible_text": content["visible_text"],
+                "studio_text_layers": 0, "full_playback": True, "footage_matches": True,
+                "draft_id": draft_id, "checked_at": STAMP,
+                "evidence": "Exact native preview reviewed"}
 
     def call(self, command, event=None):
         return run(self.root, command, "test", event, at=NOW)
@@ -69,7 +96,8 @@ class SchedulerTest(unittest.TestCase):
         observed = {key: token["manifest"][key] for key in COMPOSER}
         observed.update(draft_id=token["draft_id"] or str(16000000 + i),
                         time_picker_closed=True, timeline_saved=True, draft_private=True,
-                        draft_reopened=True, preview_caption=observed["caption"])
+                        draft_reopened=True, preview_caption=observed["caption"],
+                        creative_preview=self.creative_readback(token["manifest"], token["draft_id"] or str(16000000 + i)))
         event = self.ready(kind="draft", item=i, intent=token["intent"], readback=observed,
                            prepared_by="First reviewer")
         return token, event
@@ -86,7 +114,8 @@ class SchedulerTest(unittest.TestCase):
                 "review_evidence": dict.fromkeys(REVIEW_EVIDENCE, "Fixture observation"),
                 "checks": dict.fromkeys(CHECKS, True), "sound_rotation_evidence": "Compared neighboring clips",
                 "observed": {**observed, "typography_profile": "serif",
-                             "hook_lines": observed["hook"].split(" ", 1)}, **overrides}
+                             "hook_lines": observed["hook"].split(" ", 1),
+                             "creative_preview": self.creative_readback(item["manifest"], item["draft_id"])}, **overrides}
 
     def pass_qc(self, i):
         with patch("maya_media_qc.inspect_media", return_value={"full_decode": True}):
@@ -135,6 +164,8 @@ class SchedulerTest(unittest.TestCase):
         rows = self.request["candidates"]
         rows[1]["source_sha256"] = rows[0]["source_sha256"]
         rows[2]["approved_sha256"] = rows[0]["approved_sha256"]
+        self.bind_creative(rows[1])
+        self.bind_creative(rows[2])
         self.request["snapshot"]["records"] = [{"drive_id": rows[3]["drive_id"], "state": "failed"}]
         plan = self.call("plan", self.request)
         self.assertEqual(len(plan["items"]), 2)
@@ -293,6 +324,37 @@ class SchedulerTest(unittest.TestCase):
         self.assertIn("only one soundtrack", status["reason"])
         with self.assertRaisesRegex(ValueError, "only one soundtrack"):
             self.call("approve", {"batch_sha256": "unused", "confirmed_at": STAMP, "evidence": "approval"})
+
+    def test_candidates_with_changed_caption_missing_QC_or_stale_policy_are_held(self):
+        first, second, third, _ = self.request["candidates"]
+        first["caption"] += " Changed without approval"
+        del second["creative_approval"]["final_export_qc"]
+        third["creative_policy"]["version"] = 0
+        plan = self.call("plan", self.request)
+        self.assertEqual(len(plan["items"]), 1)
+        self.assertEqual(plan["shortfall"], 1)
+        self.assertTrue(any("caption changed" in row["reason"] for row in plan["holds"]))
+        self.assertTrue(any("final export QC" in row["reason"] for row in plan["holds"]))
+        self.assertTrue(any("stale Maya creative policy" in row["reason"] for row in plan["holds"]))
+
+    def test_unexpected_native_overlays_and_changed_footage_hold_draft(self):
+        self.request["count"] = 1
+        self.call("reserve", self.request)
+        _, observation = self.prepare(0)
+        as_saved = observation["readback"]["creative_preview"]
+        for patch in ({"studio_text_layers": 1}, {"footage_matches": False},
+                      {"visible_text": ["Ad · I may earn a commission"]}):
+            with self.subTest(patch=patch):
+                forged = {**observation, "readback": {**observation["readback"],
+                          "creative_preview": {**as_saved, **patch}}}
+                with self.assertRaisesRegex(ValueError, "changed footage|unexpected Studio"):
+                    self.call("observe", forged)
+                self.assertEqual(self.call("status")["next"]["action"], "recover_draft")
+        self.call("observe", observation)
+        self.approve()
+        with self.assertRaisesRegex(ValueError, "unexpected Studio"):
+            self.begin_submit({**observation, "readback": {**observation["readback"],
+                               "creative_preview": {**as_saved, "studio_text_layers": 1}}})
 
     def test_qc_decode_checks_real_media_and_rejects_bad_bytes(self):
         from maya_batch_edit import FFMPEG, run_command

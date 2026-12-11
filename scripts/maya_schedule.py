@@ -7,7 +7,8 @@ import uuid
 from zoneinfo import ZoneInfo
 
 from maya_affiliate_status import ACCOUNT
-from maya_batch_edit import lock, sha256, write_json
+from maya_batch_edit import lock, write_json
+from maya_creative_policy import verify_manifest, verify_preview
 
 VEGAS = ZoneInfo("America/Los_Angeles")
 HASH = re.compile(r"[0-9a-f]{64}")
@@ -19,7 +20,7 @@ COMPOSER = ("account", "filename", "caption", "offer_id", "variant", "anchor",
             "audience", "target_at", "ad_setting", "terms")
 MANIFEST = (*IDENTITY, *COMPOSER, "path", "product_group", "angle", "hook",
             "reference", "sound_evidence", "disclosure_evidence", "rank",
-            "queue_row", "approval_mode")
+            "queue_row", "approval_mode", "creative_policy", "creative_approval")
 SCHEDULED_FOLDER = "1pRu-b7booavn_jCeLSmiwPsrIO7xGqoN"
 APPROVED_FOLDER = "1NNuxBGpg0p250bT_KB5sMOn56T12miMc"
 
@@ -85,8 +86,9 @@ def local_blocks(state):
     return blocked
 
 
-def valid_candidate(row):
-    required = set(MANIFEST) - {"draft_id", "target_at", "rank", "queue_row"}
+def valid_candidate(row, at):
+    required = set(MANIFEST) - {"draft_id", "target_at", "rank", "queue_row",
+                                "creative_policy", "creative_approval"}
     require(all(isinstance(row.get(key), str) and row[key].strip() for key in required),
             "Candidate is missing an exact manifest field")
     require(row["account"] == ACCOUNT and row["ai_label"] == "Creator labeled as AI-generated"
@@ -99,6 +101,7 @@ def valid_candidate(row):
             and Path(row["path"]).is_absolute() and Path(row["path"]).name == row["filename"]
             and len(row["rank"]) == 4 and all(type(n) is int and n >= 0 for n in row["rank"]),
             "Candidate identity, required settings, or HQ ranking is invalid")
+    verify_manifest(row, at=at)
 
 
 def create_plan(state, request, at):
@@ -150,7 +153,11 @@ def create_plan(state, request, at):
         if row.get("eligible") is not True:
             holds.append({"asset_id": row.get("asset_id"), "reason": row.get("blocker", "Not eligible")})
             continue
-        valid_candidate(row)
+        try:
+            valid_candidate(row, at)
+        except (ValueError, TypeError, KeyError) as error:
+            holds.append({"asset_id": row.get("asset_id"), "reason": str(error)})
+            continue
         if "sheet_queue" in snapshot:
             from maya_sheet_snapshot import matches_media_row
             require(matches_media_row(snapshot["sheet_queue"], row),
@@ -232,6 +239,7 @@ def create_plan(state, request, at):
 def draft_readback(item, event, at):
     expected = item["manifest"]
     observed = event["readback"]
+    verify_preview(expected, observed.get("creative_preview"), draft_id=observed["draft_id"], at=at)
     require(fresh(event["checked_at"], at) and same(expected, observed, COMPOSER)
             and observed.get("time_picker_closed") is True
             and observed.get("timeline_saved") is True
@@ -354,6 +362,8 @@ def begin(batch, event, at):
             "Stage or sequence no longer matches the batch")
     item = batch["items"][event["item"]]
     manifest = item["manifest"]
+    require(binding(manifest) == item["manifest_sha256"], "Checkpointed post manifest changed")
+    verify_manifest(manifest, verify_file=True, at=at)
     preparing = action["action"] == "begin_prepare"
     if preparing:
         require(event["manifest_sha256"] == item["manifest_sha256"]
@@ -362,11 +372,9 @@ def begin(batch, event, at):
                 and event.get("approved_parent_and_hash_verified") is True
                 and event.get("offer_active") is True and event.get("variant_purchasable") is True,
                 "Preparation requires a fresh identity and slot check")
-        require(sha256(Path(manifest["path"])) == manifest["approved_sha256"], "Approved MP4 bytes changed")
         item["state"] = "preparing"
     else:
         approve_item(batch, item, event, at)
-        require(sha256(Path(manifest["path"])) == manifest["approved_sha256"], "Approved MP4 bytes changed")
         require(all(NATIVE_ID.fullmatch(value) for value in event["visible_post_ids"]),
                 "Pre-submit native ID inventory required")
         item["preexisting_post_ids"] = event["visible_post_ids"]
