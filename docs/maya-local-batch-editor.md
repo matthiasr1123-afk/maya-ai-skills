@@ -1,26 +1,23 @@
 # Maya local batch editor
 
-## `Run Maya AutoEdit`
+## Run Maya Auto-Edit
 
-When Mike says “Run Maya AutoEdit,” run Maya Auto-Edit on the full batch. First check the current GitHub creative brief, Gemini learning log, and this editor guide. Resume from the existing checkpoint and reconcile source and export hashes to avoid repeating completed work.
+Check the [current creative brief](maya-creative-brief.md#mandatory-auto-edit-hook-and-caption--december-11-2026), the [production supervisor checkpoint](maya-production-supervisor.md) and the Master Posting Queue. Verify the template against the exact review exports and record the owner's decision. While approval is pending, limit work to the two existing tests. Reuse their verified render and Drive receipt when available. Keep review assets in the Auto-Edit Review tab and folder until approved.
 
-1. Give every usable clip a short, product-specific opening hook with Maya’s approved typography, timing, and safe placement.
-2. Trim 10-second footage to the documented 5–6 second target at normal speed. Keep the strongest natural movement and cut glitches and static endings. Flag clean cuts that need to stay under 5 seconds for review.
-3. Check the rendered hooks, framing, product details, and cuts through the end. Export silent vertical MP4s and verify every upload by Drive readback.
-4. Preserve the originals and existing Approved files. Deliver one Drive review link with any short-cut exceptions, and wait for Mike’s sign-off before posting.
+After template approval, process only unfinished footage. Reconcile local and Drive source and export SHA-256 hashes, prior receipts and scheduler reservations before downloading or rendering. Exclude assets in use by the scheduler. Batch eligible local work first and preserve raw and existing Approved files.
+
+1. Use the creative brief's `serif` or `outlined` profile. Write two short product-specific lines and display the hook from the first through the last frame. Inspect the hook at full size over the actual garment.
+2. Keep the best natural movement and cut glitches and unnecessary static endings. Target 5–6 seconds at normal speed where appropriate. Record the reason for a different duration. Keep the established runtime for a hook-only review unless the review calls for a new cut.
+3. Review the source and final timeline for motion, framing, garment accuracy, cuts and legibility. Export a silent vertical H.264 MP4 and its paired UTF-8 caption. Reuse the exact individual caption when one exists.
+4. Reconcile delivery by file ID, filename, parent folder, size and SHA-256. Record the export and caption together in the Master Posting Queue with the source ID and hash and the exact product reference and offer ID when known.
 
 ## Running the local editor
 
-Run from the repository on the Mac with FFmpeg Full, FFprobe and Python 3. Use a JSON array with one object per visually reviewed source. Each object needs `source`, full `sha256`, and a short product-specific `hook`. Optional fields are `style` (standard, seasonal or clean), `hook_y` (vertical fraction, default 0.18), and `hook_seconds` (default 2). Review the complete source for motion, anatomy, face framing and garment integrity. Partial face visibility can pass when incidental. A prominent face can pass an explicit owner review of that take. Record exact reference details when available. For repairable glitches or still stretches, set optional `keep_frames` to ordered, nonoverlapping retained frame ranges. Each range is zero-based and end-exclusive. For example, `[[0, 72], [96, 144]]` keeps frames 0–71 and 96–143 and joins them in order. The option requires a constant-frame-rate source.
+Use the Mac's existing FFmpeg Full, FFprobe and Python 3. For the December 11 review renderer, the manifest is a JSON array. Each entry binds `source` and full `sha256` to `style` (`serif` or `outlined`), `hook`, `hook_subtitle` and `caption`. Use the fixed placement in the creative brief. Optional `keep_frames` contains ordered, nonoverlapping, zero-based, end-exclusive frame ranges and requires a constant-frame-rate source. Keep cuts at source speed. Review complete source and final timelines.
 
-```sh
-shasum -a 256 /path/to/source.mp4
-python3 scripts/maya_batch_edit.py /path/to/manifest.json /path/to/review-exports
-```
+Verify the renderer revision before use. The older single-line renderer on main and in the existing Mac production installation predates the two-line profile. The December 11 review copies use renderer version 3. Keep production behind the test approval gate and verify the matching renderer and supervisor revision before the first production batch.
 
-Inspect an initial export at full size. The default treatment is a single centered white Arial Bold line early in the clip. Seasonal uses Georgia. A clean comparison omits the hook and its placement and timing fields. Move the hook clear of product details and TikTok controls. The render preserves the original and its framing. It creates a silent H.264 MP4 using the entire source timeline or the exact requested retained frames. Overlay timing starts at the opening of the edited timeline. Inspect every export through the end. A stable filename based on source hash prevents overwriting existing exports. Use a separate review directory when revising an edit. The export receipt binds the original, exact spec, font and output SHA-256. Unreceipted exports qualify only through an exact match with a freshly staged intended render. Individual failures leave the remaining manifest entries runnable and result in a nonzero exit. Use the [production supervisor](maya-production-supervisor.md) for queue state, technical screening, and review and delivery gates.
-
-After approval, reconcile the source hash and final asset against Approved and existing posts. Record available garment identification and leave unresolved identity as unknown. Save the exact listing, caption, disclosure and sound evidence before scheduling. Upload only verified edits and confirm the Drive result by readback. Verify the SKU and commercial sound separately before scheduling.
+A stable source-hash filename and matching receipt allow safe reuse. The receipt binds the original, edit and caption spec, fonts and output hash. Use a distinct review output directory to revise an edit. Leave existing scheduler assets and active posting rows in place.
 
 ## Mandatory publishing handoff — current contract
 
