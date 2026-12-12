@@ -3,7 +3,8 @@ const test = require("node:test");
 const {existsSync} = require("node:fs");
 const {join} = require("node:path");
 const scripts = join(__dirname, "../scripts/maya_studio_native.js");
-const {mayaStudioNative, mayaShopVariant, mayaNativeCreativeReadback} = require(existsSync(scripts) ? scripts : "../bin/maya_studio_native.js");
+const {mayaStudioNative, mayaShopVariant, mayaNativeCreativeReadback,
+    mayaNativeTabHost, mayaChromeWorkHost, mayaPrivateScopeMatches} = require(existsSync(scripts) ? scripts : "../bin/maya_studio_native.js");
 
 const m = {draft_id: "12345678900", account: "@maya._.finds", filename: "approved.mp4",
     caption: "Exact first line\n#ExactTag", offer_id: "1730000000000001234", variant: "Dark gray · XL",
@@ -96,14 +97,19 @@ test("native Posts reader rejects captions split across rows and multiple IDs", 
     assert.equal(await studio.postsRow(m, null, {refresh: false}), null);
 });
 
-test("private Studio scope rejects timing, submission and unrelated assets before native input", async () => {
+test("private Studio scope stays exact and the incident hold rejects even a matching live grant", async () => {
     const scope = {account: m.account, queue_row: 58, drive_id: "exact", approved_sha256: "f".repeat(64)};
     const candidate = {...m, ...scope, mode: "UNTIMED_PRIVATE_DRAFT", target_at: null, calendar_row: null,
         publishing_status: "HOLD"};
     const app = {getAXState: async () => composer, click: () => assert.fail("unexpected native click"),
         paste: () => assert.fail("unexpected paste"), pressKey: () => assert.fail("unexpected native key")};
-    const live = mayaStudioNative(app, {navigate: () => assert.fail("unexpected navigation"), privateWrite: scope});
-    assert.equal((await live.preflightPrivate(candidate)).private_only, true);
+    assert.equal(mayaPrivateScopeMatches(scope, candidate), true);
+    assert.equal(mayaPrivateScopeMatches(scope, {...candidate, queue_row: 59}), false);
+    assert.equal(mayaPrivateScopeMatches(scope, {...candidate, target_at: m.target_at}), false);
+    assert.throws(() => mayaStudioNative(app, {privateWrite: scope}), /publishing hold/);
+    const live = mayaStudioNative(app, {navigate: () => assert.fail("unexpected navigation")});
+    await assert.rejects(live.preflightPrivate(candidate), /unavailable/);
+    await assert.rejects(live.openEmptyComposer(candidate), /writes are disabled/);
     await assert.rejects(live.openEmptyComposer({...candidate, queue_row: 59}), /writes are disabled/);
     await assert.rejects(live.setAndCommitLocalSlot(candidate), /disabled/);
     assert.equal(await live.assertFinalConfirmationControl({}, composer), false);
@@ -118,4 +124,21 @@ test("native preview cannot accept a skipped interval or changed draft", async (
     await assert.rejects(playback.capture(m, m), /skipped time/);
     readings = [state("00:00:00", "Play"), state("00:00:00", "Pause").replace(m.draft_id, "22345678900")];
     await assert.rejects(playback.capture(m, m), /changed composer/);
+});
+
+test("hold stops both browser hosts and live writes before any browser access", async () => {
+    const untouched = new Proxy({}, {get() {assert.fail("unexpected browser access");}});
+    assert.throws(() => mayaNativeTabHost(untouched), /publishing hold/);
+    await assert.rejects(mayaChromeWorkHost(untouched), /publishing hold/);
+    assert.throws(() => mayaStudioNative(untouched, {writeEnabled: true}), /publishing hold/);
+});
+
+test("hold never navigates, reloads, polls or certifies a fresh receipt", async () => {
+    let reads = 0;
+    const fail = () => assert.fail("unexpected browser action");
+    const reader = mayaStudioNative({getAXState: async () => {reads++; return "unavailable";}},
+        {navigate: fail, refresh: fail});
+    assert.equal(await reader.postsRow(m, null, {refresh: false}), null);
+    assert.equal(await reader.postsRow(m, null, {refresh: true}), null);
+    assert.equal(reads, 1);
 });
