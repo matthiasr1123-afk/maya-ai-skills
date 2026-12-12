@@ -78,3 +78,29 @@ Use the existing Google workspace binding's `deliverReviewed` for an exact, expl
 The binding verifies the source Review parent, filename, SHA-256, pinned QC evidence, exact caption and visible text, then copies the existing file into Approved with the same name. It confirms the new file ID, filename, SHA-256 and Approved parent. It updates only the matched Queue row and records both the Review and predecessor identities in the handoff evidence in column W. Pass `includeHandoff: true` on preview of a completed delivery to retrieve that validated `queue_handoff` for Scheduler V2 candidate construction. The row is selectable only for untimed preparation while the separate Publishing HOLD remains. The approved affiliate disclosure treatment remains required for publication, and the rejected `Ad · I may earn a commission` overlay still blocks delivery.
 
 Run one delivery writer at a time. The journal records the copy and queue-write intents before either call. A restart checks Approved for the exact copy and reads the queue before advancing. If a copy call returned ambiguously and no matching file is visible, hold and investigate the original call. Any duplicate copy, changed predecessor, reservation, scheduled or published item, or unresolved failure stops the handoff. An already-completed row is verified by readback. The Review and predecessor files remain in place. This copy path uses no Studio controls, and later native preparation still requires current Shop variant, stock, Favorite, and disclosure readbacks.
+### Scoped live acceptance for one untimed private draft
+
+Use an isolated, authenticated Studio tab in the authorized host. Bind `mayaStudioNative` with `privateWrite` and `mayaLiveWorkspace` with `privateReservation`, each set to the same exact planned manifest's account, queue row, Drive ID and SHA-256. Leave both general-write switches off. These scoped adapters cannot set a posting slot, submit a post, update publication QC, move footage, or delete anything.
+
+```js
+const scope = {account: manifest.account, queue_row: manifest.queue_row,
+    drive_id: manifest.drive_id, approved_sha256: manifest.approved_sha256};
+const native = mayaStudioNative(host.surface, {navigate: host.navigate, privateWrite: scope});
+const helpers = mayaCreativeGuard();
+const playback = mayaNativeCreativeReadback(host.surface, {
+    hash: helpers.hash,
+    inspectRendered: reviewRealNativeFrames,
+});
+const integrity = mayaCreativeGuard({verifyFile: sha256OfLocalFile, readCreative: playback.readCreative});
+const queue = mayaLiveWorkspace(googleTools, {privateReservation: scope, integrity});
+const studio = mayaStudio(host.surface, native, integrity, {
+    privateQueue: queue, observePlayback: playback.capture,
+});
+await studio.preflightPrivate(manifest, existingDraftPlaybackProbe);
+```
+
+The probe starts on a known existing private draft open in that tab. Supply its exact `{draft_id, filename}`. Preflight verifies the signed-in account and scoped native controls, records the actual preview timer advancing through the clip and closing at its end, reads the native timeline without saving, and verifies the exact queue write route. The queue probe matches the current status and replaces it with the identical value in the one cell it can later reserve, then reads the row back. It also verifies the current Approved file and Publishing HOLD. The last preflight check rehashes the actual, authorized local MP4. The existing supervisor holds a read-only `plan` until these checks pass on the same manifest.
+
+`reviewRealNativeFrames` must inspect the captured images and actual timeline against the verified local MP4. Return the observed hook text, text-layer count, footage match, matching draft ID, number of captures reviewed, `timeline_inspected: true`, and evidence of the comparison. The player binds that review to the native timer and policy digest. Run it on the composer and on the reopened draft. The renderer must never substitute expected values for observed frames. The Studio adapter can retain exact selected-offer and Favorite evidence across the single save and its uniquely matched draft ID when the saved interface exposes only the persisted chip or track title. In a new host without that evidence, require direct native identity readback and hold on missing fields.
+
+After the probes and fresh duplicate, exact SKU stock and Favorite checks, obtain one `begin_prepare` intent from the supervisor. Use `studio.prepare(intent)` once. Pass the resulting genuine native readback to `observe` with kind `draft`. The next stage is `reserve_private_queue`. Use its exact manifest, including the new native ID, and the same readback with `queue.reserveDraft`. Verify with `queue.inspectDraft`, then record the `private_reserved` observation. A lost save response requires read-only recovery. Never reopen a previously consumed upload intent. A lost Sheets response requires the same native ID and same row to be read back before another write. Keep Publishing HOLD and leave every calendar row untouched.

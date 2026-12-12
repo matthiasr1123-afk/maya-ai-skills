@@ -1,9 +1,101 @@
 // Google Chrome's authorized CUA accessibility interface. The host must give
 // this binding a dedicated Studio surface, never an owner's in-use composer.
-function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEnabled = false} = {}) {
+function mayaPrivateScopeMatches(scope, manifest) {
+    return manifest?.mode === "UNTIMED_PRIVATE_DRAFT" && manifest.publishing_status === "HOLD"
+        && manifest.target_at === null && manifest.calendar_row === null
+        && Number.isInteger(scope.queue_row) && /^[a-f0-9]{64}$/.test(scope.approved_sha256)
+        && ["queue_row", "drive_id", "approved_sha256", "account"].every(key => scope[key] != null
+            && scope[key] === manifest[key]);
+}
+
+// The accessibility timer proves undisturbed playback. A separate reviewer
+// inspects the captured native images against the exact approved export.
+function mayaNativeCreativeReadback(app, {inspectRendered, hash} = {}) {
+    const full = {emit: false, disableDiffing: true};
+    const rows = s => s.split("\n").map(line => line.trim());
+    const seconds = value => value.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+    async function inspectTimeline(state) {
+        const sound = rows(state).filter(line => /^\d+ button Sounds$/.test(line));
+        if (sound.length !== 1) throw Error("Expected the composer Sounds control for timeline review");
+        await app.click(Number(sound[0].split(" ")[0]));
+        for (let attempt = 0; attempt < 12; attempt++) {
+            const editor = await app.getAXState(full);
+            const text = rows(editor);
+            const cancel = text.filter(line => /^\d+ button Cancel$/.test(line));
+            if (cancel.length !== 1 || !text.some(line => /^\d+ text Audio$/.test(line))) continue;
+            try {
+                return await app.getScreenshot({emit: false});
+            } finally {
+                await app.click(Number(cancel[0].split(" ")[0]));
+                await app.getAXState(full);
+            }
+        }
+        throw Error("The native creative timeline could not be read safely");
+    }
+    async function capture(m, observed) {
+        if (typeof app.getScreenshot !== "function") throw Error("Native preview image capture is unavailable");
+        const start = await app.getAXState(full);
+        const player = rows(start).filter(line => /^\d+ (?:text|button) Play$/.test(line));
+        if (player.length !== 1) throw Error("Expected one native preview Play control");
+        const samples = [];
+        const started = Date.now();
+        await app.click(Number(player[0].split(" ")[0]));
+        while (Date.now() - started < 35000) {
+            const state = await app.getAXState(full);
+            const text = rows(state);
+            const ids = [...new Set([...state.matchAll(/[?&]draft_id=(\d{8,24})/g)].map(match => match[1]))];
+            const file = text.filter(line => line.replace(/^\d+ (?:text|link) /, "").replace(/ \d{3,4}P$/, "") === m.filename);
+            if (ids.length !== (observed.draft_id ? 1 : 0) || (ids[0] ?? null) !== (observed.draft_id ?? null)
+                || !file.length) throw Error("Native preview changed composer, draft or filename during playback");
+            const timers = text.flatMap(line => [...line.matchAll(/^\d+ text (\d\d:\d\d:\d\d)\s*\/\s*(\d\d:\d\d:\d\d)$/g)]);
+            if (timers.length !== 1) throw Error("Expected one native preview time counter");
+            const [, position, duration] = timers[0];
+            const second = seconds(position), length = seconds(duration);
+            const playing = text.some(line => /^\d+ (?:text|button) Pause$/.test(line));
+            const stopped = text.some(line => /^\d+ (?:text|button) Play$/.test(line));
+            if (!length || length > 30 || playing === stopped) throw Error("Native player state is ambiguous");
+            if (playing && second !== samples.at(-1)?.second) {
+                if (second !== samples.length || (samples.length && length !== samples[0].length)) {
+                    throw Error("Native preview skipped time or changed duration");
+                }
+                samples.push({second, length, image: await app.getScreenshot({emit: false})});
+            }
+            if (samples.length && stopped) {
+                if (second < length - 1 || samples.at(-1).second < length - 1
+                    || Date.now() - started < (length - 1) * 1000) {
+                    throw Error("Native playback stopped before the end");
+                }
+                return {samples, length, end_second: second, draft_id: observed.draft_id ?? null,
+                    timeline_image: await inspectTimeline(state)};
+            }
+            await new Promise(resolve => setTimeout(resolve, 200));
+        }
+        throw Error("Native playback did not settle at the end");
+    }
+    async function readCreative(m, observed) {
+        if (typeof inspectRendered !== "function" || typeof hash !== "function") {
+            throw Error("Native rendered-frame reviewer or creative binding unavailable");
+        }
+        const playback = await capture(m, observed);
+        const reviewed = await inspectRendered({manifest: m, playback});
+        if (reviewed?.reviewed_frames !== playback.samples.length || reviewed.draft_id !== playback.draft_id
+            || reviewed.timeline_inspected !== true || typeof reviewed.evidence !== "string" || !reviewed.evidence.trim()) {
+            throw Error("Reviewed native frames do not bind to this playback");
+        }
+        return {creative_binding: await hash(m.creative_approval.content), checked_at: new Date().toISOString(),
+            draft_id: playback.draft_id, full_playback: true, studio_text_layers: reviewed.studio_text_layers,
+            footage_matches: reviewed.footage_matches, visible_text: reviewed.visible_text,
+            evidence: `Native preview played 0 through ${playback.end_second}s of ${playback.length}s (rounded display). ${reviewed.evidence}`};
+    }
+    return {capture, readCreative};
+}
+
+function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEnabled = false, privateWrite} = {}) {
     const base = "https://www.tiktok.com/tiktokstudio/";
     const require = (ok, message) => { if (!ok) throw Error(message); };
     let savedTrack = null;
+    let attachedOffer = null;
+    let identifiedDraft = null;
     const lines = state => state.split("\n").map(line => line.trim());
     const esc = value => String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const rx = (prefix, value) => new RegExp(prefix + esc(value) + "$");
@@ -34,6 +126,19 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
         throw Error("Studio did not expose " + why);
     }
     const wait = (matcher) => until(state => has(state, matcher), String(matcher));
+    const scope = privateWrite && Object.freeze({...privateWrite});
+    const canPrepare = m => scope ? mayaPrivateScopeMatches(scope, m) : writeEnabled;
+    function requirePreparation(m) {
+        require(canPrepare(m), "Studio writes are disabled for this exact private manifest");
+    }
+    async function preflightPrivate(m) {
+        require(scope && !writeEnabled && canPrepare(m) && typeof navigate === "function"
+            && ["click", "getAXState", "paste", "pressKey"].every(key => typeof app[key] === "function"),
+        "Dedicated, private-only Studio controls are unavailable");
+        const observed = await readAccount(await scan(), m);
+        require(observed.account === m.account && urlOf(observed.state), "Wrong native Studio account or surface");
+        return {account: observed.account, private_only: true, schedule: false, publish: false, delete: false};
+    }
     async function put(state, matcher, text) {
         await click(state, matcher);
         await key("super+a");
@@ -64,9 +169,13 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
     const urlOf = state => lines(state).find(line => /^\d+ (?:AXWebArea|HTML content|web area) .*URL: (?:https:\/\/)?(?:www\.)?tiktok\.com\/tiktokstudio\//i.test(line))
         ?.match(/URL: (\S+)/)?.[1];
     const draftId = state => urlOf(state)?.match(/[?&]draft_id=(\d{8,24})/)?.[1];
+    const draftCaption = m => new RegExp("^\\d+ (?:text|link) " + esc(m.caption.replace(/\s+/g, " "))
+        + "(?: [A-Z][a-z]{2} \\d{1,2}, \\d{4}, \\d{1,2}:\\d{2}\\s*[AP]M)?$");
     async function open(url) {
         require(typeof navigate === "function" && url.startsWith(base), "Dedicated Studio navigation unavailable");
-        savedTrack = null;
+        if (!scope || !identifiedDraft || new URL(url).searchParams.get("draft_id") !== identifiedDraft) {
+            savedTrack = null;
+        }
         await navigate(url);
     }
     function exactCaption(state, caption) {
@@ -156,7 +265,7 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
         }).join("\n");
         if (compositePreview || exactPreview(previewOnly, m.caption)) fields.preview_caption = m.caption;
         add("anchor", has(state, rx("^\\d+ (?:text|link|button) ", m.anchor)));
-        add("offer_id", has(state, new RegExp("(?:/pdp/|[?&]product_id=)" + esc(m.offer_id) + "(?:[& ,)]|$)")));
+        add("offer_id", has(state, new RegExp("(?:/pdp/(?:[^/ ?#]+/)?|[?&]product_id=)" + esc(m.offer_id) + "(?:[?&# ,)]|$)")));
         add("variant", has(state, rx("^\\d+ (?:text|link) ", m.variant)));
         add("ai_label", compositePreview || has(state, rx("^\\d+ text ", m.ai_label)));
         add("commercial_label", compositePreview || has(state, rx("^\\d+ text ", m.commercial_label)));
@@ -216,22 +325,31 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
             result.draft_private = true;
             result.draft_reopened = true;
         }
+        const sameCreatedDraft = Boolean(scope && identifiedDraft && result.draft_id === identifiedDraft);
+        if (!result.offer_id && scope && attachedOffer?.id === m.offer_id && attachedOffer.anchor === m.anchor
+            && result.filename === m.filename && result.caption === m.caption
+            && result.anchor === m.anchor && (!result.draft_id || sameCreatedDraft)) {
+            result.offer_id = attachedOffer.id;
+        }
         // Opening the editor to read the timeline does not save or change it.
         await click(state, /^\d+ button Sounds$/);
         const audio = await wait(/^\d+ text Audio$/);
         const match = timeline(audio, m);
         if (match.title) result.sound_title = m.sound_title;
         const sameNewlySaved = savedTrack?.title === m.sound_title
-            && savedTrack?.artist === m.sound_artist && !result.draft_id;
+            && savedTrack?.artist === m.sound_artist && (!result.draft_id || sameCreatedDraft);
         if (match.artist || match.title && sameNewlySaved) result.sound_artist = m.sound_artist;
         result.timeline_saved = match.title && (Boolean(result.draft_id) || sameNewlySaved);
-        if (result.offer_id === m.offer_id && typeof readVariant === "function") {
-            const variant = await readVariant(m);
-            if (variant?.offer_id === m.offer_id && variant.variant === m.variant && variant.purchasable) {
+        if (result.offer_id === m.offer_id) {
+            const variant = typeof readVariant === "function" ? await readVariant(m)
+                : scope && attachedOffer?.variant;
+            const age = Date.now() - Date.parse(variant?.checked_at);
+            if (variant?.offer_id === m.offer_id && variant.variant === m.variant && variant.purchasable
+                && (!scope || variant.in_stock === true && age >= 0 && age < 900000)) {
                 result.variant = variant.variant;
             }
         }
-        if (writeEnabled) {
+        if (writeEnabled && !scope) {
             await click(audio, /^\d+ button Save$/);
         } else {
             await click(audio, /^\d+ button Cancel$/);
@@ -240,7 +358,14 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
     }
 
     async function openEmptyComposer(m) {
-        require(writeEnabled, "Live workflow writes are disabled");
+        requirePreparation(m);
+        attachedOffer = null;
+        identifiedDraft = null;
+        if (scope) {
+            await open(base + "content?tab=draft");
+            const drafts = await wait(/^\d+ text Drafts \d+$/);
+            require(!has(drafts, draftCaption(m)), "An existing private draft matches the approved caption");
+        }
         await open(base + "upload");
         const state = await wait(/^\d+ button Select videos$/);
         require(!draftId(state) && !has(state, /^\d+ button (?:Resume|Discard)/), "Composer already has work");
@@ -248,7 +373,7 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
     }
 
     async function attachExactShowcaseOffer(m) {
-        require(writeEnabled, "Live workflow writes are disabled");
+        requirePreparation(m);
         require(m.variant_evidence?.offer_id === m.offer_id && m.variant_evidence?.variant === m.variant
             && m.variant_evidence?.purchasable === true
             && Date.now() - Date.parse(m.variant_evidence?.checked_at) >= 0
@@ -258,7 +383,8 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
         const kind = await wait(/^\d+ combo box .*Link type.*Products/);
         await click(kind, /^\d+ button Next$/);
         await click(await wait(/^\d+ button Showcase products$/), /^\d+ button Showcase products$/);
-        await put(await wait(/^\d+ text field .*Search products/), /^\d+ text field .*Search products/, m.offer_id);
+        const search = /^\d+ text field .*Search products/;
+        await put(await wait(search), search, m.offer_id);
         await key("Return");
         const offer = rx("^\\d+ text ", m.offer_id);
         const state = await wait(offer);
@@ -269,16 +395,23 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
         require(rowBefore.length === 1 && rowAfter.some(line => /^\d+ text Active$/.test(line))
             && rowAfter.some(line => /^\d+ text [1-9][\d,]*$/.test(line)), "Exact active offer and stock not verified");
         await clickLine(rowBefore[0]);
+        const selection = await scan();
+        const selected = lines(selection);
+        const selectedOffer = selected.indexOf(one(selection, offer));
+        require(selected.slice(Math.max(0, selectedOffer - 12), selectedOffer)
+            .filter(line => /^\d+ radio button(?: \(selected\))? (?:1|.*Value: 1)$/.test(line)).length === 1,
+        "The exact native offer row was not visibly selected");
         await click(await wait(/^\d+ button Next$/), /^\d+ button Next$/);
         const name = /^\d+ text field \(settable\) Product name,/;
         await put(await wait(name), name, m.anchor);
         const verified = await wait(rx("^\\d+ text field \\(settable\\) Product name, Value: ", m.anchor));
         await click(verified, /^\d+ button Add$/);
         await wait(rx("^\\d+ (?:text|link|button) ", m.anchor));
+        if (scope) attachedOffer = {id: m.offer_id, anchor: m.anchor, variant: structuredClone(m.variant_evidence)};
     }
 
     async function attachAndReopenFavorite(m) {
-        require(writeEnabled, "Live workflow writes are disabled");
+        requirePreparation(m);
         await click(await scan(), /^\d+ button Sounds$/);
         await click(await wait(/^\d+ tab .*Favorites/), /^\d+ tab .*Favorites/);
         const found = await until(state => {
@@ -290,12 +423,12 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
         await click(inserted, /^\d+ button Save$/);
         await click(await wait(/^\d+ button Sounds$/), /^\d+ button Sounds$/);
         const reopened = await until(state => timeline(state, m).title, "the saved audio on the reopened timeline");
-        await click(reopened, /^\d+ button Save$/);
+        await click(reopened, scope ? /^\d+ button Cancel$/ : /^\d+ button Save$/);
         savedTrack = {title: m.sound_title, artist: m.sound_artist};
     }
 
-    async function applyNativeDisclosures() {
-        require(writeEnabled, "Live workflow writes are disabled");
+    async function applyNativeDisclosures(m) {
+        requirePreparation(m);
         let state = await scan();
         if (has(state, /text Paid partnership$/) && has(state, /text Creator labeled as AI-generated$/)) return;
         const all = lines(state);
@@ -329,7 +462,7 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
     }
 
     async function setAndCommitLocalSlot(m) {
-        require(writeEnabled, "Live workflow writes are disabled");
+        require(writeEnabled && !scope, "Scheduling writes are disabled");
         const wanted = titleOf(m.target_at);
         let state = await scan();
         if (!has(state, /combo box .*Select date/)) {
@@ -370,13 +503,13 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
     async function findUniquePrivateDraft(m) {
         const state = await until(s => urlOf(s)?.includes("content?tab=draft"), "the Drafts list");
         const all = lines(state);
-        const caption = rx("^\\d+ (?:text|link) ", m.caption.split("\n")[0]);
-        const expected = one(state, caption);
+        const expected = one(state, draftCaption(m));
         const edit = all[all.indexOf(expected) + 1];
         require(/^\d+ button$/.test(edit ?? ""), "Exact draft edit control missing");
         await clickLine(edit);
         const draft = await until(s => Boolean(draftId(s)), "native draft URL");
-        return draftId(draft);
+        identifiedDraft = draftId(draft);
+        return identifiedDraft;
     }
 
     async function postsRow(m, knownPostId, {refresh: refreshNow}) {
@@ -429,7 +562,16 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
     }
 
     return {
-        inspectDraft,
+        inspectDraft, preflightPrivate, requirePreparation,
+        privateOnly: Boolean(scope),
+        assertPrivateSaveState: (state, m) => {
+            requirePreparation(m);
+            const observed = observedFields(state, m);
+            require(observed.untimed === true && observed.filename === m.filename && observed.caption === m.caption
+                && observed.preview_caption === m.caption && observed.anchor === m.anchor
+                && observed.commercial_label === m.commercial_label && observed.ai_label === m.ai_label,
+            "Private composer changed before Save draft");
+        },
         navigateDedicated: open,
         composer, openEmptyComposer, attachExactShowcaseOffer, attachAndReopenFavorite,
         applyNativeDisclosures, setAndCommitLocalSlot, findUniquePrivateDraft, postsRow,
@@ -442,7 +584,7 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
         assertCaption: async m => until(state => exactCaption(state, m.caption), "the exact pasted caption"),
         assertExactOpenDraft: async (state, id) => draftId(state) === id,
         assertFinalConfirmationControl: async (intent, state) =>
-            writeEnabled && typeof confirm === "function" && await confirm(intent, state),
+            writeEnabled && !scope && typeof confirm === "function" && await confirm(intent, state),
         fieldsFromAX: observedFields,
         readTimeline: timeline,
         slotMatches,
@@ -475,6 +617,11 @@ async function mayaChromeWorkHost(app) {
     }
     let activeUrl;
     let lastRead;
+    let pendingNavigation;
+    const selectedTab = state => state.split("\n").filter(line => /^\s*\d+ tab (?:\(selected, |\(settable, )/.test(line))
+        .findIndex(line => /\(selected,/.test(line));
+    const tabPosition = selectedTab(empty);
+    if (tabPosition < 0) throw Error("The dedicated Chrome tab could not be identified");
     function canonical(url) {
         const parsed = new URL(url.startsWith("https://") ? url : "https://" + url);
         if (parsed.hostname === "www.tiktok.com") parsed.hostname = "tiktok.com";
@@ -486,8 +633,14 @@ async function mayaChromeWorkHost(app) {
         const state = await app.getAXState({emit: false, disableDiffing: true});
         const address = state.split("\n").find(line => /^\d+ standard window .*URL: /.test(line))
             ?.match(/URL: (\S+)/)?.[1];
-        if (!activeUrl || !address || canonical(address) !== activeUrl) {
+        if (!activeUrl || !address || selectedTab(state) !== tabPosition) {
             throw Error("Dedicated Studio tab is not in the foreground");
+        }
+        const actual = canonical(address);
+        if (actual !== activeUrl) {
+            if (!pendingNavigation?.test(actual)) throw Error("Dedicated Studio navigation changed unexpectedly");
+            activeUrl = actual;
+            pendingNavigation = null;
         }
         return state;
     }
@@ -496,6 +649,7 @@ async function mayaChromeWorkHost(app) {
             lastRead = await foreground();
             return lastRead;
         },
+        getScreenshot: async options => { await foreground(); return app.getScreenshot(options); },
         click: async index => {
             const rows = snapshot => snapshot.split("\n").map(line => line.trim());
             const before = rows(lastRead ?? "");
@@ -510,6 +664,13 @@ async function mayaChromeWorkHost(app) {
                     && label(now[i + 1]) === label(before[position + 1]));
             }
             if (matches.length !== 1) throw Error("Native control changed before click");
+            const clicked = label(matches[0].line);
+            if (clicked === "button Save draft" && new URL(activeUrl).pathname === "/tiktokstudio/upload") {
+                pendingNavigation = /^https:\/\/tiktok\.com\/tiktokstudio\/content\?tab=draft$/;
+            }
+            if (clicked === "button" && new URL(activeUrl).searchParams.get("tab") === "draft") {
+                pendingNavigation = /^https:\/\/tiktok\.com\/tiktokstudio\/upload\?draft_id=\d{8,24}&from=creator_center&open_editor=0$/;
+            }
             return app.click(Number(matches[0].line.match(/^\d+/)[0]));
         },
         paste: async text => { await foreground(); return app.paste(text); },
@@ -561,4 +722,4 @@ function mayaShopVariant(surface, navigate) {
     };
 }
 
-if (typeof module !== "undefined") module.exports = {mayaStudioNative, mayaShopVariant, mayaNativeTabHost, mayaChromeWorkHost};
+if (typeof module !== "undefined") module.exports = {mayaStudioNative, mayaShopVariant, mayaNativeTabHost, mayaChromeWorkHost, mayaPrivateScopeMatches, mayaNativeCreativeReadback};

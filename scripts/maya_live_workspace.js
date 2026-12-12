@@ -1,5 +1,5 @@
 // Use the installed Google Drive connector from the authorized host tools object.
-function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema, journal, hashText, creativePolicy} = {}) {
+function mayaLiveWorkspace(tools, {allowWrites = false, privateReservation, integrity, reviewSchema, journal, hashText, creativePolicy} = {}) {
     const spreadsheet_id = "1SbUqvXPwUEn02goR2ps2plWaZaL5_a5NpFjCWR2rK1U";
     const queue = {title: "Posting Queue", sheetId: 1002254428, lastColumn: "W"};
     const review = {title: "Auto-Edit Review", sheetId: 12112026, lastColumn: "N"};
@@ -14,6 +14,11 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
     const approvedReview = value => schema?.statuses.includes(lower(value));
     const fields = "formattedValue,userEnteredValue,effectiveValue,dataValidation,chipRuns,hyperlink,textFormatRuns,note";
     const insist = (ok, message) => { if (!ok) throw Error(message); };
+    const scope = privateReservation && Object.freeze({...privateReservation});
+    const canReservePrivate = m => scope && m.mode === "UNTIMED_PRIVATE_DRAFT" && m.target_at === null
+        && m.calendar_row === null && m.publishing_status === "HOLD" && m.account === account
+        && ["queue_row", "drive_id", "approved_sha256"].every(key => scope[key] != null && m[key] === scope[key]);
+    const generalWrite = allowWrites && !scope;
     const signatures = {
         "Posting Queue": {2: "Post caption", 8: "Posting status", 9: "Offer ID", 10: "Approved filename",
             12: "Drive file ID", 13: "Approved SHA-256", 20: "Acceptance evidence and blocker",
@@ -132,7 +137,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
     }
 
     async function uploadApproved(ticket) {
-        insist(allowWrites && integrity, "Authorized policy-checked Drive upload is disabled");
+        insist(generalWrite && integrity, "Authorized policy-checked Drive upload is disabled");
         const m = ticket.handoff;
         const age = Date.now() - Date.parse(ticket.at);
         insist(ticket.action === "upload_approved_drive" && /^[a-f0-9]{32}$/.test(ticket.intent)
@@ -185,7 +190,45 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
             rows: [{values: [{userEnteredValue: {stringValue: text}}]}], fields: "userEnteredValue"}};
     }
 
+    async function preflightPrivateReservation(m) {
+        insist(!allowWrites && canReservePrivate(m) && integrity
+            && typeof tools.mcp__codex_apps__google_drive_batch_update_spreadsheet === "function",
+        "Scoped private queue writer or creative guard unavailable");
+        await integrity.validate(m, {privateDraft: true});
+        const [current, media] = await Promise.all([readRows(m), file(m)]);
+        insist(current.unclaimed && value(current.q, 21) === "HOLD" && media.drive_parent === approved,
+            "Exact unclaimed queue row with Publishing HOLD required");
+        writeCell(queue, m.queue_row, current.q, 8, value(current.q, 8));
+        // Match and replace the same literal in the one reservation cell. A
+        // concurrent change cannot match this request and gets caught below.
+        const status = value(current.q, 8);
+        const checked = await call("batch_update_spreadsheet", {spreadsheet_id, requests: [{findReplace: {
+            find: status, replacement: status, matchEntireCell: true, matchCase: true,
+            range: {sheetId: queue.sheetId, startRowIndex: m.queue_row - 1, endRowIndex: m.queue_row,
+                startColumnIndex: 8, endColumnIndex: 9},
+        }}]});
+        insist(checked.spreadsheetId === spreadsheet_id && checked.replies?.length === 1
+            && checked.replies[0]?.findReplace?.occurrencesChanged === 1,
+        "Queue writer could not verify the exact reservation cell");
+        const after = await readRows(m);
+        insist(stable(current) === stable(after), "Queue changed during writer preflight");
+        return {queue_row: m.queue_row, private_only: true, publishing_status: "HOLD", ...media};
+    }
+
     async function reserveDraft(m, observed) {
+        if (scope) {
+            insist(!allowWrites && canReservePrivate(m) && integrity, "Private queue reservation is outside its scope");
+            const {binding, content} = await integrity.validate(m, {privateDraft: true});
+            const actual = observed.creative_preview;
+            const age = Date.now() - Date.parse(actual?.checked_at);
+            insist(actual?.draft_id === m.draft_id && actual.creative_binding === binding && age >= 0 && age < 900000
+                && actual.full_playback === true && actual.footage_matches === true && actual.studio_text_layers === 0
+                && stable(actual.visible_text) === stable(content.visible_text)
+                && ["variant", "sound_title", "sound_artist", "commercial_label", "ai_label", "anchor", "account"]
+                    .every(key => typeof m[key] === "string" && m[key] && observed[key] === m[key])
+                && observed.preview_caption === m.caption && observed.timeline_saved === true,
+            "Fresh verified native creative, product, music and disclosure evidence required");
+        }
         nativeId(m.draft_id);
         insist(observed.draft_id === m.draft_id && observed.draft_private === true
             && observed.draft_reopened === true && observed.filename === m.filename
@@ -193,7 +236,8 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
             && observed.offer_id === m.offer_id, "Exact reopened native draft required");
         const [before, media] = await Promise.all([readRows(m), file(m)]);
         if (before.reserved) return inspectDraft(m);
-        insist(before.unclaimed && media.drive_parent === approved, "Sheet rows are not open for this draft");
+        insist(before.unclaimed && media.drive_parent === approved && (!scope || value(before.q, 21) === "HOLD"),
+            "Sheet rows are not open for this draft");
         const current = await readRows(m);
         insist(stable(current) === stable(before), "Sheet rows changed before reservation");
         const url = "https://www.tiktok.com/tiktokstudio/upload?from=creator_center&draft_id="
@@ -207,7 +251,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
             writeCell(calendar, m.calendar_row, current.c, 3, "Reserved · private Studio draft awaiting approval"),
             writeCell(calendar, m.calendar_row, current.c, 4, url));
 
-        insist(allowWrites, "Live workflow writes are disabled");
+        insist(generalWrite || canReservePrivate(m), "Live workflow writes are disabled");
         await call("batch_update_spreadsheet", {spreadsheet_id, requests});
         return inspectDraft(m);
     }
@@ -267,7 +311,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
             20: [value(q, 20), note].filter(Boolean).join("\n"), 21: "HOLD",
         };
         if (preview) return {action: "proposed", queue_row: proposal.queue_row, changed_columns: Object.keys(updates)};
-        insist(allowWrites, "Live workflow writes are disabled");
+        insist(generalWrite, "Live workflow writes are disabled");
         insist(stable(await read()) === stable(current), "Queue or review changed before exact revision write");
         const requests = Object.entries(updates).map(([col, contents]) =>
             writeCell(queue, proposal.queue_row, q, Number(col), contents));
@@ -423,7 +467,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
                 && stable(handoff.creative_approval?.content?.visible_text) === stable(qa.visible),
             "Existing Queue creative handoff differs from the reviewed revision");
             await integrity.validate(handoff, {privateDraft: true});
-            if (!preview && allowWrites && checkpoint?.stage === "sheet_intent" && checkpoint.id === currentId) {
+            if (!preview && generalWrite && checkpoint?.stage === "sheet_intent" && checkpoint.id === currentId) {
                 insist(await journal.compareSet(key, checkpoint, {...checkpoint, stage: "complete"}),
                     "Concurrent Review delivery changed its checkpoint");
             }
@@ -449,7 +493,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
             writeCell(queue, spec.queue_row, q, col, value(q, col));
         }
         if (preview) return {action: delivered ? "recover_existing_copy" : "proposed_delivery", ...identity};
-        insist(allowWrites && journal, "Reviewed delivery writes are disabled or lack a durable journal");
+        insist(generalWrite && journal, "Reviewed delivery writes are disabled or lack a durable journal");
 
         const save = async next => {
             insist(await journal.compareSet(key, checkpoint, next), "Concurrent Review delivery changed its checkpoint");
@@ -529,7 +573,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
         evidence.updateCells.fields += ",note";
         evidence.updateCells.rows[0].values[0].note = note;
         const requests = [writeCell(queue, m.queue_row, current.q, 21, status), evidence];
-        insist(allowWrites, "Live workflow writes are disabled");
+        insist(generalWrite, "Live workflow writes are disabled");
         await call("batch_update_spreadsheet", {spreadsheet_id, requests});
         const after = qcFrom(await readRows(m), m);
         insist(after.qc_sha256 === digest && after.status === status, "QC write readback failed");
@@ -565,13 +609,13 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
                 writeCell(calendar, m.calendar_row, current.c, 4, url),
                 writeCell(calendar, m.calendar_row, current.c, 5, [value(current.c, 5), line].filter(Boolean).join("\n")),
             ];
-            insist(allowWrites, "Live workflow writes are disabled");
+            insist(generalWrite, "Live workflow writes are disabled");
             await call("batch_update_spreadsheet", {spreadsheet_id, requests});
             insist((await readRows(m)).written, "Sheet receipt readback failed");
         }
         const preMove = await file(m);
         if (preMove.drive_parent === approved) {
-            insist(allowWrites, "Live workflow writes are disabled");
+            insist(generalWrite, "Live workflow writes are disabled");
             await call("update_file", {fileId: m.drive_id, removeParents: approved, addParents: scheduled});
             const moved = await file(m);
             const expectedParents = preMove.parents.filter(parent => parent !== approved).concat(scheduled).sort();
@@ -587,7 +631,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, integrity, reviewSchema,
         return {...m};
     }
 
-    return {uploadApproved, inspectDraft, reserveDraft, reconcileRevision, deliverReviewed, recordQC, reconcile};
+    return {uploadApproved, inspectDraft, preflightPrivateReservation, reserveDraft, reconcileRevision, deliverReviewed, recordQC, reconcile};
 }
 
 if (typeof module !== "undefined") module.exports = {mayaLiveWorkspace};

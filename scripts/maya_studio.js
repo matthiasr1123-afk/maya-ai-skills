@@ -1,9 +1,11 @@
 // Run inside the approved computer-use session with a dedicated Maya Chrome window.
 // The caller supplies the actual authorized App handle and the native readback
 // functions for the running client. This library never connects to Chrome itself.
-function mayaStudio(app, read, integrity) {
+function mayaStudio(app, read, integrity, {privateQueue, observePlayback} = {}) {
     const studio = "https://www.tiktok.com/tiktokstudio/";
     const dispatched = new Set();
+    let privatePreflight;
+    let privateUploadStarted = false;
     const privateMode = manifest => manifest.mode === "UNTIMED_PRIVATE_DRAFT";
     const snapshot = () => app.getAXState({emit: false, disableDiffing: true});
     const key = (value) => app.pressKey(value);
@@ -56,11 +58,41 @@ function mayaStudio(app, read, integrity) {
         return {...observed, creative_preview: await integrity.verifyPreview(manifest, observed, {privateDraft: privateMode(manifest)})};
     };
 
+    async function preflightPrivate(manifest, existing) {
+        privatePreflight = undefined;
+        assert(read.privateOnly && privateMode(manifest) && typeof privateQueue?.preflightPrivateReservation === "function"
+            && typeof observePlayback === "function", "All three scoped live bindings are required");
+        assert(/^\d{8,24}$/.test(existing.draft_id) && existing.filename !== manifest.filename,
+            "A distinct existing private draft is required for the read-only playback probe");
+        await integrity.validate(manifest, {privateDraft: true});
+        integrity.requirePreviewCapability();
+        const studio = await read.preflightPrivate(manifest);
+        assert(studio.private_only && !studio.schedule && !studio.publish && !studio.delete,
+            "Studio did not confirm private-only permissions");
+        const capture = await observePlayback(existing, {draft_id: existing.draft_id});
+        assert(capture.draft_id === existing.draft_id && capture.samples.length >= 2 && capture.timeline_image?.length
+            && capture.samples.every(sample => sample.image?.length)
+            && capture.end_second >= capture.length - 1, "Native full playback and frame capture unavailable");
+        const queue = await privateQueue.preflightPrivateReservation(manifest);
+        assert(queue.private_only && queue.queue_row === manifest.queue_row && queue.publishing_status === "HOLD",
+            "Queue reservation capability does not match this manifest");
+        await integrity.verifyUpload(manifest, {privateDraft: true});
+        privatePreflight = {binding: await integrity.hash(manifest), at: Date.now()};
+        return {studio, queue, playback: {draft_id: capture.draft_id, length: capture.length,
+            end_second: capture.end_second, frames: capture.samples.length}};
+    }
+
     async function prepare(intent) {
         assert(intent.intent && ["prepare_draft", "reopen_draft"].includes(intent.action),
             "Checkpointed preparation intent required");
         const manifest = structuredClone(intent.manifest);
         const privateDraft = privateMode(manifest);
+        if (read.privateOnly) {
+            assert(privateDraft, "This Studio binding permits only untimed private preparations");
+            read.requirePreparation(manifest);
+            assert(privatePreflight?.binding === await integrity.hash(manifest) && Date.now() - privatePreflight.at < 900000,
+                "Live private preflight must pass for the exact manifest before preparation");
+        }
         if (privateDraft) {
             const stock = intent.variant_evidence;
             const age = Date.now() - Date.parse(stock?.checked_at);
@@ -77,6 +109,10 @@ function mayaStudio(app, read, integrity) {
         integrity.requirePreviewCapability();
         await integrity.verifyUpload(manifest, {privateDraft});
         assert(!dispatched.has(intent.intent), "Preparation intent already used; recover by readback");
+        if (read.privateOnly) {
+            assert(!privateUploadStarted, "This private acceptance permits one upload attempt");
+            privateUploadStarted = true;
+        }
         dispatched.add(intent.intent);
         await read.openEmptyComposer(manifest);
         let state = await wait(value => /^\s*\d+ button Select videos$/m.test(value), "empty upload control");
@@ -104,6 +140,7 @@ function mayaStudio(app, read, integrity) {
         assertComposer(observed, manifest);
         await integrity.verifyPreview(manifest, observed, {privateDraft});
         state = await snapshot();
+        if (read.privateOnly) read.assertPrivateSaveState(state, manifest);
         await click(/^\d+ button Save draft$/, state);
         // Draft-list resolution must return one unique ID or throw. An uncertain save is read-only recovery.
         const draftId = await read.findUniquePrivateDraft(manifest);
@@ -111,6 +148,7 @@ function mayaStudio(app, read, integrity) {
     }
 
     async function submit(intent) {
+        assert(!read.privateOnly, "Submission is disabled in the private Studio binding");
         assert(intent.action === "submit_once" && intent.intent && intent.draft_id,
             "Checkpointed submission intent required");
         assert(intent.qc?.decision === "pass"
@@ -149,7 +187,7 @@ function mayaStudio(app, read, integrity) {
         return {...second, first_post_id: first.post_id, refreshed: true};
     }
 
-    return {prepare, submit, observe, openDraft};
+    return {prepare, submit, observe, openDraft, preflightPrivate};
 }
 
 if (typeof module !== "undefined") module.exports = {mayaStudio};

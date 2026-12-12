@@ -3,7 +3,7 @@ const test = require("node:test");
 const {existsSync} = require("node:fs");
 const {join} = require("node:path");
 const scripts = join(__dirname, "../scripts/maya_studio_native.js");
-const {mayaStudioNative, mayaShopVariant} = require(existsSync(scripts) ? scripts : "../bin/maya_studio_native.js");
+const {mayaStudioNative, mayaShopVariant, mayaNativeCreativeReadback} = require(existsSync(scripts) ? scripts : "../bin/maya_studio_native.js");
 
 const m = {draft_id: "12345678900", account: "@maya._.finds", filename: "approved.mp4",
     caption: "Exact first line\n#ExactTag", offer_id: "1730000000000001234", variant: "Dark gray · XL",
@@ -94,4 +94,28 @@ test("native Posts reader rejects captions split across rows and multiple IDs", 
     assert.equal((await studio.postsRow(m, null, {refresh: false})).post_id, "999999980000");
     state = state.replace("5 text #ExactTag", "9 row\n5 text #ExactTag");
     assert.equal(await studio.postsRow(m, null, {refresh: false}), null);
+});
+
+test("private Studio scope rejects timing, submission and unrelated assets before native input", async () => {
+    const scope = {account: m.account, queue_row: 58, drive_id: "exact", approved_sha256: "f".repeat(64)};
+    const candidate = {...m, ...scope, mode: "UNTIMED_PRIVATE_DRAFT", target_at: null, calendar_row: null,
+        publishing_status: "HOLD"};
+    const app = {getAXState: async () => composer, click: () => assert.fail("unexpected native click"),
+        paste: () => assert.fail("unexpected paste"), pressKey: () => assert.fail("unexpected native key")};
+    const live = mayaStudioNative(app, {navigate: () => assert.fail("unexpected navigation"), privateWrite: scope});
+    assert.equal((await live.preflightPrivate(candidate)).private_only, true);
+    await assert.rejects(live.openEmptyComposer({...candidate, queue_row: 59}), /writes are disabled/);
+    await assert.rejects(live.setAndCommitLocalSlot(candidate), /disabled/);
+    assert.equal(await live.assertFinalConfirmationControl({}, composer), false);
+});
+
+test("native preview cannot accept a skipped interval or changed draft", async () => {
+    const state = (time, control) => `${header(m.draft_id)}\n2 text ${m.filename}\n3 text ${control}\n4 text ${time} / 00:00:06`;
+    let readings = [state("00:00:00", "Play"), state("00:00:00", "Pause"), state("00:00:04", "Pause")];
+    const app = {getAXState: async () => readings.shift(), getScreenshot: async () => new Uint8Array([1]),
+        click: async id => assert.equal(id, 3)};
+    const playback = mayaNativeCreativeReadback(app);
+    await assert.rejects(playback.capture(m, m), /skipped time/);
+    readings = [state("00:00:00", "Play"), state("00:00:00", "Pause").replace(m.draft_id, "22345678900")];
+    await assert.rejects(playback.capture(m, m), /changed composer/);
 });

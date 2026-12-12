@@ -127,6 +127,7 @@ test("untimed private reservation reads and writes only the exact queue row", as
         target_at: null, calendar_row: null};
     const base = fixture();
     base.q.values[8] = base.cell("Ready · untimed private preparation · Publishing HOLD");
+    base.q.values[21] = base.cell("HOLD");
     const timedCells = base.tools.mcp__codex_apps__google_drive_get_spreadsheet_cells;
     const writes = [];
     base.tools.mcp__codex_apps__google_drive_get_spreadsheet_cells = async params => {
@@ -139,6 +140,13 @@ test("untimed private reservation reads and writes only the exact queue row", as
     base.tools.mcp__codex_apps__google_drive_batch_update_spreadsheet = async ({requests}) => {
         writes.push(...requests);
         assert.equal(requests.length, 1);
+        if (requests[0].findReplace) {
+            const check = requests[0].findReplace;
+            assert.equal(check.find, check.replacement);
+            assert.deepEqual(check.range, {sheetId: 1002254428, startRowIndex: 8, endRowIndex: 9,
+                startColumnIndex: 8, endColumnIndex: 9});
+            return {structuredContent: {spreadsheetId, replies: [{findReplace: {occurrencesChanged: 1}}]}};
+        }
         const update = requests[0].updateCells;
         assert.deepEqual(update.start, {sheetId: 1002254428, rowIndex: 8, columnIndex: 8});
         base.q.values[8] = base.cell(update.rows[0].values[0].userEnteredValue.stringValue);
@@ -153,6 +161,27 @@ test("untimed private reservation reads and writes only the exact queue row", as
     await adapter.reserveDraft(privateManifest, observed);
     assert.equal(writes.length, 1);
     await assert.rejects(adapter.recordQC(privateManifest, {}, "ignored"), /cannot write publication clearance/);
+
+    // Production-private permissions authorize this exact row without general writes.
+    const ready = "Ready · untimed private preparation · Publishing HOLD";
+    base.q.values[8] = base.cell(ready);
+    const scoped = {...privateManifest, account: "@maya._.finds", variant: "Oatstone Beige · regular · S",
+        sound_title: "Favorite", sound_artist: "Artist", commercial_label: "Paid partnership",
+        ai_label: "Creator labeled as AI-generated", anchor: "Verified product"};
+    const visible_text = ["First", "Second"];
+    const binding = "creative-fixture";
+    const workspace = mayaLiveWorkspace(base.tools, {privateReservation: scoped,
+        integrity: {validate: async () => ({binding, content: {visible_text}})}});
+    assert.equal((await workspace.preflightPrivateReservation(scoped)).queue_row, scoped.queue_row);
+    assert.equal(base.q.values[8].formattedValue, ready);
+    await assert.rejects(workspace.reserveDraft({...scoped, drive_id: "other"}, observed), /outside its scope/);
+    await assert.rejects(workspace.reserveDraft(scoped, observed), /native creative/);
+    const native = {...observed, ...scoped, timeline_saved: true, preview_caption: scoped.caption,
+        creative_preview: {draft_id: scoped.draft_id, checked_at: new Date().toISOString(), creative_binding: binding,
+            full_playback: true, footage_matches: true, studio_text_layers: 0, visible_text}};
+    assert.equal((await workspace.reserveDraft(scoped, native)).publishing_status, "HOLD");
+    assert.equal(writes.length, 3);
+    await assert.rejects(workspace.uploadApproved({}, {}), /disabled/);
 });
 
 test("exact Auto-Edit revision preview and simulated promotion preserve the source lineage", async () => {
