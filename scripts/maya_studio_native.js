@@ -1,5 +1,13 @@
 // Google Chrome's authorized CUA accessibility interface. The host must give
 // this binding a dedicated Studio surface, never an owner's in-use composer.
+// Incident hold, 2026-12-11 PT. This is source-controlled, with no run-time override.
+// Only remove after an explicit release and review of the main workflow.
+// Local media checks and connector analytics do not use these browser hosts.
+const MAYA_STUDIO_INCIDENT_HOLD = true;
+function requireMayaStudioRelease() {
+    if (MAYA_STUDIO_INCIDENT_HOLD) throw Error("Maya publishing hold: native Studio browser actions suspended");
+}
+
 function mayaPrivateScopeMatches(scope, manifest) {
     return manifest?.mode === "UNTIMED_PRIVATE_DRAFT" && manifest.publishing_status === "HOLD"
         && manifest.target_at === null && manifest.calendar_row === null
@@ -91,6 +99,7 @@ function mayaNativeCreativeReadback(app, {inspectRendered, hash} = {}) {
 }
 
 function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEnabled = false, privateWrite} = {}) {
+    if (writeEnabled || privateWrite) requireMayaStudioRelease();
     const base = "https://www.tiktok.com/tiktokstudio/";
     const require = (ok, message) => { if (!ok) throw Error(message); };
     let savedTrack = null;
@@ -513,13 +522,18 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
     }
 
     async function postsRow(m, knownPostId, {refresh: refreshNow}) {
+        // A held observation can inspect the current list, never navigate or reload.
+        // It cannot satisfy the separate refreshed-receipt requirement.
+        if (MAYA_STUDIO_INCIDENT_HOLD && refreshNow) return null;
         if (refreshNow) {
             require(typeof refresh === "function", "Studio refresh unavailable");
             await refresh();
-        } else {
+        } else if (!MAYA_STUDIO_INCIDENT_HOLD) {
             await open(base + "content");
         }
-        const state = await wait(/Search for post description/);
+        const state = MAYA_STUDIO_INCIDENT_HOLD ? await scan() : await wait(/Search for post description/);
+        if (MAYA_STUDIO_INCIDENT_HOLD && (!/Search for post description/.test(state)
+            || !/^https:\/\/(?:www\.)?tiktok\.com\/tiktokstudio\/content\/?$/.test(urlOf(state) || ""))) return null;
         // Only visible row containers are eligible to tie an ID to a caption. Never
         // infer a match from another row or from the requested slot alone.
         const rows = state.split(/\n(?=\s*\d+ row\b)/);
@@ -594,6 +608,7 @@ function mayaStudioNative(app, {navigate, refresh, confirm, readVariant, writeEn
 // Bind an already-authorized CUA native Browser Tab. In-app DOM-only tabs
 // cannot use native input. Normal Chrome can use the App binding below.
 function mayaNativeTabHost(tab) {
+    requireMayaStudioRelease();
     if (typeof tab.goto !== "function" || typeof tab.reload !== "function") {
         throw Error("Native Work browser tab navigation unavailable");
     }
@@ -610,6 +625,7 @@ function mayaNativeTabHost(tab) {
 }
 
 async function mayaChromeWorkHost(app) {
+    requireMayaStudioRelease();
     await app.pressKey("super+t");
     const empty = await app.getAXState({emit: false, disableDiffing: true});
     if (!/HTML content New Tab, URL: chrome:\/\/new-tab-page\//.test(empty)) {
