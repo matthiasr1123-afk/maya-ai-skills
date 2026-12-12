@@ -83,3 +83,13 @@ Within the first second, bend the viewer-left knee slightly and transfer weight 
 
 Keep the original light and framing with subtle handheld movement. Keep all facial features out of view and movement and fabric folds natural. Silent, without added text, logos, watermark or UI.
 ```
+
+## Gemini execution
+
+The owner requested Gemini video generation after still delivery. All five exact still/prompt pairs were submitted via the regular composer in separate new chats on the authorized Gemini account. Gemini acknowledged each render as generating. Pending playback and portrait checks. No TikTok actions.
+
+- Charcoal leopard: `Gemini chat 03fe4713e7d223f9`
+- Burgundy polka-dot: `Gemini chat 84a83502f49ce49e`
+- Wine plaid: `Gemini chat ceca0fd000a5bdf3`
+- Black fleece: `Gemini chat e4228eb1609feb97`
+- Aria bootcut: `Gemini chat ae3b16ed6ea935ac`
