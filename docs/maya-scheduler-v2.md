@@ -1,5 +1,7 @@
 # Maya Scheduler V2
 
+> **ACTIVE HOLD · December 11, 2026, Las Vegas.** Follow the [current main hold](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/workflow-automation.md#maya-publishing-hold) first. Do not launch a live host, review a draft in the browser, perform an acceptance test, start a write or retry an attempt. The native adapter blocks both browser hosts, scoped or general write grants and receipt refreshes. A passive observation cannot settle a receipt. Offline production, fixture tests and official analytics remain available. All operating instructions below are conditional on release. Do not use an older copy to bypass this hold. A repository update alone does not change a loaded host or an independent Mac checkout. V2 still requires separate live acceptance after release.
+
 Apply the [creative integrity contract](maya-creative-integrity.md) to every new manifest and upload. Exact native creative proof is also required before final submission.
 
 The scheduler is a subcommand of the existing production supervisor. Its batch state lives in `scope.scheduling.execution_v2` in the existing private `queue.json`. It uses the existing supervisor lock and durable JSON writer. Rendering, generation, creative approval, and the established Approved Drive folder remain upstream.
