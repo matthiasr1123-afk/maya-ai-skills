@@ -9,9 +9,12 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import uuid
 from urllib.parse import urlsplit
 
 from maya_affiliate_status import ACCOUNT, eligible_status
+from maya_creative_policy import (digest as creative_digest, export_content, policy_pin,
+                                  require_policy, verify_manifest)
 
 from maya_batch_edit import (SCREEN_VERSION, edit_spec, lock, render, screen,
                              sha256, write_json)
@@ -25,11 +28,12 @@ RECORD_FIELDS = {
     "source_sha256", "source", "legacy", "prior_note", "reference", "image", "gemini",
     "affiliate", "product", "edit", "source_review", "final_review", "disposition", "drive",
     "historic_export", "drive_attempt", "publishing", "authorization", "native",
+    "creative_policy", "affiliate_disclosure_treatment", "delivery_mode",
 }
 CREATIVE_QA_VERSION = 1
 VISUAL_CHECKS = ("movement", "anatomy", "framing", "face_framing", "garment_integrity")
 TERMINAL = {"held", "rejected", "browser_resolved", "verified_upload", "publish_eligible",
-            "scheduled_verified"}
+            "scheduled_verified", "private_delivery_verified"}
 
 
 def now():
@@ -143,13 +147,17 @@ def publish(item, record, digest, final, drive):
             and details.get("ai_disclosure") is True and details.get("affiliate_disclosure") is True
             and details.get("account") == ACCOUNT):
         return set_stage(item, "verified_upload", "Record caption, target time, commercial sound, both disclosures and native duplicate reconciliation.")
+    approved = item["drive_handoff"]
+    verify_manifest({**approved, "caption": details["caption"]}, verify_file=True)
     target_at = datetime.fromisoformat(details["target_at"].replace("Z", "+00:00"))
     if target_at.tzinfo is None:
         raise ValueError("Publishing target needs an explicit timezone")
     payload = {"asset_id": record["asset_id"], "source_sha256": digest,
-               "final_sha256": final, "drive_id": drive["id"], "exact_offer": offer,
+               "final_sha256": final, "approved_sha256": final, "drive_id": drive["id"],
+               "filename": approved["filename"], "path": approved["path"], "exact_offer": offer,
                "product_reference": product,
-               "review_binding": item["final_review_binding"], **{key: details[key] for key in (
+               "review_binding": item["final_review_binding"], "creative_policy": approved["creative_policy"],
+               "creative_approval": approved["creative_approval"], **{key: details[key] for key in (
                    "account", "caption", "sound_id", "target_at", "ai_disclosure",
                    "affiliate_disclosure", "native_reconciliation", "sound_evidence", "disclosure_evidence")}}
     handoff = json_hash(payload)
@@ -170,12 +178,24 @@ def publish(item, record, digest, final, drive):
 
 
 def process(record, item, output, folder_id, commit):
+    item.pop("drive_handoff", None)
+    item.pop("publishing_handoff", None)
+    item.pop("queue_handoff", None)
+    delivery_mode = record.get("delivery_mode")
+    if delivery_mode not in (None, "UNTIMED_PRIVATE_DRAFT"):
+        raise ValueError("Unsupported Maya delivery mode")
+    private = delivery_mode == "UNTIMED_PRIVATE_DRAFT"
     digest = item.get("sha256")
     path = Path(item["source"]) if item.get("source") else None
     disposition = record.get("disposition", {})
     if (digest and disposition.get("status") == "held" and disposition.get("sha256") == digest
             and values(disposition, "evidence", "next_action")):
         return set_stage(item, "held", disposition["next_action"], hold_evidence=disposition["evidence"])
+    try:
+        require_policy(record.get("creative_policy"))
+    except ValueError as error:
+        return set_stage(item, "creative_policy_gate", str(error))
+    item["creative_policy"] = record["creative_policy"]
     historical = record.get("historic_export") if record.get("drive") else None
     if historical:
         final = historical["sha256"]
@@ -229,12 +249,16 @@ def process(record, item, output, folder_id, commit):
         status = "legacy_upload" if historical else "source_review_gate"
         return set_stage(item, status, "Review the entire original for subject movement, anatomy, face framing and garment integrity. Identify usable frame ranges for repairable defects.")
     edit = record.get("edit", {})
+    if "creative_policy" in edit and edit["creative_policy"] != record["creative_policy"]:
+        return set_stage(item, "creative_policy_gate", "Renderer and production creative policy pins disagree.")
     if not values(edit, "format", "evidence", "brief_revision", "hook", "hook_subtitle", "caption"):
         return set_stage(item, "edit_spec_gate", "Record the winning hook treatment, two lines and individual caption.")
-    spec = edit_spec(edit)
+    spec = edit_spec({**edit, "creative_policy": record["creative_policy"]})
+    item["creative_edit_sha256"] = creative_digest(spec)
     set_stage(item, "render_pending", "Render the approved edit spec.")
     commit()
-    result = render({**edit, "source": str(path), "sha256": digest}, output, inspection)
+    result = render({**edit, "source": str(path), "sha256": digest,
+                     "creative_policy": record["creative_policy"]}, output, inspection)
     reused = result.pop("reused")
     item["render"] = result
     print(f"{'Reused' if reused else 'Rendered'} {record['asset_id']}: {result['path']}")
@@ -242,6 +266,10 @@ def process(record, item, output, folder_id, commit):
     final_binding = item["final_review_binding"] = json_hash({
         "source_review": binding, "source_sha256": digest, "edit": spec,
     })
+    content = export_content(record["creative_policy"], asset_id=record["asset_id"], source_sha256=digest,
+                             media_sha256=final, caption=edit["caption"], profile=spec["style"],
+                             visible_text=spec["visible_text"], disclosure=record.get("affiliate_disclosure_treatment"))
+    item["creative_content_pending_review"] = content
     review = record.get("final_review", {})
     if not accepted(review, final, final_binding, final=True) or (result["screen"]["freezes"] and not values(review, "freeze_resolution")):
         return set_stage(item, "final_review_gate", "Review the full export for natural movement, clean cuts, acceptable face framing, garment integrity and the intended edit.")
@@ -249,8 +277,18 @@ def process(record, item, output, folder_id, commit):
     receipt = record.get("drive", {})
     handoff = {"asset_id": record["asset_id"], "source_sha256": digest, "sha256": final,
                "path": str(local), "filename": local.name, "folder_id": folder_id,
-               "caption_path": result["caption_path"], "caption_sha256": spec["caption_sha256"]}
-    item["drive_handoff"] = {**handoff, "handoff_sha256": json_hash(handoff)}
+               "caption_path": result["caption_path"], "caption_sha256": spec["caption_sha256"],
+               "caption": edit["caption"], "creative_policy": record["creative_policy"],
+               "creative_approval": {"content": content, "final_export_qc": review.get("creative_integrity")}}
+    if private:
+        handoff.update(mode=delivery_mode, target_at=None, publishing_status="HOLD")
+    try:
+        verify_manifest(handoff, verify_file=True, private_draft=private)
+        if sha256(Path(result["caption_path"])) != spec["caption_sha256"]:
+            raise ValueError("Approved caption sidecar bytes changed")
+    except (ValueError, OSError) as error:
+        return set_stage(item, "creative_integrity_gate", str(error))
+    item["drive_handoff"] = {**handoff, "handoff_sha256": creative_digest(handoff)}
     if not receipt:
         if not folder_id:
             return set_stage(item, "drive_folder_gate", "Verify and pin the existing Approved folder ID.")
@@ -259,10 +297,74 @@ def process(record, item, output, folder_id, commit):
         return set_stage(item, "drive_gate", "Reconcile Approved by name and SHA-256 before an authorized upload, then read back the file.")
     verify_drive(receipt, folder_id, final, local)
     item["drive"] = receipt
+    item["queue_handoff"] = {
+        "asset_id": record["asset_id"], "source_sha256": digest,
+        "drive_id": receipt["id"], "approved_sha256": final, "filename": local.name,
+        "path": str(local), "caption": edit["caption"], "hook": edit["hook"] + " / " + edit["hook_subtitle"],
+        "creative_policy": handoff["creative_policy"], "creative_approval": handoff["creative_approval"],
+        **({"mode": delivery_mode, "target_at": None, "publishing_status": "HOLD"} if private else {}),
+    }
+    if private:
+        return set_stage(item, "private_delivery_verified",
+                         "Reconcile the exact queue revision for private draft preparation. Publishing HOLD.")
     publish(item, record, digest, final, receipt)
 
 
+def reserve_drive_upload(root, asset_id):
+    """Checkpoint the first authorized Drive attempt before exposing file bytes."""
+    with lock(root / "supervisor.lock"):
+        checkpoint = root / "queue.json"
+        state = read_json(checkpoint)
+        record = state["records"][asset_id]
+        item = state["items"][asset_id]
+        if item["status"] != "drive_gate" or record.get("drive") or record.get("drive_attempt"):
+            raise ValueError("Existing or uncertain Drive delivery requires reconciliation")
+        saved = item["drive_handoff"]
+        current_edit = edit_spec({**record["edit"], "creative_policy": record["creative_policy"]})
+        handoff = {key: value for key, value in saved.items() if key != "handoff_sha256"}
+        if (creative_digest(handoff) != saved["handoff_sha256"] or handoff["asset_id"] != asset_id
+                or handoff["folder_id"] != state.get("approved_folder_id")
+                or handoff.get("mode") != record.get("delivery_mode")
+                or handoff["creative_policy"] != record.get("creative_policy")
+                or handoff["creative_approval"]["final_export_qc"] != record["final_review"].get("creative_integrity")
+                or handoff["creative_approval"]["content"]["disclosure"] != record.get("affiliate_disclosure_treatment")
+                or item.get("creative_edit_sha256") != creative_digest(current_edit)
+                or handoff["caption"] != record["edit"].get("caption")
+                or sha256(Path(handoff["caption_path"])) != handoff["caption_sha256"]):
+            raise ValueError("Approved Drive handoff changed; re-run final QC")
+        verify_manifest(handoff, verify_file=True, private_draft=handoff.get("mode") == "UNTIMED_PRIVATE_DRAFT")
+        ticket = {"action": "upload_approved_drive", "intent": uuid.uuid4().hex,
+                  "at": now().isoformat(), "handoff": handoff, "handoff_sha256": saved["handoff_sha256"]}
+        record["drive_attempt"] = {key: ticket[key] for key in ("intent", "at", "handoff_sha256")}
+        set_stage(item, "drive_reconciliation", "Resolve this exact upload intent before another attempt.")
+        write_json(checkpoint, state)
+        return ticket
+
+
 def main():
+    if sys.argv[1:2] == ["drive-intent"]:
+        parser = argparse.ArgumentParser(description="Journal one existing Approved export for Drive delivery")
+        parser.add_argument("--workspace", type=Path, required=True)
+        parser.add_argument("asset_id")
+        options = parser.parse_args(sys.argv[2:])
+        print(json.dumps(reserve_drive_upload(options.workspace.expanduser().resolve(), options.asset_id),
+                         ensure_ascii=False, indent=2))
+        return 0
+    if sys.argv[1:] == ["creative-policy"]:
+        print(json.dumps(policy_pin(), sort_keys=True))
+        return 0
+    if sys.argv[1:2] == ["creative-check"]:
+        parser = argparse.ArgumentParser(description="Check the exact local file and current creative approval")
+        parser.add_argument("manifest", type=Path)
+        options = parser.parse_args(sys.argv[2:])
+        content = verify_manifest(read_json(options.manifest), verify_file=True)
+        print(json.dumps({"creative_policy": content["creative_policy"],
+                          "media_sha256": content["media_sha256"],
+                          "creative_binding": creative_digest(content)}, sort_keys=True))
+        return 0
+    if sys.argv[1:2] == ["schedule"]:
+        from maya_schedule import main as schedule_main
+        return schedule_main(sys.argv[2:])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, required=True, help="Private durable queue and exports")
     parser.add_argument("--sources", type=Path, help="Directory containing local Gemini originals")

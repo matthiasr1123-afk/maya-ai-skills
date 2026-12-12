@@ -1,5 +1,7 @@
 # Maya local batch editor
 
+The [creative integrity contract](maya-creative-integrity.md) requires a policy pin in every render input and final export QC before MP4 delivery. Use the existing v3 profiles.
+
 ## Run Maya Auto-Edit
 
 Check the [current creative brief](maya-creative-brief.md#mandatory-auto-edit-hook-and-caption--december-11-2026), the [production supervisor checkpoint](maya-production-supervisor.md) and the Master Posting Queue. The owner approved both exact December 11 test exports. Use the outlined and serif profiles for future edits. The approval is recorded in the Master Posting Queue’s Auto-Edit Review tab. The test assets remain in their review folder.

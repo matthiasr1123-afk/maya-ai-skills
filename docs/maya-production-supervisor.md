@@ -1,5 +1,7 @@
 # Maya local production supervisor
 
+The [creative integrity contract](maya-creative-integrity.md) binds the current policy, approved video bytes, visible text, exact caption and compliant disclosure evidence for every new upload.
+
 Run from a checkout on the existing Mac with Python 3.11+, FFmpeg Full, FFprobe and the existing fonts. Choose a private workspace outside the repository. On this Mac the recovery workspace is the `maya-production` folder inside the Maya project. Its queue includes the December 10 recovery records, the inclusive Gemini boundary, and the three historical Approved receipts. Publish code and tests only. Keep queue evidence, images, commerce records and video files private.
 
 The owner approved both December 11 hook profiles. The repository includes renderer version 3 and its matching supervisor. Confirm both Mac executables match the same revision before invoking the installed path. For production acceptance, use `--only` for each of three unfinished, unreserved sources. Expand to routine use only after all three exports, captions, Drive receipts and queue entries verify.
