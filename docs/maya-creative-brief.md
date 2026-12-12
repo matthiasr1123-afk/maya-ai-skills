@@ -1,3 +1,5 @@
+> **Publishing suspended · December 11, 2026, Las Vegas.** Apply the [active hold and audit](../workflow-automation.md#maya-publishing-hold) before any TikTok action. Keep offline work and authorized reporting running. Use Studio lists, analytics, private Shop reports and connected Metricool. Treat video links as identifiers, avoid public playback and refresh loops, and preserve every draft, schedule and reservation. No automated publishing, staging, retries or recovery tests pending explicit release. This takes precedence over older guidance below.
+
 ## December 11 analytics refresh — maya-2026-12-11-0700
 
 Metricool exact @maya._.finds URLs, brand 7649128, observed 2026-12-11T14:58:59.227Z. Independent recent Dec 6–11 query returned 31 rows; wide Nov 1–Dec 11 query returned 212 distinct IDs, including both tracked leaders. No continuation supplied. [Historical snapshot](../maya-performance-snapshot.json) now preserves 379 video records (8 new IDs, 212 new observations); verified snapshot commit 2b74dea41272997f4ce4fe0eb414440f81d17878. Use the latest scheduled-sync entry and per-video observations, not older summary fields.
