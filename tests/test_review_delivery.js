@@ -26,7 +26,7 @@ function fixture() {
     const r = cells(14, {1: "Serif v3", 2: "♥ribbed flares♥ / a closer look", 3: caption, 4: fileUrl("caption"),
         5: fileUrl("reviewed"), 6: "reviewed", 7: spec.review_sha256, 9: "old", 10: spec.predecessor_sha256,
         11: "1234567890", 12: "Creative ready · Publishing HOLD",
-        13: "Posting Queue row 20. Raw fixture.mp4 SHA-256 " + "c".repeat(64)
+        13: "Posting Queue row 20.\nRaw fixture.mp4 SHA-256 " + "c".repeat(64)
             + ". Decoded all 132 export frames, visually checked the full timeline and typography. "
             + "Exact saved caption preserved, SHA-256 " + hashText(caption) + ". MP4 and caption hashes matched Drive."});
     const qh = cells(23, {2: "Post caption", 3: "Existing hook", 8: "Posting status", 9: "Offer ID",
@@ -82,7 +82,7 @@ function fixture() {
                 assert.equal(updateCells.start.rowIndex, 19);
                 const {userEnteredValue, note} = updateCells.rows[0].values[0];
                 const index = updateCells.start.columnIndex;
-                q[index] = cell(userEnteredValue.stringValue);
+                if (userEnteredValue) q[index] = cell(userEnteredValue.stringValue);
                 if (note) q[index].note = note;
             }
             if (faults.lossSheet) throw Error("Lost Sheets reply");
@@ -90,7 +90,10 @@ function fixture() {
         },
     };
     const open = () => mayaLiveWorkspace(connectors, {allowWrites: true, integrity: mayaCreativeGuard(),
-        journal, hashText, creativePolicy: pin});
+        journal, hashText, verifyRawVideo: async filename => {
+            assert.equal(filename, "fixture.mp4");
+            return "c".repeat(64);
+        }, creativePolicy: pin});
     return {q, r, files, counts, faults, transaction, open};
 }
 
@@ -113,8 +116,53 @@ test("production aliases, exact Drive copy and Queue history pass end to end", a
     assert.equal(readback.action, "already_delivered");
     assert.equal(readback.queue_handoff.drive_id, "new-copy");
     assert.equal(readback.queue_handoff.publishing_status, "HOLD");
+    assert.equal(readback.queue_handoff.source_sha256, "c".repeat(64));
+    assert.notEqual(readback.queue_handoff.source_sha256, hashText(caption));
+    assert.notEqual(readback.queue_handoff.source_sha256, spec.review_sha256);
     assert.equal(fx.counts.copies, 1);
     assert.equal(fx.counts.writes, 1);
+});
+
+test("only the corrupt caption-as-source receipt is repaired without changing queue values", async () => {
+    const fx = fixture();
+    const api = fx.open();
+    const got = await api.deliverReviewed(spec, {preview: false, includeHandoff: true});
+    const bad = got.queue_handoff;
+    bad.source_sha256 = hashText(caption);
+    bad.asset_id = "source-" + bad.source_sha256;
+    const approval = bad.creative_approval;
+    Object.assign(approval.content, {asset_id: bad.asset_id, source_sha256: bad.source_sha256});
+    approval.final_export_qc.binding_sha256 = await mayaCreativeGuard().hash(approval.content);
+    const key = [...fx.transaction.keys()][0];
+    fx.transaction.get(key).queue_handoff = structuredClone(bad);
+    const prefix = "V2 creative handoff: ";
+    const lines = fx.q[22].note.split("\n");
+    fx.q[22].note = lines.map(line => line.startsWith(prefix) ? prefix + JSON.stringify(bad) : line).join("\n");
+    const values = fx.q.map(c => c.formattedValue);
+    await assert.rejects(api.deliverReviewed(spec), /exact verified repair/);
+    const repaired = await api.deliverReviewed(spec, {preview: false, repairSource: true, includeHandoff: true});
+    assert.equal(repaired.queue_handoff.source_sha256, "c".repeat(64));
+    assert.equal(fx.transaction.get(key).queue_handoff.source_sha256, "c".repeat(64));
+    assert.deepEqual(fx.q.map(c => c.formattedValue), values);
+    await api.deliverReviewed(spec, {preview: false, repairSource: true});
+    assert.equal(fx.counts.copies, 1);
+    assert.equal(fx.counts.writes, 2);
+});
+
+test("follow-up review records bind the independently verified source MP4 and reject a caption masquerading as it", async () => {
+    const fx = fixture();
+    const prose = "Dec 11 PT · Showcase recheck Q20.\nRaw fixture.mp4 SHA-256 " + "c".repeat(64)
+        + ". Full decode of 132 frames, visually reviewed across 5.50 s, caption preserved. "
+        + "Frame comparison outside hook band minimum SSIM 0.99129. Caption SHA-256 " + hashText(caption)
+        + ". Both uploaded hashes matched Drive. Publishing remains on hold.";
+    fx.r[13] = cell(prose);
+    fx.q[8] = cell("Creative ready · Publishing HOLD");
+    assert.equal((await fx.open().deliverReviewed(spec)).action, "proposed_delivery");
+    fx.r[13] = cell(prose.replace("c".repeat(64), hashText(caption)));
+    await assert.rejects(fx.open().deliverReviewed(spec, {preview: false}), /Full creative QC/);
+    fx.r[13] = cell(prose.replace("c".repeat(64), "d".repeat(64)));
+    await assert.rejects(fx.open().deliverReviewed(spec, {preview: false}), /Original source MP4 bytes disagree/);
+    assert.equal(fx.counts.copies, 0);
 });
 
 test("unknown review variants and concurrent reservations fail before copying", async () => {

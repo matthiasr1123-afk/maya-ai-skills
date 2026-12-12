@@ -1,5 +1,5 @@
 // Use the installed Google Drive connector from the authorized host tools object.
-function mayaLiveWorkspace(tools, {allowWrites = false, privateReservation, integrity, reviewSchema, journal, hashText, creativePolicy} = {}) {
+function mayaLiveWorkspace(tools, {allowWrites = false, privateReservation, integrity, reviewSchema, journal, hashText, verifyRawVideo, creativePolicy} = {}) {
     const spreadsheet_id = "1SbUqvXPwUEn02goR2ps2plWaZaL5_a5NpFjCWR2rK1U";
     const queue = {title: "Posting Queue", sheetId: 1002254428, lastColumn: "W"};
     const review = {title: "Auto-Edit Review", sheetId: 12112026, lastColumn: "N"};
@@ -393,18 +393,26 @@ function mayaLiveWorkspace(tools, {allowWrites = false, privateReservation, inte
             && !hook.join(" ").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")
                 .includes("adimayearnacommission"), "Unexpected or prohibited visible overlay");
         const evidence = value(r, 13);
-        const captionHash = id(evidence, /Exact saved caption preserved, SHA-256 ([a-f0-9]{64})\./);
-        const rawHash = id(evidence, /Raw .+ SHA-256 ([a-f0-9]{64})\./);
-        insist(captionHash && rawHash && new RegExp("\\bPosting Queue row " + spec.queue_row + "\\.")
-            .test(evidence) && /Decoded all \d+ export frames/.test(evidence)
+        const captionClaims = [...evidence.matchAll(/(?:Exact saved caption preserved, SHA-256|Caption SHA-256) ([a-f0-9]{64})\./g)];
+        const rawClaims = [...evidence.matchAll(/^Raw ([A-Za-z0-9_.-]+\.mp4) SHA-256 ([a-f0-9]{64})\./gm)];
+        insist(captionClaims.length === 1 && rawClaims.length === 1, "Unambiguous separate raw-video and caption hashes required");
+        const [, rawFilename, rawHash] = rawClaims[0];
+        const captionHash = captionClaims[0][1];
+        const legacyQC = /Decoded all \d+ export frames/.test(evidence)
             && evidence.includes("visually checked the full timeline and typography")
-            && evidence.includes("MP4 and caption hashes matched Drive"),
+            && evidence.includes("MP4 and caption hashes matched Drive");
+        const followupQC = /Full decode of \d+ frames, visually reviewed across \d+\.\d+ s, caption preserved\./.test(evidence)
+            && /Frame comparison outside hook band minimum SSIM 0\.\d+\./.test(evidence)
+            && evidence.includes("Both uploaded hashes matched Drive.");
+        insist(new Set([rawHash, captionHash, spec.review_sha256]).size === 3
+            && new RegExp("\\b(?:Posting Queue row |Showcase recheck Q)" + spec.queue_row + "\\.").test(evidence)
+            && (legacyQC || followupQC),
         "Full creative QC and exact row, source and caption evidence required");
-        return {profile, hook: hook.join(" / "), visible: lines, evidence, captionHash, rawHash};
+        return {profile, hook: hook.join(" / "), visible: lines, evidence, captionHash, rawFilename, rawHash};
     }
 
-    async function deliverReviewed(spec, {preview = true, includeHandoff = false} = {}) {
-        insist(schema && integrity && creativePolicy && typeof hashText === "function",
+    async function deliverReviewed(spec, {preview = true, includeHandoff = false, repairSource = false} = {}) {
+        insist(schema && integrity && creativePolicy && typeof hashText === "function" && typeof verifyRawVideo === "function",
             "Shared schema, policy and caption checksum verification required");
         insist(rowNumber(spec.queue_row) && Number.isInteger(spec.review_row) && spec.review_row >= 2
             && [spec.predecessor_id, spec.review_id].every(v => typeof v === "string" && /^[A-Za-z0-9_-]+$/.test(v))
@@ -418,6 +426,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, privateReservation, inte
         ]);
         const {q, r} = sheet;
         const qa = reviewEvidence(r, spec);
+        insist(await verifyRawVideo(qa.rawFilename) === qa.rawHash, "Original source MP4 bytes disagree with Review lineage");
         const caption = value(r, 3);
         const offer = value(r, 11);
         insist(value(r, 6) === spec.review_id && fileId(value(r, 5)) === spec.review_id
@@ -440,7 +449,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, privateReservation, inte
         const protectedStatus = /^(?:scheduled|published)\b|\b(?:reserv\w*|draft|fail\w*|pending verification|quarantin\w*|unresolved|processing|retry)\b/i;
         const currentSuccessor = currentHash === spec.review_sha256 && currentStatus === schema.delivery_status;
         insist(currentSuccessor || !protectedStatus.test(currentStatus)
-            && /^(?:Ready|Eligible|Held)(?:$| · )/i.test(currentStatus)
+            && (/^(?:Ready|Eligible|Held)(?:$| · )/i.test(currentStatus) || approvedReview(currentStatus))
             && currentId === spec.predecessor_id && currentHash === spec.predecessor_sha256
             && fileId(value(q, 11)) === spec.predecessor_id && value(q, 10) === predecessor.title
             && ["", "HOLD"].includes(value(q, 21)), "Preserve scheduled, reserved, published or unresolved queue media");
@@ -457,16 +466,47 @@ function mayaLiveWorkspace(tools, {allowWrites = false, privateReservation, inte
                 && value(q, 3) === qa.hook && value(q, 9) === offer && value(q, 21) === "HOLD"
                 && (q[22]?.note ?? "").includes("V2 reviewed revision " + spec.review_id),
             "Queue reports delivery without the exact Approved copy and lineage");
-            const line = (q[22]?.note ?? "").split("\n").reverse()
-                .find(entry => entry.startsWith("V2 creative handoff: "));
+            const prefix = "V2 creative handoff: ";
+            const noteLines = (q[22]?.note ?? "").split("\n");
+            const line = noteLines.slice().reverse().find(entry => entry.startsWith(prefix));
             insist(line, "Verified Queue creative evidence missing");
-            const handoff = JSON.parse(line.slice("V2 creative handoff: ".length));
+            let handoff = JSON.parse(line.slice(prefix.length));
             insist(handoff.drive_id === currentId && handoff.approved_sha256 === source.sha256_checksum
                 && handoff.caption === caption && handoff.hook === qa.hook && handoff.offer_id === offer
                 && handoff.queue_row === spec.queue_row && handoff.filename === source.title
                 && stable(handoff.creative_approval?.content?.visible_text) === stable(qa.visible),
             "Existing Queue creative handoff differs from the reviewed revision");
             await integrity.validate(handoff, {privateDraft: true});
+            if (handoff.source_sha256 !== qa.rawHash || handoff.asset_id !== "source-" + qa.rawHash) {
+                insist(repairSource && !preview && generalWrite && journal && checkpoint?.stage === "complete"
+                    && checkpoint.id === currentId && handoff.source_sha256 === qa.captionHash
+                    && handoff.asset_id === "source-" + qa.captionHash
+                    && await integrity.hash(checkpoint.queue_handoff) === await integrity.hash(handoff),
+                "Incorrect source lineage requires the exact verified repair");
+                const asset_id = "source-" + qa.rawHash;
+                const content = {...handoff.creative_approval.content, asset_id, source_sha256: qa.rawHash};
+                const final_export_qc = {...handoff.creative_approval.final_export_qc,
+                    binding_sha256: await integrity.hash(content)};
+                handoff = {...handoff, asset_id, source_sha256: qa.rawHash, creative_approval: {content, final_export_qc}};
+                await integrity.validate(handoff, {privateDraft: true});
+                insist(stable(await reviewRow(spec)) === stable(sheet), "Queue or Review changed before source repair");
+                noteLines[noteLines.lastIndexOf(line)] = prefix + JSON.stringify(handoff);
+                noteLines.push("V2 source repair: verified original " + qa.rawFilename + " SHA-256 " + qa.rawHash
+                    + ". The previous source field contained caption SHA-256 " + qa.captionHash + ".");
+                await call("batch_update_spreadsheet", {spreadsheet_id, requests: [{updateCells: {
+                    start: {sheetId: queue.sheetId, rowIndex: spec.queue_row - 1, columnIndex: 22},
+                    rows: [{values: [{note: noteLines.join("\n")}]}], fields: "note",
+                }}]});
+                const after = await reviewRow(spec);
+                const expected = {q: q.map((cell, i) => i === 22 ? {...cell, note: noteLines.join("\n")} : cell), r};
+                insist(stable(after) === stable(expected), "Exactly one queue evidence note must change during source repair");
+            }
+            if (repairSource && !preview && generalWrite && checkpoint?.stage === "complete"
+                && checkpoint.id === currentId && checkpoint.queue_handoff?.source_sha256 === qa.captionHash) {
+                insist(await journal.compareSet(key, checkpoint, {...checkpoint, queue_handoff: handoff,
+                    source_repair: {raw_filename: qa.rawFilename, raw_sha256: qa.rawHash, prior_caption_sha256: qa.captionHash}}),
+                "Concurrent source repair changed the checkpoint");
+            }
             if (!preview && generalWrite && checkpoint?.stage === "sheet_intent" && checkpoint.id === currentId) {
                 insist(await journal.compareSet(key, checkpoint, {...checkpoint, stage: "complete"}),
                     "Concurrent Review delivery changed its checkpoint");
