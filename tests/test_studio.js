@@ -29,6 +29,26 @@ test("private draft reopens by native ID and requires exact time and captions", 
     await assert.rejects(studio.openDraft(manifest, "12345678900"), /incomplete/);
 });
 
+test("split-session private preflight rejects another challenge, asset or replay", async () => {
+    const draft_id = "12345678900";
+    const manifest = {mode: "UNTIMED_PRIVATE_DRAFT", filename: "approved.mp4", queue_row: 45,
+        drive_id: "exact", approved_sha256: "f".repeat(64), target_at: null, calendar_row: null,
+        publishing_status: "HOLD"};
+    const studio = mayaStudio({}, {privateOnly: true, preflightPrivate: async () => ({private_only: true,
+        schedule: false, publish: false, delete: false})}, {...checked, hash: async () => "manifest-digest"}, {
+        observePlayback: async () => ({draft_id, length: 2, end_second: 1, timeline_image: [1],
+            samples: [{image: [1]}, {image: [2]}]}),
+    });
+    const {challenge, manifest_sha256} = await studio.startPrivatePreflight(manifest, {draft_id, filename: "probe.mp4"});
+    const receipt = {...manifest, challenge, manifest_sha256, private_only: true,
+        checked_at: new Date().toISOString(), drive_parent: "1NNuxBGpg0p250bT_KB5sMOn56T12miMc"};
+    assert.throws(() => studio.completePrivatePreflight({...receipt, challenge: "other"}), /exact live Studio preflight/);
+    assert.throws(() => studio.completePrivatePreflight({...receipt, drive_id: "other"}), /exact live Studio preflight/);
+    assert.equal(studio.completePrivatePreflight(receipt).queue.queue_row, 45);
+    assert.throws(() => studio.completePrivatePreflight(receipt), /exact live Studio preflight/);
+    await assert.rejects(studio.submit({}), /disabled/);
+});
+
 test("submit depends on client policy and a unique final button", async () => {
     const manifest = {caption: "Exact caption", target_at: "2099-12-13T13:00:00-08:00"};
     const intent = {action: "submit_once", intent: "checkpoint", draft_id: "12345678900", manifest,

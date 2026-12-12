@@ -5,6 +5,7 @@ function mayaStudio(app, read, integrity, {privateQueue, observePlayback} = {}) 
     const studio = "https://www.tiktok.com/tiktokstudio/";
     const dispatched = new Set();
     let privatePreflight;
+    let pendingPrivatePreflight;
     let privateUploadStarted = false;
     const privateMode = manifest => manifest.mode === "UNTIMED_PRIVATE_DRAFT";
     const snapshot = () => app.getAXState({emit: false, disableDiffing: true});
@@ -58,10 +59,11 @@ function mayaStudio(app, read, integrity, {privateQueue, observePlayback} = {}) 
         return {...observed, creative_preview: await integrity.verifyPreview(manifest, observed, {privateDraft: privateMode(manifest)})};
     };
 
-    async function preflightPrivate(manifest, existing) {
+    async function startPrivatePreflight(manifest, existing) {
         privatePreflight = undefined;
-        assert(read.privateOnly && privateMode(manifest) && typeof privateQueue?.preflightPrivateReservation === "function"
-            && typeof observePlayback === "function", "All three scoped live bindings are required");
+        pendingPrivatePreflight = undefined;
+        assert(read.privateOnly && privateMode(manifest) && typeof observePlayback === "function",
+            "Scoped Studio and native visual readback are required");
         assert(/^\d{8,24}$/.test(existing.draft_id) && existing.filename !== manifest.filename,
             "A distinct existing private draft is required for the read-only playback probe");
         await integrity.validate(manifest, {privateDraft: true});
@@ -73,13 +75,37 @@ function mayaStudio(app, read, integrity, {privateQueue, observePlayback} = {}) 
         assert(capture.draft_id === existing.draft_id && capture.samples.length >= 2 && capture.timeline_image?.length
             && capture.samples.every(sample => sample.image?.length)
             && capture.end_second >= capture.length - 1, "Native full playback and frame capture unavailable");
-        const queue = await privateQueue.preflightPrivateReservation(manifest);
-        assert(queue.private_only && queue.queue_row === manifest.queue_row && queue.publishing_status === "HOLD",
-            "Queue reservation capability does not match this manifest");
         await integrity.verifyUpload(manifest, {privateDraft: true});
-        privatePreflight = {binding: await integrity.hash(manifest), at: Date.now()};
-        return {studio, queue, playback: {draft_id: capture.draft_id, length: capture.length,
-            end_second: capture.end_second, frames: capture.samples.length}};
+        const challenge = crypto.randomUUID();
+        const manifest_sha256 = await integrity.hash(manifest);
+        const playback = {draft_id: capture.draft_id, length: capture.length,
+            end_second: capture.end_second, frames: capture.samples.length};
+        pendingPrivatePreflight = {manifest: structuredClone(manifest), manifest_sha256,
+            challenge, started: Date.now(), studio, playback};
+        return {challenge, manifest_sha256, studio, playback};
+    }
+
+    function completePrivatePreflight(queue) {
+        const pending = pendingPrivatePreflight;
+        const m = pending?.manifest;
+        const checked = Date.parse(queue?.checked_at);
+        const now = Date.now();
+        assert(pending && queue?.private_only && queue.publishing_status === "HOLD"
+            && queue.challenge === pending.challenge && queue.manifest_sha256 === pending.manifest_sha256
+            && queue.queue_row === m.queue_row && queue.drive_id === m.drive_id && queue.filename === m.filename
+            && queue.approved_sha256 === m.approved_sha256
+            && queue.drive_parent === "1NNuxBGpg0p250bT_KB5sMOn56T12miMc"
+            && checked >= pending.started && checked <= now && now - pending.started < 900000,
+        "Fresh scoped Google write receipt must match this exact live Studio preflight");
+        privatePreflight = {binding: pending.manifest_sha256, at: now};
+        pendingPrivatePreflight = undefined;
+        return {studio: pending.studio, queue, playback: pending.playback};
+    }
+
+    async function preflightPrivate(manifest, existing) {
+        assert(typeof privateQueue?.preflightPrivateReservation === "function", "Scoped Google writer is required");
+        const {challenge} = await startPrivatePreflight(manifest, existing);
+        return completePrivatePreflight(await privateQueue.preflightPrivateReservation(manifest, {challenge}));
     }
 
     async function prepare(intent) {
@@ -187,7 +213,7 @@ function mayaStudio(app, read, integrity, {privateQueue, observePlayback} = {}) 
         return {...second, first_post_id: first.post_id, refreshed: true};
     }
 
-    return {prepare, submit, observe, openDraft, preflightPrivate};
+    return {prepare, submit, observe, openDraft, preflightPrivate, startPrivatePreflight, completePrivatePreflight};
 }
 
 if (typeof module !== "undefined") module.exports = {mayaStudio};

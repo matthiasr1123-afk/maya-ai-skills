@@ -190,7 +190,7 @@ function mayaLiveWorkspace(tools, {allowWrites = false, privateReservation, inte
             rows: [{values: [{userEnteredValue: {stringValue: text}}]}], fields: "userEnteredValue"}};
     }
 
-    async function preflightPrivateReservation(m) {
+    async function preflightPrivateReservation(m, {challenge} = {}) {
         insist(!allowWrites && canReservePrivate(m) && integrity
             && typeof tools.mcp__codex_apps__google_drive_batch_update_spreadsheet === "function",
         "Scoped private queue writer or creative guard unavailable");
@@ -212,7 +212,13 @@ function mayaLiveWorkspace(tools, {allowWrites = false, privateReservation, inte
         "Queue writer could not verify the exact reservation cell");
         const after = await readRows(m);
         insist(stable(current) === stable(after), "Queue changed during writer preflight");
-        return {queue_row: m.queue_row, private_only: true, publishing_status: "HOLD", ...media};
+        const proof = {queue_row: m.queue_row, private_only: true, publishing_status: "HOLD", ...media};
+        if (challenge !== undefined) {
+            insist(typeof challenge === "string" && /^[a-f0-9-]{36}$/.test(challenge)
+                && typeof integrity.hash === "function", "Exact private preflight challenge required");
+            return {...proof, challenge, manifest_sha256: await integrity.hash(m), checked_at: new Date().toISOString()};
+        }
+        return proof;
     }
 
     async function reserveDraft(m, observed) {
