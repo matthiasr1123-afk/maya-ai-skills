@@ -1,3 +1,5 @@
+> **Publishing suspended · December 11, 2026, Las Vegas.** Apply the [active hold and audit](workflow-automation.md#maya-publishing-hold) before any TikTok action. Keep offline work and authorized reporting running. Use Studio lists, analytics, private Shop reports and connected Metricool. Treat video links as identifiers, avoid public playback and refresh loops, and preserve every draft, schedule and reservation. No automated publishing, staging, retries or recovery tests pending explicit release. This takes precedence over older guidance below.
+
 > **Active Maya handoff:** Read [the current production section](docs/maya-creative-brief.md#current-production-handoff--december-8-2026-las-vegas) from main before product selection, Gemini prompts or manual editing. Use verified commerce first and label provisional views-based decisions. Older product priorities and source instructions are historical when they conflict. Metricool is restored; use timestamped Metrics and independent native TikTok evidence as documented in the handoff.
 
 ## December 11 — Permanent Run Maya batch size
