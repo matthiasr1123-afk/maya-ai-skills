@@ -86,7 +86,7 @@ Keep the original light and framing with subtle handheld movement. Keep all faci
 
 ## Gemini execution
 
-The owner requested Gemini video generation after still delivery. All five exact still/prompt pairs were submitted via the regular composer in separate new chats on the authorized Gemini account. Gemini acknowledged each render as generating. Pending playback and portrait checks. No TikTok actions.
+The owner requested Gemini video generation after still delivery. All five exact still/prompt pairs were submitted via the regular composer in separate new chats on the authorized Gemini account. Gemini acknowledged each render as generating. All five later displayed a ready video and played in Gemini. Each player showed a 10-second landscape output with a visibly cropped product frame, despite the 9:16 eight-second prompt. The regular composer showed Auto before submission; the result conversation had selected Videos and showed Landscape. Gemini displayed “You’re out of videos for now” and listed Dec 11 at 10:23 PM as the reset. Zero accepted portrait clips. Originals remain in their Gemini chats. No TikTok actions.
 
 - Charcoal leopard: `Gemini chat 03fe4713e7d223f9`
 - Burgundy polka-dot: `Gemini chat 84a83502f49ce49e`
