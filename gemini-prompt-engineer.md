@@ -12,7 +12,7 @@ Use Maya reference, exact product images, and a viral reference video when suppl
 
 1. Use Mike Rantissi’s Gemini account only. Click **New Chat** for every single video, including each retry.
 2. Try copying the source image and pasting it into the regular chat composer. Confirm that the image preview appears. If it does not, download the source image and attach the local file through the same composer. Paste the matching motion prompt and submit only after the image and prompt are both present.
-3. Use the normal chat composer throughout. Do not select the Videos tab or Create video mode. If it opens accidentally, return to New Chat. If a video mode control remains active, verify it explicitly shows **Portrait** before submitting. Never submit in Landscape.
+3. Surface video controls in the fresh chat composer. Click **Landscape (16:9)** and select **Portrait (9:16)**. Recheck the visible Portrait setting after attaching the still and entering the prompt. If the control is absent or disabled, stop before sending. Render one pilot and verify the actual portrait output before submitting the rest. Recheck Portrait in each fresh chat.
 4. Use a portrait first frame and explicitly request a full-bleed 9:16 vertical portrait, eight-second iPhone-style clip with visible natural subject movement in the first second and throughout. Inspect the result in Gemini. Hold landscape or uncertain outputs and exclude them from the completed count.
 5. Leave generated videos in their Gemini chats. Do not download the videos during generation or review. Video downloads are handled separately when the user is ready for the next batch.
 
