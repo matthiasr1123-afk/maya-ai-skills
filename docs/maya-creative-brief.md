@@ -1,6 +1,18 @@
 > **Publishing suspended · December 11, 2026, Las Vegas.** Apply the [active hold and audit](../workflow-automation.md#maya-publishing-hold) before any TikTok action. Keep offline work and authorized reporting running. Use Studio lists, analytics, private Shop reports and connected Metricool. Treat video links as identifiers, avoid public playback and refresh loops, and preserve every draft, schedule and reservation. No automated publishing, staging, retries or recovery tests pending explicit release. This takes precedence over older guidance below.
 
 
+## December 13 production decision — next Run Maya
+
+Apply this five-slot plan to the next offline Run Maya production batch. Select by exact Shop-attributed outcomes and approved seller references. Source figures are maintained in the private commerce record. Keep the trained manual edit style and existing publishing hold.
+
+1. Dark fitted leopard, offer `1732760758032896607`, seated chest-to-lap control with a new interior and first-second hand movement showing the cloth and print.
+2. Same exact leopard offer, full-length smoked mirror, with a visible weight shift and small step showing flare hems. Separate the two leopard cuts in the lineup. Use distinct sources and framing.
+3. Cider Wine plaid, offer `1729492663653733463`, antique mirror and warm brass, with an immediate gentle turn that shows the ruffle.
+4. Burgundy polka dot, offer `1732654865591931610`, daylight vintage kitchen. Show the exact stand collar and straight-leg construction. Use new footage separate from the failed attempt.
+5. One controlled challenger, the taupe Halara ribbed flare candidate `1732186923209298782`. Prefer an eligible existing draft before generating a new version. Verify the exact offer and variant. Show waistband, ribs and hem in motion. This is a views-led selection pending exact Shop attribution.
+
+Reconfirm exact active offer and variant before committing a new render. If a selection is blocked, preserve the reference and reassign its slot to a distinct eligible match based on the same evidence priority. Keep the original seller garment, approved two-line hook, independent subject motion, and verified portrait setting. No generation or publishing is triggered by this record. No repeated source footage, generic reruns of low-signal SKUs, spending, or desktop scheduling.
+
 ## December 13 analytics refresh — maya-2026-12-13-0700
 
 Metricool brand 7649128, exact @maya._.finds video URLs; observed 2026-12-13T15:04:10.737Z. Independent recent Dec 7–13 window returned 37 rows; wide Nov 1–Dec 13 returned 224 distinct IDs, including both tracked leaders. No continuation or overlapping-row differences returned. Latest raw publication date Dec 12. All 224 returned view values match the previous day's observations (no new IDs); this is a successful retrieval, not proof of fresh platform ingestion or no growth. [Historical snapshot](../maya-performance-snapshot.json) preserves 391 records and 224 new dated observations, verified commit fb1ec0e8020f7ff75b9433a8ce6e75a20a257a75.
