@@ -1,5 +1,13 @@
 # Maya Finds December posting plan
 
+## December 13 review — next authorized posting comparison
+
+The recent views cohort does not establish that seven beats four. Keep the current booked schedule. Use four core slots as the proposed baseline for future owner-approved days (10 a.m., 1 p.m., 4 p.m., 7 p.m. Las Vegas). Owner-operated iPhone scheduling is the preferred authorized route during the incident. The publishing HOLD, exact individual final-screen checks, and no-desktop rule remain in force.
+
+Rank by exact Shop order and commission evidence before lifetime views. Rotate a lead leopard control, a distinct Cider plaid or burgundy polka-dot cut, and at most one views-led challenger. Keep adjacent posts distinct in product or treatment. At handoff record the exact offer, variant, asset hash, native time and post ID when available. Verify actual publication and product anchor, then capture 24- and 72-hour views, product clicks and eligible orders/commission when available. Keep native and late Metricool counts as separate observations. Separate pending, ineligible and settled amounts.
+
+Compare median daily commission and orders and same-age core-slot views across at least three comparable full days per condition with similar offer mix. Pursue higher volume only if median commission and orders improve and core-slot 24-hour median views stay within 20% of the four-slot baseline. If a candidate cannot clear eligibility or sources are late, leave the slot or data field open. [Next Run Maya production choices](maya-creative-brief.md#december-13-production-decision--next-run-maya).
+
 ## December 6 decision
 
 Keep the November 30–December 6 four-versus-seven test open through its scheduled final day. No early termination or winner declared. Metricool brand 7649128 returned raw date counts and cumulative views of Nov 30: 6/5,795; Dec 1: 5/17,529; Dec 2: 6/10,762; Dec 3: 5/5,328; Dec 4: 6/30,041; Dec 5: 5/1,078; Dec 6: 2/55. Realized Vegas-local exposure, post age, SKU, pricing and sales are unresolved. Midnight and 03:00 raw December 6 rows could be December 5 in Vegas if the feed is UTC. Verify against native publication history. Brand timezone is America/Los_Angeles, which does not establish connector serialization timezone. The Dec 4 top video contributed 27,801 of that raw day's views. Use actual published exposure and same-age observations to evaluate; missing commerce and inventory data stay unknown.
