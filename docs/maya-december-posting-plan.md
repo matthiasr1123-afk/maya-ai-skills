@@ -1,5 +1,9 @@
 # Maya Finds December posting plan
 
+## Standing Maya caption handoff — December 13, 2026
+
+Read and apply the [standing Maya caption standard](maya-creative-brief.md#standing-maya-caption-standard--december-13-2026) for all future production, edit, learning and posting handoffs. Prepare short natural lowercase product-specific creative captions, normally 3–10 words and zero to three relevant tags, with evidence-based selection and separate disclosure/hook fields. Preserve existing approved caption bytes, conspicuous required disclosures, native labels, reservations and the publishing HOLD; no new publishing permission. The new-caption style supersedes older conflicting caption examples and hashtag quotas only. Track exact caption and comparable-age outcomes in existing records and feed findings back into the current brief.
+
 ## Standing posting and measurement rules
 
 Read the [standing Run Maya growth rules](maya-creative-brief.md#standing-run-maya-growth-rules) and current dated decision before proposing slots. Keep confirmed bookings and reservations intact. For the next separately authorized cadence comparison use 10 a.m., 1 p.m., 4 p.m. and 7 p.m. Las Vegas as the four-slot core baseline. A prepared brief does not approve a submission. Follow the incident hold and individually authorized owner-operated iPhone route. Rotate adjacent products or treatments and use exact offers, verified eligible variants, cleared commercial music and required disclosures. Preserve the exact approved footage and caption.
