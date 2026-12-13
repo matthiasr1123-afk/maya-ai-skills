@@ -1,5 +1,9 @@
 # Workflow Automation
 
+## Standing Maya caption handoff — December 13, 2026
+
+Read and apply the [standing Maya caption standard](docs/maya-creative-brief.md#standing-maya-caption-standard--december-13-2026) for all future production, edit, learning and posting handoffs. Prepare short natural lowercase product-specific creative captions, normally 3–10 words and zero to three relevant tags, with evidence-based selection and separate disclosure/hook fields. Preserve existing approved caption bytes, conspicuous required disclosures, native labels, reservations and the publishing HOLD; no new publishing permission. The new-caption style supersedes older conflicting caption examples and hashtag quotas only. Track exact caption and comparable-age outcomes in existing records and feed findings back into the current brief.
+
 ## Maya publishing hold
 
 **ACTIVE HOLD – December 11, 2026, Las Vegas.** This overrides all prior approvals, pilots, recovery instructions and conditional resume steps below. Check this section on current main before any TikTok action, including in an already started run and immediately before any write. Fail closed if unavailable or inconsistent. No new automated publishing, scheduling, upload, submission, draft changes, acceptance tests, re-upload or retry. Protect every draft, reservation, existing schedule, file, caption, anchor, saved track and native disclosure. No deletions, appeals, creative changes or spending. Require an explicit owner release after investigation and a recorded update to this hold before resuming. No automatic expiry. Keep V2 writes disabled.
