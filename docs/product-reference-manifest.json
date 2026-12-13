@@ -9,7 +9,8 @@
     "Pass the actual saved image-generation reference asset into the native generator; descriptions alone are not valid. If unavailable use an actual attachment or hold the slot. Inspect source and output for fidelity.",
     "Approved folder is not proof of exact seller fidelity; visually compare product.",
     "Do not generate from Needs Verification without approval.",
-    "Never substitute similar products; log failures honestly."
+    "Never substitute similar products; log failures honestly.",
+    "December 13 owner-supplied Showcase candidates enter new-product testing rotation; retain existing allocation and proven-seller controls. Prioritize Sanuuchic, CHOUYATOU, Wake Seasons and MIXIFashion for verification; displayed earnings are not settled commissions. Do not generate or publish from an unverified exact offer or unavailable actual reference asset."
   ],
   "entries": [
     {
@@ -419,6 +420,184 @@
         "saved_asset_id": "file_00000000574481fd8538a3fff781ab84",
         "source_inspected": true
       }
+    },
+    {
+      "account": "Maya",
+      "name": "Brown fine-striped lounge set",
+      "status": "owner_supplied_showcase_test_candidate",
+      "file_id": "file_00000000278c82a799109a4474e61429",
+      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "affiliate_evidence": {
+        "observed_date": "2026-12-13",
+        "source": "owner screenshots",
+        "seller": "Sanuuchic",
+        "displayed_earn_usd": 4.24,
+        "displayed_price_usd": 23.71,
+        "displayed_stock": "602",
+        "displayed_product_score": "high",
+        "exact_product_id": null,
+        "variant_eligibility": "unverified"
+      },
+      "saved_reference_migration": {
+        "status": "pending",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Baillin leopard graphic sweatpants",
+      "status": "owner_supplied_showcase_test_candidate",
+      "file_id": "file_00000000760482a78a0295fd6cdd7eb0",
+      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "affiliate_evidence": {
+        "observed_date": "2026-12-13",
+        "source": "owner screenshots",
+        "seller": "Baillin Dress",
+        "displayed_earn_usd": 2.69,
+        "displayed_price_usd": 15.04,
+        "displayed_stock": "2.8K",
+        "displayed_product_score": "medium",
+        "exact_product_id": null,
+        "variant_eligibility": "unverified"
+      },
+      "saved_reference_migration": {
+        "status": "pending",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Brown and cream striped palazzo pants",
+      "status": "owner_supplied_showcase_test_candidate",
+      "file_id": "file_00000000dd9082a7848379f4ca59c625",
+      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "affiliate_evidence": {
+        "observed_date": "2026-12-13",
+        "source": "owner screenshots",
+        "seller": "MIXIFashion",
+        "displayed_earn_usd": 2.82,
+        "displayed_price_usd": 13.41,
+        "displayed_stock": "1.6K",
+        "displayed_product_score": null,
+        "exact_product_id": null,
+        "variant_eligibility": "unverified"
+      },
+      "saved_reference_migration": {
+        "status": "pending",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Woodland camo T-shirt and shorts set",
+      "status": "owner_supplied_showcase_test_candidate",
+      "file_id": "file_000000003b7882a7b2635c079f74fd06",
+      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "affiliate_evidence": {
+        "observed_date": "2026-12-13",
+        "source": "owner screenshots",
+        "seller": "Wake Seasons",
+        "displayed_earn_usd": 3.92,
+        "displayed_price_usd": 12.43,
+        "displayed_stock": "118.2K",
+        "displayed_product_score": "medium",
+        "exact_product_id": null,
+        "variant_eligibility": "unverified"
+      },
+      "saved_reference_migration": {
+        "status": "pending",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Heather gray sweatshirt and maxi skirt set",
+      "status": "owner_supplied_showcase_test_candidate",
+      "file_id": "file_000000006a5882a7be5fea7c96fc7865",
+      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "affiliate_evidence": {
+        "observed_date": "2026-12-13",
+        "source": "owner screenshots",
+        "seller": "Vanshee Show",
+        "displayed_earn_usd": 3.61,
+        "displayed_price_usd": 17.14,
+        "displayed_stock": "116",
+        "displayed_product_score": "medium",
+        "exact_product_id": null,
+        "variant_eligibility": "unverified"
+      },
+      "saved_reference_migration": {
+        "status": "pending",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Rainbow striped knit cardigan set",
+      "status": "owner_supplied_showcase_test_candidate",
+      "file_id": "file_00000000243c82a7a89eada0b3fad88a",
+      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "affiliate_evidence": {
+        "observed_date": "2026-12-13",
+        "source": "owner screenshots",
+        "seller": "CHOUYATOU",
+        "displayed_earn_usd": 4.97,
+        "displayed_price_usd": 46.95,
+        "displayed_stock": "216",
+        "displayed_product_score": "high",
+        "exact_product_id": null,
+        "variant_eligibility": "unverified"
+      },
+      "saved_reference_migration": {
+        "status": "pending",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Turquoise wide-leg drawstring pants",
+      "status": "owner_supplied_showcase_test_candidate",
+      "file_id": "file_0000000088bc82a7a092c9fc6389f958",
+      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "affiliate_evidence": {
+        "observed_date": "2026-12-13",
+        "source": "owner screenshots",
+        "seller": null,
+        "displayed_earn_usd": null,
+        "displayed_price_usd": null,
+        "displayed_stock": null,
+        "displayed_product_score": null,
+        "exact_product_id": null,
+        "variant_eligibility": "unverified"
+      },
+      "saved_reference_migration": {
+        "status": "pending",
+        "source_inspected": true
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Chocolate striped open-back lounge set",
+      "status": "owner_supplied_showcase_test_candidate",
+      "file_id": "file_00000000ef3882a7bb9265b04a36416e",
+      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "affiliate_evidence": {
+        "observed_date": "2026-12-13",
+        "source": "owner screenshots",
+        "seller": "Lumina Accent",
+        "displayed_earn_usd": 3.6,
+        "displayed_price_usd": 35.99,
+        "displayed_stock": "7K",
+        "displayed_product_score": "low",
+        "exact_product_id": null,
+        "variant_eligibility": "unverified"
+      },
+      "saved_reference_migration": {
+        "status": "pending",
+        "source_inspected": true
+      },
+      "alternate_image_file_id": "file_000000004ce082a7bf8aec964028ae81",
+      "alternate_image_match": "provisional front/back match; confirm exact listing"
     }
   ],
   "saved_reference_migration": {
