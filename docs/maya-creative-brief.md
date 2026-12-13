@@ -6,7 +6,7 @@ For every new Run Maya still, specify the setting, a two- or three-color palette
 
 Use fashion settings the buyer can picture wearing the item in. Add sparkle and contrast through the environment: smoked mirrors, brass, chrome, colored tile, velvet, small glass highlights or reflected colored light. Keep true-color light on the product and keep props outside the silhouette. The garment should read immediately at phone size. Keep it faceless, portrait and believable as iPhone footage.
 
-Examples: charcoal Aria denim in a teal-and-brass vintage fitting room; red sweats at a cherry-red and chrome diner booth with pale aqua accents; mustard fleece-lined shoes against deep evergreen tile and warm brass; burgundy floral velvet against plum velvet, amber lights and an antique gold mirror. These are creative directions for testing; performance is unmeasured.
+Examples: charcoal Aria denim in a teal-and-brass vintage fitting room; red sweats in a cream-and-chrome diner with cherry-red accents such as vinyl piping or a red tabletop jukebox, using cream behind the garment for contrast; mustard fleece-lined shoes against deep evergreen tile and warm brass; burgundy floral velvet against plum velvet, amber lights and an antique gold mirror. These are creative directions for testing; performance is unmeasured.
 
 Retire the Black Dotted Wide Leg Jeans from all future Maya selection. Historical batch entries are archival.
 
