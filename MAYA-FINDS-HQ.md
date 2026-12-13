@@ -8,6 +8,8 @@ Owner-approved desktop Studio attempt `7718610346822389005` for the burgundy pol
 
 Owner-operated desktop attempt `7718613247489871117` (Tanming contrast-stitch, intended December 13 at 5:30 p.m. Las Vegas) also settled as Failed to publish. Preserve the failed record and existing reservations. Desktop testing is closed. A distinct iPhone test is preparation only pending individual approval.
 
+The owner-operated iPhone test produced native Scheduled receipt `7718617142375091486` for December 13 at 11:30 a.m. Las Vegas. The preferred temporary route is [owner-operated iPhone scheduling](workflow-automation.md#december-12-scheduling-test-outcome-and-iphone-option) under exact-item owner authorization. Keep desktop submissions paused and review each final mobile screen separately. Preserve approved creative and reservations. Verify publication and the Shop anchor separately after the slot.
+
 ## December 11 — Permanent Run Maya batch size
 
 Each new Run Maya batch delivers five approved 9:16 images and five matching eight-second Gemini prompts, one per approved image. The existing product-reference and quality checks apply to every slot.
