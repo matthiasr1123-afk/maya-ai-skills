@@ -10,7 +10,7 @@
     "Approved folder is not proof of exact seller fidelity; visually compare product.",
     "Do not generate from Needs Verification without approval.",
     "Never substitute similar products; log failures honestly.",
-    "December 13 owner-supplied Showcase candidates enter new-product testing rotation; retain existing allocation and proven-seller controls. Prioritize Sanuuchic, CHOUYATOU, Wake Seasons and MIXIFashion for verification; displayed earnings are not settled commissions. Do not generate or publish from an unverified exact offer or unavailable actual reference asset."
+    "December 13 Showcase candidate order applies to the challenger slot starting December 14 Las Vegas. Only a current account-specific eligible offer, confirmed exact variant and loaded saved reference clear a candidate. Historical displayed earnings and a public listing match do not establish current commission or eligibility."
   ],
   "entries": [
     {
@@ -426,7 +426,7 @@
       "name": "Brown fine-striped lounge set",
       "status": "owner_supplied_showcase_test_candidate",
       "file_id": "file_00000000278c82a799109a4474e61429",
-      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "generation_ready": "requires_current_creator_offer_and_exact_variant_verification",
       "affiliate_evidence": {
         "observed_date": "2026-12-13",
         "source": "owner screenshots",
@@ -435,12 +435,51 @@
         "displayed_price_usd": 23.71,
         "displayed_stock": "602",
         "displayed_product_score": "high",
-        "exact_product_id": null,
+        "exact_product_id": "1732603722929508501",
         "variant_eligibility": "unverified"
       },
       "saved_reference_migration": {
-        "status": "pending",
-        "source_inspected": true
+        "status": "registered_file_verified",
+        "source_inspected": true,
+        "saved_name": "Maya-Reference-Sanuuchic-Brown-Fine-Stripe-Lounge-Set.png",
+        "saved_asset_id": "file_000000007e0882a7a92fcb33591fb38d",
+        "reference_assets": [
+          {
+            "name": "Maya-Reference-Sanuuchic-Brown-Fine-Stripe-Lounge-Set.png",
+            "file_id": "file_000000007e0882a7a92fcb33591fb38d",
+            "sha256": "877f15e91133290f2768c5bdd11867a10e0ac7829cd1d17fd749f23a97bc179b",
+            "dimensions_px": [
+              709,
+              946
+            ],
+            "source_file_id": "file_00000000278c82a799109a4474e61429",
+            "role": "primary"
+          }
+        ],
+        "generator_binding": "unverified"
+      },
+      "showcase_onboarding": {
+        "priority": 1,
+        "visual_variant": "Coffee-brown fine stripes, loose crew-neck top and matching wide-leg pants.",
+        "creator_eligibility": "unverified",
+        "creator_commission_rate": null,
+        "current_creator_price_usd": null,
+        "account_observed_at": null,
+        "creator_evidence_required": "Exact listing ID, selected variant availability, current creator offer and commission for @maya._.finds."
+      },
+      "public_listing": {
+        "product_id": "1732603722929508501",
+        "url": "https://shop.tiktok.com/us/pdp/2-piece-set-striped-long-sleeve-top-wide-leg-pants-casual/1732603722929508501",
+        "matched_on": "2026-12-13",
+        "color_matched_to_reference": "Coffee brown",
+        "sizes_displayed": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
+        "match_evidence": "Sanuuchic storefront title and original list price match the Showcase card. The selected Coffee brown gallery photo matches the source."
       }
     },
     {
@@ -448,7 +487,7 @@
       "name": "Baillin leopard graphic sweatpants",
       "status": "owner_supplied_showcase_test_candidate",
       "file_id": "file_00000000760482a78a0295fd6cdd7eb0",
-      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "generation_ready": "requires_exact_listing_and_current_creator_offer_verification",
       "affiliate_evidence": {
         "observed_date": "2026-12-13",
         "source": "owner screenshots",
@@ -461,8 +500,38 @@
         "variant_eligibility": "unverified"
       },
       "saved_reference_migration": {
-        "status": "pending",
-        "source_inspected": true
+        "status": "registered_file_verified",
+        "source_inspected": true,
+        "saved_name": "Maya-Reference-Baillin-Dress-Leopard-Graphic-Sweatpants.png",
+        "saved_asset_id": "file_00000000f81081fda782ffa0a0321587",
+        "reference_assets": [
+          {
+            "name": "Maya-Reference-Baillin-Dress-Leopard-Graphic-Sweatpants.png",
+            "file_id": "file_00000000f81081fda782ffa0a0321587",
+            "sha256": "1b8b7ae9906f846c57b2f8d851694848cd5ab9c5c7d915130a96f46d91f5d1bb",
+            "dimensions_px": [
+              709,
+              919
+            ],
+            "source_file_id": "file_00000000760482a78a0295fd6cdd7eb0",
+            "role": "primary"
+          }
+        ],
+        "generator_binding": "unverified"
+      },
+      "showcase_onboarding": {
+        "priority": null,
+        "visual_variant": "Light gray wide-leg sweatpants with a large big-cat illustration on one leg.",
+        "creator_eligibility": "unverified",
+        "creator_commission_rate": null,
+        "current_creator_price_usd": null,
+        "account_observed_at": null,
+        "creator_evidence_required": "Exact listing ID, selected variant availability, current creator offer and commission for @maya._.finds.",
+        "listing_gap": "Confirm the exact Baillin Dress offer for the big-cat graphic. Public results include unrelated allover leopard patterns.",
+        "historical_earn_per_sale_usd_range": [
+          1.27,
+          2.69
+        ]
       }
     },
     {
@@ -470,7 +539,7 @@
       "name": "Brown and cream striped palazzo pants",
       "status": "owner_supplied_showcase_test_candidate",
       "file_id": "file_00000000dd9082a7848379f4ca59c625",
-      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "generation_ready": "requires_exact_listing_and_current_creator_offer_verification",
       "affiliate_evidence": {
         "observed_date": "2026-12-13",
         "source": "owner screenshots",
@@ -483,8 +552,34 @@
         "variant_eligibility": "unverified"
       },
       "saved_reference_migration": {
-        "status": "pending",
-        "source_inspected": true
+        "status": "registered_file_verified",
+        "source_inspected": true,
+        "saved_name": "Maya-Reference-MIXIFashion-Brown-Cream-Striped-Palazzo-Pants.png",
+        "saved_asset_id": "file_00000000482c82a79d8766a9b55ebacf",
+        "reference_assets": [
+          {
+            "name": "Maya-Reference-MIXIFashion-Brown-Cream-Striped-Palazzo-Pants.png",
+            "file_id": "file_00000000482c82a79d8766a9b55ebacf",
+            "sha256": "32bc4ebdcc1844e5f17fdbd7fcaab36a3f32ec7d95a89fcd7f8d5923961ae13c",
+            "dimensions_px": [
+              709,
+              946
+            ],
+            "source_file_id": "file_00000000dd9082a7848379f4ca59c625",
+            "role": "primary"
+          }
+        ],
+        "generator_binding": "unverified"
+      },
+      "showcase_onboarding": {
+        "priority": 4,
+        "visual_variant": "Brown-and-cream vertical stripes, front button, side pockets, elastic back waist and wide legs. Seller photo prints regular length and S–XL/XXL sizing guidance.",
+        "creator_eligibility": "unverified",
+        "creator_commission_rate": null,
+        "current_creator_price_usd": null,
+        "account_observed_at": null,
+        "creator_evidence_required": "Exact listing ID, selected variant availability, current creator offer and commission for @maya._.finds.",
+        "listing_gap": "Confirm the exact MIXIFashion offer in the creator Showcase. The public seller has similar striped pants."
       }
     },
     {
@@ -492,7 +587,7 @@
       "name": "Woodland camo T-shirt and shorts set",
       "status": "owner_supplied_showcase_test_candidate",
       "file_id": "file_000000003b7882a7b2635c079f74fd06",
-      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "generation_ready": "requires_current_creator_offer_and_exact_variant_verification",
       "affiliate_evidence": {
         "observed_date": "2026-12-13",
         "source": "owner screenshots",
@@ -501,12 +596,50 @@
         "displayed_price_usd": 12.43,
         "displayed_stock": "118.2K",
         "displayed_product_score": "medium",
-        "exact_product_id": null,
+        "exact_product_id": "1732299461191438526",
         "variant_eligibility": "unverified"
       },
       "saved_reference_migration": {
-        "status": "pending",
-        "source_inspected": true
+        "status": "registered_file_verified",
+        "source_inspected": true,
+        "saved_name": "Maya-Reference-Wake-Seasons-Woodland-Camo-Tee-and-Shorts.png",
+        "saved_asset_id": "file_0000000020f882a7ae83c9daac81b4df",
+        "reference_assets": [
+          {
+            "name": "Maya-Reference-Wake-Seasons-Woodland-Camo-Tee-and-Shorts.png",
+            "file_id": "file_0000000020f882a7ae83c9daac81b4df",
+            "sha256": "bf842e180e19aaac709b540ea340d04c1a9be41731b119977b18b181fd0526db",
+            "dimensions_px": [
+              709,
+              945
+            ],
+            "source_file_id": "file_000000003b7882a7b2635c079f74fd06",
+            "role": "primary"
+          }
+        ],
+        "generator_binding": "unverified"
+      },
+      "showcase_onboarding": {
+        "priority": 3,
+        "visual_variant": "Dark woodland branch print, loose short-sleeve tee and elastic shorts with a centered light waistband label.",
+        "creator_eligibility": "unverified",
+        "creator_commission_rate": null,
+        "current_creator_price_usd": null,
+        "account_observed_at": null,
+        "creator_evidence_required": "Exact listing ID, selected variant availability, current creator offer and commission for @maya._.finds."
+      },
+      "public_listing": {
+        "product_id": "1732299461191438526",
+        "url": "https://shop.tiktok.com/us/pdp/womens-camo-print-loose-short-sleeve-t-shirt-shorts-set/1732299461191438526",
+        "matched_on": "2026-12-13",
+        "color_matched_to_reference": "Multicolor",
+        "sizes_displayed": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
+        "match_evidence": "Wake Seasons matches the Showcase title and seller. The selected Multicolor gallery photo is identical to the source. The public buyer page displayed $29.73 for the selected XL."
       }
     },
     {
@@ -514,7 +647,7 @@
       "name": "Heather gray sweatshirt and maxi skirt set",
       "status": "owner_supplied_showcase_test_candidate",
       "file_id": "file_000000006a5882a7be5fea7c96fc7865",
-      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "generation_ready": "requires_current_creator_offer_and_exact_variant_verification",
       "affiliate_evidence": {
         "observed_date": "2026-12-13",
         "source": "owner screenshots",
@@ -523,12 +656,50 @@
         "displayed_price_usd": 17.14,
         "displayed_stock": "116",
         "displayed_product_score": "medium",
-        "exact_product_id": null,
+        "exact_product_id": "1732825726741353055",
         "variant_eligibility": "unverified"
       },
       "saved_reference_migration": {
-        "status": "pending",
-        "source_inspected": true
+        "status": "registered_file_verified",
+        "source_inspected": true,
+        "saved_name": "Maya-Reference-Vanshee-Show-Heather-Gray-Maxi-Skirt-Set.png",
+        "saved_asset_id": "file_00000000c87081fdb484047858812ef3",
+        "reference_assets": [
+          {
+            "name": "Maya-Reference-Vanshee-Show-Heather-Gray-Maxi-Skirt-Set.png",
+            "file_id": "file_00000000c87081fdb484047858812ef3",
+            "sha256": "711aa49fa1d0f55e3e6dba2a070831f654000cec624a9881558bd01fa55139c0",
+            "dimensions_px": [
+              709,
+              946
+            ],
+            "source_file_id": "file_000000006a5882a7be5fea7c96fc7865",
+            "role": "primary"
+          }
+        ],
+        "generator_binding": "unverified"
+      },
+      "showcase_onboarding": {
+        "priority": null,
+        "visual_variant": "Silver/heather-gray crew-neck drop-shoulder sweatshirt and fitted mermaid maxi skirt.",
+        "creator_eligibility": "unverified",
+        "creator_commission_rate": null,
+        "current_creator_price_usd": null,
+        "account_observed_at": null,
+        "creator_evidence_required": "Exact listing ID, selected variant availability, current creator offer and commission for @maya._.finds."
+      },
+      "public_listing": {
+        "product_id": "1732825726741353055",
+        "url": "https://shop.tiktok.com/us/pdp/women-korean-crew-neck-top-skirt-set-slimming-stretch-fit-drop-shoulder-style-3-color-options/1732825726741353055",
+        "matched_on": "2026-12-13",
+        "color_matched_to_reference": "Silver",
+        "sizes_displayed": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
+        "match_evidence": "The exact Vanshee Show title and selected Silver gallery photo match the source. The public buyer page displayed $36.99 for the selected XL."
       }
     },
     {
@@ -536,7 +707,7 @@
       "name": "Rainbow striped knit cardigan set",
       "status": "owner_supplied_showcase_test_candidate",
       "file_id": "file_00000000243c82a7a89eada0b3fad88a",
-      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "generation_ready": "requires_current_creator_offer_and_exact_variant_verification",
       "affiliate_evidence": {
         "observed_date": "2026-12-13",
         "source": "owner screenshots",
@@ -545,12 +716,52 @@
         "displayed_price_usd": 46.95,
         "displayed_stock": "216",
         "displayed_product_score": "high",
-        "exact_product_id": null,
+        "exact_product_id": "1732849091297841545",
         "variant_eligibility": "unverified"
       },
       "saved_reference_migration": {
-        "status": "pending",
-        "source_inspected": true
+        "status": "registered_file_verified",
+        "source_inspected": true,
+        "saved_name": "Maya-Reference-CHOUYATOU-Rainbow-Knit-Cardigan-Set.png",
+        "saved_asset_id": "file_00000000c8fc81fd928a2126980eb00a",
+        "reference_assets": [
+          {
+            "name": "Maya-Reference-CHOUYATOU-Rainbow-Knit-Cardigan-Set.png",
+            "file_id": "file_00000000c8fc81fd928a2126980eb00a",
+            "sha256": "a64ff1de9e143cea80245ec122c1dc97d71be977f1995260c4ceca45a24ae80b",
+            "dimensions_px": [
+              709,
+              944
+            ],
+            "source_file_id": "file_00000000243c82a7a89eada0b3fad88a",
+            "role": "primary"
+          }
+        ],
+        "generator_binding": "unverified"
+      },
+      "showcase_onboarding": {
+        "priority": 2,
+        "visual_variant": "Rainbow gradient stripes, button-front knit cardigan and matching wide-leg knit pants.",
+        "creator_eligibility": "unverified",
+        "creator_commission_rate": null,
+        "current_creator_price_usd": null,
+        "account_observed_at": null,
+        "creator_evidence_required": "Exact listing ID, selected variant availability, current creator offer and commission for @maya._.finds."
+      },
+      "public_listing": {
+        "product_id": "1732849091297841545",
+        "url": "https://shop.tiktok.com/us/pdp/chouyatou-womens-rainbow-striped-knit-2-piece-outfit-soft-warm/1732849091297841545",
+        "matched_on": "2026-12-13",
+        "color_matched_to_reference": "Rainbow",
+        "sizes_displayed": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "match_evidence": "The CHOUYATOU seller gallery contains the identical third photo. The public buyer page displayed $132.59, separate from the historical Showcase price."
       }
     },
     {
@@ -558,7 +769,7 @@
       "name": "Turquoise wide-leg drawstring pants",
       "status": "owner_supplied_showcase_test_candidate",
       "file_id": "file_0000000088bc82a7a092c9fc6389f958",
-      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "generation_ready": "requires_exact_listing_and_current_creator_offer_verification",
       "affiliate_evidence": {
         "observed_date": "2026-12-13",
         "source": "owner screenshots",
@@ -571,8 +782,34 @@
         "variant_eligibility": "unverified"
       },
       "saved_reference_migration": {
-        "status": "pending",
-        "source_inspected": true
+        "status": "registered_file_verified",
+        "source_inspected": true,
+        "saved_name": "Maya-Reference-Turquoise-Wide-Leg-Drawstring-Pants.png",
+        "saved_asset_id": "file_0000000045d082a7a8379ba21037b159",
+        "reference_assets": [
+          {
+            "name": "Maya-Reference-Turquoise-Wide-Leg-Drawstring-Pants.png",
+            "file_id": "file_0000000045d082a7a8379ba21037b159",
+            "sha256": "a94414bbb32d7eb077b6ec88ecffa9e429adbef143999f4c91ee852306426f34",
+            "dimensions_px": [
+              1179,
+              2025
+            ],
+            "source_file_id": "file_0000000088bc82a7a092c9fc6389f958",
+            "role": "primary"
+          }
+        ],
+        "generator_binding": "unverified"
+      },
+      "showcase_onboarding": {
+        "priority": null,
+        "visual_variant": "Turquoise wide legs and a contrasting off-white waist drawstring. Seller and listing unconfirmed.",
+        "creator_eligibility": "unverified",
+        "creator_commission_rate": null,
+        "current_creator_price_usd": null,
+        "account_observed_at": null,
+        "creator_evidence_required": "Exact listing ID, selected variant availability, current creator offer and commission for @maya._.finds.",
+        "listing_gap": "Identify the seller and exact listing from the source photo. No creator offer or economics were recovered."
       }
     },
     {
@@ -580,7 +817,7 @@
       "name": "Chocolate striped open-back lounge set",
       "status": "owner_supplied_showcase_test_candidate",
       "file_id": "file_00000000ef3882a7bb9265b04a36416e",
-      "generation_ready": "requires_actual_reference_asset_and_exact_offer_verification",
+      "generation_ready": "requires_exact_listing_and_current_creator_offer_verification",
       "affiliate_evidence": {
         "observed_date": "2026-12-13",
         "source": "owner screenshots",
@@ -593,11 +830,48 @@
         "variant_eligibility": "unverified"
       },
       "saved_reference_migration": {
-        "status": "pending",
-        "source_inspected": true
+        "status": "registered_file_verified",
+        "source_inspected": true,
+        "saved_name": "Maya-Reference-Lumina-Accent-Chocolate-Stripe-Open-Back.png",
+        "saved_asset_id": "file_00000000bc3c82a790265784207b4b97",
+        "reference_assets": [
+          {
+            "name": "Maya-Reference-Lumina-Accent-Chocolate-Stripe-Open-Back.png",
+            "file_id": "file_00000000bc3c82a790265784207b4b97",
+            "sha256": "c41a82e88e3ced039792506c8bbcd483f3b4a2f9586ca5962040c005301c22fa",
+            "dimensions_px": [
+              709,
+              709
+            ],
+            "source_file_id": "file_00000000ef3882a7bb9265b04a36416e",
+            "role": "primary"
+          },
+          {
+            "name": "Maya-Reference-Lumina-Accent-Chocolate-Stripe-Front.png",
+            "file_id": "file_00000000b39482a7a6bd6ef3cddba2b9",
+            "sha256": "e1f35ffdc3bfdd30eaf476955215bcf0a004c01d6096684be1a1a8b4b8c392cf",
+            "dimensions_px": [
+              709,
+              1020
+            ],
+            "source_file_id": "file_000000004ce082a7bf8aec964028ae81",
+            "role": "provisional_front"
+          }
+        ],
+        "generator_binding": "unverified"
       },
       "alternate_image_file_id": "file_000000004ce082a7bf8aec964028ae81",
-      "alternate_image_match": "provisional front/back match; confirm exact listing"
+      "alternate_image_match": "provisional front/back match; confirm exact listing",
+      "showcase_onboarding": {
+        "priority": null,
+        "visual_variant": "Chocolate horizontal stripes, crossover open back and wide-leg pants. The front image remains a provisional same-listing match.",
+        "creator_eligibility": "unverified",
+        "creator_commission_rate": null,
+        "current_creator_price_usd": null,
+        "account_observed_at": null,
+        "creator_evidence_required": "Exact listing ID, selected variant availability, current creator offer and commission for @maya._.finds.",
+        "listing_gap": "Confirm the exact Lumina Accent offer and both garment angles in the creator Showcase."
+      }
     }
   ],
   "saved_reference_migration": {
@@ -648,5 +922,27 @@
       "Maya — Mustard Triple Stripe Baggy Track Pants",
       "Maya — Tanming Beige Contrast Stitch Pants"
     ]
+  },
+  "showcase_rotation_2026_12_13": {
+    "starts_on": "2026-12-14",
+    "timezone": "America/Los_Angeles",
+    "scheduled_slots_local": [
+      "08:00",
+      "14:00"
+    ],
+    "challenger_limit_per_batch": 1,
+    "priority_names": [
+      "Brown fine-striped lounge set",
+      "Rainbow striped knit cardigan set",
+      "Woodland camo T-shirt and shorts set",
+      "Brown and cream striped palazzo pants"
+    ],
+    "other_candidates": [
+      "Baillin leopard graphic sweatpants",
+      "Heather gray sweatshirt and maxi skirt set",
+      "Chocolate striped open-back lounge set",
+      "Turquoise wide-leg drawstring pants"
+    ],
+    "gate": "Confirm the exact offer and variant in Maya Creator Showcase, then load the actual verified file before selecting a challenger. Keep the existing lead seller and commercial retests. Deduplicate across scheduled and manual batches."
   }
 }

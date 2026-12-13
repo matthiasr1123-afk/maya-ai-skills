@@ -13,6 +13,14 @@ Apply this section before every manual or scheduled Run Maya, Gemini prompt, and
 
 Return a brief execution record with actual assets, rationale, verified outputs and any holds. A plain Run Maya covers stills and prompts. Existing approvals and the chosen execution branch govern rendering, editing and publishing.
 
+## December 13 Showcase rotation — starts December 14
+
+The existing 8 a.m. and 2 p.m. Las Vegas Run Maya branches read the [product reference manifest](product-reference-manifest.json). Use its December 13 Showcase rotation beginning December 14. Keep two distinct treatments of the strongest currently eligible seller and two evidence-backed retests. Dark fitted leopard remains the sales control while current exact-offer attribution supports it. The last slot can test one verified challenger.
+
+Check Sanuuchic brown fine-striped lounge set, CHOUYATOU rainbow cardigan set, Wake Seasons woodland camo set and MIXIFashion brown-and-cream striped palazzo pants in that order. Consider the other four December 13 candidates when current offer evidence supports them. For each candidate, match the exact product ID and selected variant to Maya's current creator offer, verify availability and attachability, then load the actual registered seller-reference image. A public buyer page or the December 13 Showcase price and earnings snapshot cannot clear that gate. If none clears, reuse an eligible proven product or commercial retest with a distinct treatment. If there is no eligible reference, hold the slot.
+
+Read both daily batch checkpoints and any manual run before choosing a challenger. Use a different test candidate across the two slots when qualifying options exist. A repeat needs a different controlled treatment and a documented reason. Keep each batch to the existing five slots and record the exact reference and offer for each output. Reference files were saved and read back. Their attachment in unattended image generation still requires per-run verification.
+
 ## December 13 production decision — next Run Maya
 
 Apply this five-slot plan to the next offline Run Maya production batch. Select by exact Shop-attributed outcomes and approved seller references. Source figures are maintained in the private commerce record. Keep the trained manual edit style and existing publishing hold.

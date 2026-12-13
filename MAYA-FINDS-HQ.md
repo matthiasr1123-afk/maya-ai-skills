@@ -14,6 +14,10 @@ The owner-operated iPhone test produced native Scheduled receipt `77186171423750
 
 Use the [next Run Maya production choices](docs/maya-creative-brief.md#december-13-production-decision--next-run-maya) and the [same-age posting comparison](docs/maya-december-posting-plan.md#december-13-review--next-authorized-posting-comparison). Dark fitted leopard is the sales control. Cider plaid and burgundy polka dot get separate retests, with one views-led challenger. Prefer later native evidence when a connector is behind and use exact Shop attribution before ranking by reach. Keep today's bookings, all existing incident controls and owner-operated iPhone approvals.
 
+## December 13 — Showcase intake
+
+The [reference manifest](docs/product-reference-manifest.json) records eight candidates and nine verified reference files, including a provisional alternate front view for Lumina Accent. Exact public listings match Sanuuchic, CHOUYATOU, Wake Seasons and Vanshee Show. The other four still need exact listing IDs. Account-specific affiliate offers and live variant eligibility remain pending. The [Run Maya rotation](docs/maya-creative-brief.md#december-13-showcase-rotation--starts-december-14) gives the four priority products first consideration for the existing challenger slot after verification, alongside the established sellers and commercial retests.
+
 ## December 11 — Permanent Run Maya batch size
 
 Each new Run Maya batch delivers up to five approved 9:16 images and their matching eight-second Gemini prompts, one per approved image. Apply the [standing allocation and evidence checks](docs/maya-creative-brief.md#standing-run-maya-growth-rules) to every slot. Report any held slots with the exact reason.
