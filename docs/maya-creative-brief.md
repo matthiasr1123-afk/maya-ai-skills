@@ -1,5 +1,15 @@
 > **Publishing suspended · December 11, 2026, Las Vegas.** Apply the [active hold and audit](../workflow-automation.md#maya-publishing-hold) before any TikTok action. Keep offline work and authorized reporting running. Use Studio lists, analytics, private Shop reports and connected Metricool. Treat video links as identifiers, avoid public playback and refresh loops, and preserve every draft, schedule and reservation. No automated publishing, staging, retries or recovery tests pending explicit release. This takes precedence over older guidance below.
 
+## December 12 creative direction — richer, product-matched backgrounds
+
+For every new Run Maya still, specify the setting, a two- or three-color palette, and one or two visible styling accents before generating. Vary the location, light and palette across the five slots. Plain walls, generic beige hallways and repeated neutral floors fail review. Keep the real seller reference as the source for product color, construction and fit.
+
+Use fashion settings the buyer can picture wearing the item in. Add sparkle and contrast through the environment: smoked mirrors, brass, chrome, colored tile, velvet, small glass highlights or reflected colored light. Keep true-color light on the product and keep props outside the silhouette. The garment should read immediately at phone size. Keep it faceless, portrait and believable as iPhone footage.
+
+Examples: charcoal Aria denim in a teal-and-brass vintage fitting room; red sweats at a cherry-red and chrome diner booth with pale aqua accents; mustard fleece-lined shoes against deep evergreen tile and warm brass; burgundy floral velvet against plum velvet, amber lights and an antique gold mirror. These are creative directions for testing; performance is unmeasured.
+
+Retire the Black Dotted Wide Leg Jeans from all future Maya selection. Historical batch entries are archival.
+
 ## December 12 analytics refresh — maya-2026-12-12-0700
 
 Metricool exact @maya._.finds video URLs, brand 7649128, observed 2026-12-12T14:59:02.810Z. Independent recent Dec 6–12 query returned 43 distinct IDs; wide Nov 1–Dec 12 returned 224, including both leaders. No continuation or overlapping-row differences returned. [Historical snapshot](../maya-performance-snapshot.json) preserves 391 video records, 12 new IDs and 224 dated observations (snapshot commit d1809509293561e5474ad6afa422e6f30c6f8986; exact readback passed). No lower view counts relative to the stored latest observations in the returned set; this does not establish whether platform corrections occurred.
