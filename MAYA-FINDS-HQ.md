@@ -10,6 +10,10 @@ Owner-operated desktop attempt `7718613247489871117` (Tanming contrast-stitch, i
 
 The owner-operated iPhone test produced native Scheduled receipt `7718617142375091486` for December 13 at 11:30 a.m. Las Vegas. The preferred temporary route is [owner-operated iPhone scheduling](workflow-automation.md#december-12-scheduling-test-outcome-and-iphone-option) under exact-item owner authorization. Keep desktop submissions paused and review each final mobile screen separately. Preserve approved creative and reservations. Verify publication and the Shop anchor separately after the slot.
 
+## December 13 — Operating decision
+
+Use the [next Run Maya production choices](docs/maya-creative-brief.md#december-13-production-decision--next-run-maya) and the [same-age posting comparison](docs/maya-december-posting-plan.md#december-13-review--next-authorized-posting-comparison). Dark fitted leopard is the sales control. Cider plaid and burgundy polka dot get separate retests, with one views-led challenger. Prefer later native evidence when a connector is behind and use exact Shop attribution before ranking by reach. Keep today's bookings, all existing incident controls and owner-operated iPhone approvals.
+
 ## December 11 — Permanent Run Maya batch size
 
 Each new Run Maya batch delivers five approved 9:16 images and five matching eight-second Gemini prompts, one per approved image. The existing product-reference and quality checks apply to every slot.
