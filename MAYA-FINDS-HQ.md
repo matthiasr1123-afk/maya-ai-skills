@@ -1,6 +1,6 @@
 > **Publishing suspended · December 11, 2026, Las Vegas.** Apply the [active hold and audit](workflow-automation.md#maya-publishing-hold) before any TikTok action. Keep offline work and authorized reporting running. Use Studio lists, analytics, private Shop reports and connected Metricool. Treat video links as identifiers, avoid public playback and refresh loops, and preserve every draft, schedule and reservation. No automated publishing, staging, retries or recovery tests pending explicit release. This takes precedence over older guidance below.
 
-> **Active Maya handoff:** Read [the current production section](docs/maya-creative-brief.md#current-production-handoff--december-8-2026-las-vegas) from main before product selection, Gemini prompts or manual editing. Use verified commerce first and label provisional views-based decisions. Older product priorities and source instructions are historical when they conflict. Metricool is restored; use timestamped Metrics and independent native TikTok evidence as documented in the handoff.
+> **Active Maya handoff:** Before any Run Maya, Gemini prompt, manual edit or posting brief, follow the [standing Run Maya growth rules](docs/maya-creative-brief.md#standing-run-maya-growth-rules), the latest dated production decision and the [standing posting and measurement rules](docs/maya-december-posting-plan.md#standing-posting-and-measurement-rules). Use one current evidence set across analytics, production and posting. The incident hold and exact owner approvals govern publishing.
 
 ## December 12 — Publishing incident update
 
@@ -16,7 +16,7 @@ Use the [next Run Maya production choices](docs/maya-creative-brief.md#december-
 
 ## December 11 — Permanent Run Maya batch size
 
-Each new Run Maya batch delivers five approved 9:16 images and five matching eight-second Gemini prompts, one per approved image. The existing product-reference and quality checks apply to every slot.
+Each new Run Maya batch delivers up to five approved 9:16 images and their matching eight-second Gemini prompts, one per approved image. Apply the [standing allocation and evidence checks](docs/maya-creative-brief.md#standing-run-maya-growth-rules) to every slot. Report any held slots with the exact reason.
 
 ## December 11 commerce source check
 
