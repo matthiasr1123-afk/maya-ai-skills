@@ -14,7 +14,9 @@ Creative brief blob `3fa6e513a9b55bb3ee3c1a8c7ca4428811782761`, read December 12
 Make one full-bleed 9:16 portrait, eight-second silent clip from this exact still. Match the first frame, keep the face outside the crop, and use natural iPhone exposure and daylight. Start within the first second with a small weight transfer onto the back foot. Ease that heel up and down, make a subtle hip pivot while both rear pockets stay readable, then shift back with a small ankle adjustment near the end. Keep the fixed rear three-quarter waist-to-shoes crop and both hems visible. Lock the charcoal wash, contrast stitching, back-pocket embroidery and original bootcut flare. Natural fabric physics and consistent anatomy. No camera-only movement, cuts, zooms, captions, watermark, or music.
 ```
 
-## 2. Black dotted wide-leg jeans
+## 2. Black dotted wide-leg jeans (retired)
+
+Retired December 12. Exclude this still, prompt and product from all future runs.
 
 - Reference: Black Dotted Wide Leg Jeans - Car Seat.jpeg (`libfile_44bc13484a60819184bfe527e7be0957`)
 - Output: `exec-6d032fb3-1daa-473f-b406-d7b1f197929b.png`, SHA-256 `28c143350b4e966bddab2a16ee3054f727dc94ebf27eca33904fc69b45da633f`
