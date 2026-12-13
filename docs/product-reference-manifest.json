@@ -3,6 +3,7 @@
   "source": "ChatGPT File Library",
   "root": "/Maya + Cozy Product Reference Library",
   "rules": [
+    "Retired December 12, 2026: Black Dotted Wide Leg Jeans. Exclude the product and all copies of its reference and generated stills from future Maya runs.",
     "Maya exclusion (2026-12-05): AE Luxe Plush Grinch Long Sleeve + Short PJ Set (TikTok Shop product ID 1732729780962431221) is ineligible for affiliate promotion. Exclude it from product selection, reference imports, generation, and the Showcase shortlist. The Dec 5 Grinch creative is retired.",
     "Resolve current saved image-generation reference names and assets each Run Maya; use the original Library for archival inspection or migration.",
     "Pass the actual saved image-generation reference asset into the native generator; descriptions alone are not valid. If unavailable use an actual attachment or hold the slot. Inspect source and output for fidelity.",
@@ -77,23 +78,6 @@
         "status": "saved_verified",
         "saved_name": "Maya — Red Wide Leg Sweatpants",
         "saved_asset_id": "file_0000000067b48212871d00cb3d5692f2"
-      }
-    },
-    {
-      "account": "Maya",
-      "status": "approved_folder",
-      "name": "Black Dotted Wide Leg Jeans - Car Seat.jpeg",
-      "library_path": "/Maya + Cozy Product Reference Library/Maya/Approved/Black Dotted Wide Leg Jeans - Car Seat.jpeg",
-      "file_id": "file_000000002f1081fd85bfe81ef19cfd13",
-      "visual_fidelity": "not_yet_verified",
-      "generation_ready": "requires_visual_inspection",
-      "saved_reference_migration": {
-        "source_inspected": true,
-        "exact_original_saved": true,
-        "proposed_name": "Maya — Black Dotted Wide Leg Jeans",
-        "status": "saved_verified",
-        "saved_name": "Maya — Black Dotted Wide Leg Jeans",
-        "saved_asset_id": "file_0000000007408212b5097c082fdd8367"
       }
     },
     {
@@ -456,7 +440,6 @@
       "Maya — Vans Fleece Lined Shoes",
       "Maya — Burgundy Polka Dot Two Piece",
       "Maya — Burgundy Floral Velvet Mermaid Skirt",
-      "Maya — Black Dotted Wide Leg Jeans",
       "Maya — Cozy Season Leopard Hooded Set",
       "Maya — Light Blue Ruffle Mini Dress",
       "Maya — Noely Palazzo Pants",
