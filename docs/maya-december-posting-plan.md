@@ -1,5 +1,13 @@
 # Maya Finds December posting plan
 
+## Standing posting and measurement rules
+
+Read the [standing Run Maya growth rules](maya-creative-brief.md#standing-run-maya-growth-rules) and current dated decision before proposing slots. Keep confirmed bookings and reservations intact. For the next separately authorized cadence comparison use 10 a.m., 1 p.m., 4 p.m. and 7 p.m. Las Vegas as the four-slot core baseline. A prepared brief does not approve a submission. Follow the incident hold and individually authorized owner-operated iPhone route. Rotate adjacent products or treatments and use exact offers, verified eligible variants, cleared commercial music and required disclosures. Preserve the exact approved footage and caption.
+
+For each post record the native ID and actual Las Vegas publication time, approved Drive ID and checksum, exact offer, angle, opening, and slot. Verify a native scheduling receipt, then verify actual publication and the Shop anchor separately. Exclude every handed-off identity and duplicated source from subsequent picks. Archive only the exact scheduled export after native acceptance. Preserve originals and private drafts.
+
+Compare views after 24 and 72 hours, and eligible Shop orders, GMV, estimated and settled commissions and refunds separately. Keep source windows, click denominators and freshness visible. Do not infer values from missing rows, compare young posts to lifetime figures, or infer a cadence or enforcement effect from those counts. Compare at least three comparable full days per cadence with similar offer mix and stock. Raise cadence only if median daily commission and orders both improve and 24-hour median core-slot views hold within 20% of baseline. Review the preceding results before proposing new times or volume. With sparse or delayed evidence, continue the current comparison.
+
 ## December 13 review — next authorized posting comparison
 
 The recent views cohort does not establish that seven beats four. Keep the current booked schedule. Use four core slots as the proposed baseline for future owner-approved days (10 a.m., 1 p.m., 4 p.m., 7 p.m. Las Vegas). Owner-operated iPhone scheduling is the preferred authorized route during the incident. The publishing HOLD, exact individual final-screen checks, and no-desktop rule remain in force.
