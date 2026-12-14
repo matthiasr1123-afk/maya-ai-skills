@@ -1,9 +1,15 @@
 # TikTok Shop Mobile Scheduler
 
-**Schedule Maya posts** starts preflight for one explicitly authorized batch on Maya Finds. Each clip is prepared through the existing Make and Zernio TikTok mobile Inbox and completed in the native iPhone editor. The owner taps **Schedule** for every clip.
+Use **Schedule Maya posts** for an authorized run on `@maya._.finds`. Use each day's Maya HQ instructions and approved Las Vegas posting times. The publishing HOLD applies outside specifically authorized runs. Use the existing Make/Zernio mobile Inbox route and iPhone Mirroring. Keep the default owner-controlled final Schedule tap unless the owner specifically authorizes the agent to tap it for that run.
 
-Read Maya HQ, the current strategy, approved inventory, calendar and queue before proposing videos. Reconcile account identity, exact file and checksum, prior submissions, reservations, the approved Shop product IDs and slot collisions. Establish a single approved manifest and process one item at a time. The native order is saved commercial sound, caption, attach the approved exact Shop product ID and verify the product chip, commercial disclosure, AI disclosure, approved Las Vegas time and owner review. Skip separate stock, variant, Showcase and affiliate eligibility checks. If TikTok blocks attachment or shows the wrong product chip, pause that item and report the on-screen result. Record a settled native scheduling receipt, verify the existing tracker and inventory update, then advance to the next approved item. A missing or uncertain result stops the batch and blocks a repeat delivery.
+1. Read Maya HQ for what needs to be posted that day. Select unposted approved videos and use their approved captions, product IDs and Las Vegas posting times from the existing records. Exclude videos already delivered, drafted, scheduled or posted, and preserve existing bookings.
+2. Upload the selected originals to the Maya TikTok mobile Inbox through the existing Make and Zernio scenario. Run one delivery at a time. Complete the selected batch's deliveries before opening the editor.
+3. Open iPhone Mirroring. In Maya's TikTok Inbox, confirm the selected videos show up, then open the first one.
+4. Add a saved commercial sound from **Favorites**.
+5. Enter the approved post caption.
+6. Open **Link → Product**, attach the exact approved product ID, and confirm the product chip in the editor. Skip separate stock, variant and Showcase checks.
+7. Enable the AI disclosure, set the approved Las Vegas time, and use the native **Schedule** button under the run's authorization. Leave the automatic ad disclosures alone. Skip the ad disclosure settings and checks. Wait for TikTok to confirm the schedule before opening the next video. Then repeat steps 4–7 for each remaining video.
 
-One mobile Inbox delivery and native schedule succeeded. The Inbox transfer supplied media only. The three-consecutive-post acceptance test will verify the native-only receipt path, owner tap between items, checkpoint readback and automatic advance. Larger batches, including ten-post experiment days, require a passed acceptance test and explicit approval. Keep the publishing HOLD in effect for everything outside the approved manifest. This route excludes TikTok Studio, paid services, recurring tasks and Cozy.
+Finish each step before moving on. If a step fails, the result is ambiguous, or TikTok requires a new agreement, pause and report the exact blocker. Never retry an ambiguous delivery or substitute an unapproved video, product or time. Use $0.
 
-[Private skill source and operational evidence](https://github.com/matthiasr1123-afk/ai-infrastructure-hq/tree/main/skills/tiktok-shop-mobile-scheduler)
+[Private implementation reference](https://github.com/matthiasr1123-afk/ai-infrastructure-hq/tree/main/skills/tiktok-shop-mobile-scheduler)
