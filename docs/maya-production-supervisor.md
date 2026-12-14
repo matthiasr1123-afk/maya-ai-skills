@@ -71,3 +71,9 @@ Run the local tests:
 ```sh
 python3 -B -m unittest discover -s scripts -p 'test_maya*.py' -v
 ```
+
+## Offline package preparation
+
+Maya production and TikTok Poster use the same versioned per-batch package and item rows. Before entering Mirroring, read the current Posting Queue, Posting Calendar, and Product Mapping tabs into a private snapshot and run the [local package verifier](https://github.com/matthiasr1123-afk/ai-infrastructure-hq/blob/main/maya_posting_package.py). Record the package ID with the ordered batch. The verifier checks locally available bytes against the recorded SHA-256, reads FFprobe metadata, copies exact caption and hook records, preserves offer IDs as text, surfaces lineage and mapping conflicts, and joins existing calendar receipts. Only attach approved source lineage and thumbnail observations by exact export hash. Unknown fields remain open. The existing ledger owns reservations, approvals, and write reconciliation. Keep the incident HOLD and the existing account, native controls, and owner confirmation gates.
+
+The [December 14 audit package](https://drive.google.com/file/d/10ks1Eo4rF1-mf7TXR9OhFgg6ssJW_A2y/view) demonstrates read-only intake for Q19, Q45 and Q75 and has no scheduling authority. For authorized future sessions, hand off only the package link and ID, next untouched queue row, exact Las Vegas slot, last verified native receipt, and unresolved blockers. Log preparation and transfer separately from native entry, owner confirmation, settlement, receipt/archive, and exceptions. Reconcile the same native ID after ambiguous results and never create a second submission to recover missing evidence.
