@@ -127,7 +127,7 @@ Animate the supplied still as the exact first frame. In the first second, gently
 
 ## Gemini playback checks
 
-Four portrait renders verified. The smoked-mirror slot remains held.
+Four portrait renders verified in the initial pass. The smoked-mirror input was held and its slot was subsequently filled by the distinct sage-entryway replacement below.
 
 - Slate-car leopard `0d01b83d7366f18a`: portrait playback, 10 seconds. Hand movement and leopard fabric folds were visible near the opening.
 - Burgundy polka-dot kitchen `ae4fc0c6d6bb2428`: portrait playback, 10 seconds. Rendered from the earlier pilot submission.
@@ -137,4 +137,14 @@ Four portrait renders verified. The smoked-mirror slot remains held.
 
 ```text
 Animate the uploaded starting frame as a vertical 9:16 fashion clip. Start with a small change in the fabric folds within the first second. Let the leopard fabric shift gently once and settle naturally. Keep the original framing, print scale, colors, seams, and mirror reflection consistent. Keep the camera fixed. No text, graphics, or transitions.
+```
+
+## Fifth-slot recovery
+
+- Saved the four passing videos and replaced the twice-refused smoked-mirror input with a distinct saved sage-entryway treatment of the mapped charcoal leopard offer `1732760758032896607`. The Maya Showcase Lookup records the exact offer active and the dark gray XL variant purchasable on December 11. Current availability was not reverified.
+- Used the actual [saved still](https://chatgpt.com/library?file_id=libfile_17a7a900a4748191a2e4c5f12b021e83&account_id=personal), 941×1672, SHA-256 `db0d94fdfaa807afa0b4159eedc908f61bb4063c9583d37eaca39804582a98cc`. Gemini's composer visibly showed the image attachment and Portrait (9:16) in Mike's account before Send. [Replacement render](https://gemini.google.com/u/1/app/7a6924e2487cf00b?pageId=none) played in portrait. Opening, midpoint and late playback showed independent subject movement and a consistent charcoal rosette garment. The bag changes hands during the clip.
+- Final count: five verified portrait videos, all from previously used products. The optional new-product sixth remained open because current Maya creator eligibility and the exact attachable variant for the owner-uploaded candidates could not be verified. Studio exposed seller monetization and no usable creator offer details. The current Showcase Lookup returned no exact rows for the priority Sanuuchic, CHOUYATOU and Wake Seasons IDs. No TikTok publishing action.
+
+```text
+Animate the supplied still as the exact first frame. Within the first second, make a small weight shift so the charcoal leopard fabric folds change at the knee and the lower hems sway once, then settle. Keep the exact rosette scale, charcoal colors, matching top, waistband, seams, hem length, and original sage-entryway composition. Fixed camera, full-bleed 9:16 portrait, eight seconds, silent, no text or transitions.
 ```
