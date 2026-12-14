@@ -16,11 +16,11 @@ Use the [next Run Maya production choices](docs/maya-creative-brief.md#december-
 
 ## December 13 — Showcase intake
 
-The [reference manifest](docs/product-reference-manifest.json) records eight candidates and nine verified reference files, including a provisional alternate front view for Lumina Accent. Exact public listings match Sanuuchic, CHOUYATOU, Wake Seasons and Vanshee Show. The other four still need exact listing IDs. Account-specific affiliate offers and live variant eligibility remain pending. The [Run Maya rotation](docs/maya-creative-brief.md#december-13-showcase-rotation--starts-december-14) gives the four priority products first consideration for the existing challenger slot after verification, alongside the established sellers and commercial retests.
+The [reference manifest](docs/product-reference-manifest.json) records eight candidates and nine verified reference files, including a provisional alternate front view for Lumina Accent. Exact public listings match Sanuuchic, CHOUYATOU, Wake Seasons and Vanshee Show. The other four still need exact listing IDs. Account-specific affiliate offers and live variant eligibility remain pending. The [Run Maya rotation](docs/maya-creative-brief.md#december-13-showcase-rotation--starts-december-14) gives the priority owner uploads first consideration for two new-product slots after verification, alongside three exact-offer proven winners.
 
 ## December 11 — Permanent Run Maya batch size
 
-Each new Run Maya batch delivers up to five approved 9:16 images and their matching eight-second Gemini prompts, one per approved image. Apply the [standing allocation and evidence checks](docs/maya-creative-brief.md#standing-run-maya-growth-rules) to every slot. Report any held slots with the exact reason.
+A plain Run Maya targets five approved 9:16 stills and matching prompts. An explicitly authorized Gemini run targets five verified portrait clips and may add a sixth after five pass when included capacity remains. Prepare eligible backups and replace failed clips before closing the batch. Apply the [standing allocation and evidence checks](docs/maya-creative-brief.md#standing-run-maya-growth-rules) to every slot. Report any held slots with the exact reason.
 
 ## December 11 commerce source check
 
@@ -28,7 +28,7 @@ A historical TikTok Shop Creator Center Affiliate Orders XLSX was retrieved and 
 
 ## December 8 analytics restoration
 
-Metricool 7649128 returned 47 recent and 201 wider-window IDs. The refreshed snapshot preserves the earlier rows and native observations. Use the current creative brief for rankings and the current five-image allocation. TikTok Shop commerce attribution is unverified for the newer leopard breakout.
+Metricool 7649128 returned 47 recent and 201 wider-window IDs. The refreshed snapshot preserves the earlier rows and native observations. Use the current creative brief for rankings and the standing production mix. TikTok Shop commerce attribution is unverified for the newer leopard breakout.
 
 ## Gemini generation handoff
 
