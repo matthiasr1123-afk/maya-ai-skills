@@ -16,6 +16,10 @@ Use Maya reference, exact product images, and a viral reference video when suppl
 4. Use a portrait first frame and explicitly request a full-bleed 9:16 vertical portrait, eight-second iPhone-style clip with visible natural subject movement in the first second and throughout. Inspect the result in Gemini. Hold landscape or uncertain outputs and exclude them from the completed count.
 5. Leave generated videos in their Gemini chats. Do not download the videos during generation or review. Video downloads are handled separately when the user is ready for the next batch.
 
+## Motion-only wording for supplied stills
+
+For approved Maya stills, begin with “Animate the supplied still as the exact first frame.” Give one clear garment-related motion, its visible effect on the fabric, and any essential framing or product constraints. Keep identity, age, and person/model descriptions out of the generation prompt. Use explicit Portrait (9:16) in the composer. If Gemini returns a real-people refusal on an approved synthetic still, record the actual message. If quota permits, make one fresh-chat retry using concise motion-only wording. If the retry is refused, hold that item and continue with other approved sources. Prompt acceptance and refusal cause remain unverified until observed.
+
 ## Video prompt structure
 1. Vertical 9:16, normally 7–10 seconds, authentic iPhone footage and natural light.
 2. Immediate first-second product-first visual hook, no slow introduction.
