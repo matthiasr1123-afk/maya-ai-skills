@@ -6,11 +6,11 @@
 
 ## December 12 — Publishing incident update
 
-Owner-approved desktop Studio attempt `7718610346822389005` for the burgundy polka-dot set and December 13 at 7:00 p.m. Las Vegas moved from Processing to Failed to publish. No scheduled post was confirmed. Preserve the failed record, remaining approved drafts and existing reservations. The single authorization expired and automated publishing stays on hold. The [incident record and iPhone comparison procedure](workflow-automation.md#december-12-scheduling-test-outcome-and-iphone-option) document the supported alternative. Any mobile test requires a separate exact-item hold release and individual owner approval. No retry of the failed burgundy attempt.
+Owner-approved desktop Studio attempt `7718610346822389005` for the burgundy polka-dot set and December 13 at 7:00 p.m. Las Vegas moved from Processing to Failed to publish. No scheduled post was confirmed. Preserve the failed record, remaining approved drafts and existing reservations. The single authorization expired and automated publishing stays on hold. The [incident record and iPhone comparison procedure](workflow-automation.md#december-12-scheduling-test-outcome-and-iphone-option) document the supported alternative. The standing mobile scheduling workflow above governs future native runs. No retry of the failed burgundy attempt.
 
 Owner-operated desktop attempt `7718613247489871117` (Tanming contrast-stitch, intended December 13 at 5:30 p.m. Las Vegas) also settled as Failed to publish. Preserve the failed record and existing reservations. Desktop testing is closed. A distinct iPhone test is preparation only pending individual approval.
 
-The owner-operated iPhone test produced native Scheduled receipt `7718617142375091486` for December 13 at 11:30 a.m. Las Vegas. The preferred temporary route is [owner-operated iPhone scheduling](workflow-automation.md#december-12-scheduling-test-outcome-and-iphone-option) under exact-item owner authorization. Keep desktop submissions paused and review each final mobile screen separately. Preserve approved creative and reservations. Verify publication and the Shop anchor separately after the slot.
+The owner-operated iPhone test produced native Scheduled receipt `7718617142375091486` for December 13 at 11:30 a.m. Las Vegas. The [owner-operated iPhone test](workflow-automation.md#december-12-scheduling-test-outcome-and-iphone-option) was a historical exception. The standing mobile scheduling workflow above governs current native runs. Keep desktop submissions paused and verify each final mobile screen. Preserve approved creative and reservations. Verify publication and the Shop anchor separately after the slot.
 
 ## December 13 — Operating decision
 
