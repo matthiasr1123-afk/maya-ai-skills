@@ -127,6 +127,37 @@ Completion requires each discovered output to have an evidenced saved/duplicate/
 
 ## Schedule posts
 
+**Command: Schedule Maya posts via Studio.** Use this procedure for authorized organic posts on `@maya._.finds` in the signed-in TikTok Studio desktop session. The Mobile Scheduler remains the fallback when separately authorized. Spend $0.
+
+The [publishing HOLD](#maya-publishing-hold) remains active outside exact owner-approved tests and batches. Present the exact video, Shop product and Las Vegas posting time for the single desktop acceptance test. Get approval before uploading, editing a native draft or submitting the test. Verify actual publication and the exact Shop attachment before expanding to a separately authorized batch. Record each specific exception to the HOLD without changing the general HOLD.
+
+### Desktop scheduling sequence
+
+Before any write, confirm `@maya._.finds` and reconcile the [Maya Master Posting Queue](https://docs.google.com/spreadsheets/d/1SbUqvXPwUEn02goR2ps2plWaZaL5_a5NpFjCWR2rK1U/edit), Posting Calendar, Studio Posts and Drafts. Use [Maya HQ](MAYA-FINDS-HQ.md) and the applicable [posting plan](docs/maya-december-posting-plan.md) for priorities, exact creative and future slots. Match the Approved Drive ID and SHA-256. Use an existing eligible draft for that exact revision when available. Exclude occupied slots, prior or ambiguous submissions, duplicate media and conflicting reservations. If account access or live booking evidence is unavailable, keep the proposed item pending.
+
+1. In Studio, upload the original Approved MP4 and verify its identity. For an existing eligible draft, open its exact draft ID and verify the same MP4 in place. Preserve the original hook and media.
+2. Open **Sounds → Favorites**, select a suitable commercially cleared track and save it. Verify the named track on the editor timeline.
+3. Enter the individual natural, lowercase caption with up to five relevant hashtags. Keep disclosure language separate from creative text.
+4. Attach the exact eligible TikTok Shop product. Verify the matching offer ID, seller and the intended variant where relevant, then verify the attachment in the composer.
+5. In native disclosure settings, enable branded content and the appropriate third-party commercial disclosure. Verify the preview shows the intended Paid partnership treatment. Preserve existing ad permissions.
+6. Enable the native AI-generated content disclosure and verify its preview label. Hold the post if the required disclosure presentation is inadequate or unverified. Reuse current evidence for an equivalent presentation rather than reopening the same assessment.
+7. Under **When to post → Schedule**, select the next approved, free slot in `America/Los_Angeles`. Verify the date, time and displayed offset after closing the picker.
+8. Verify the signed-in account, exact media, caption, saved commercial sound, product link, both disclosure settings and slot. When explicitly authorized, satisfy any required action-time confirmation for displayed terms and click **Schedule** once.
+9. Verify a settled native **Scheduled** receipt in **Studio → Posts** for the exact video and local slot. Record the native post ID, approved Drive ID and hash, and time in the existing Posting Queue and Posting Calendar. Move that exact file from Approved to Scheduled and verify the new location and unchanged hash. After the scheduled time, verify **Published** and the intended Shop attachment separately for acceptance.
+10. After verifying the receipt and record updates, advance to the next item already authorized in the batch. Stop on an unresolved result or a platform restriction. One validated desktop post opens the next authorized test and establishes only that specific result.
+
+### Studio time picker and failure handling
+
+- Use the keyboard procedure observed in Chrome. Open **Select time** and Tab to **Hours**. Use **Page Down** for a larger move and **Down** for a smaller move. Use **Home** on the focused wheel for its first value. If focus sticks, use **Shift+Tab**, then **Tab** and read back the focused option. Tab to **Minutes** and use **Home** for `00` when needed. Let each move settle and read it back. Close the picker and verify the committed field. Use only brief troubleshooting.
+- If the picker fails, save the completed composer to Drafts. Reopen that exact private draft once and verify the caption, music, Shop attachment and disclosures. Record the native draft ID, intended time, and any setting that failed to persist. Continue with the next authorized nonconflicting item after the save is settled. A draft never counts as scheduled.
+- If **Schedule** definitively fails, reconcile the native result and record it first. Save the existing composer to Drafts only if no submission or duplicate draft exists. Record the exact draft ID and retained settings before taking any further action. If a platform restriction caused the failure, stop at that restriction.
+- If the result is ambiguous, stop. Reconcile the existing native row and reservation. Preserve the composer and the original. Never re-upload or retry blindly. A Processing row or a post ID alone is insufficient evidence of a settled booking.
+- Update this procedure only with improvements observed in successful interactions. Reuse current records to keep checks focused.
+
+### Historical Studio guidance and incident evidence
+
+The dated guidance below preserves historical evidence. For the current workflow and exact authorization boundaries, apply the procedure above and the active publishing HOLD.
+
 Use the signed-in normal Chrome session for [Maya Finds @maya._.finds](https://www.tiktok.com/@maya._.finds) and the [Maya Master Posting Queue](https://docs.google.com/spreadsheets/d/1SbUqvXPwUEn02goR2ps2plWaZaL5_a5NpFjCWR2rK1U/edit). Use the owner's requested count. Use an explicit date and time the owner supplies. Otherwise use the current dated Maya HQ Daily Posts plan or the current GitHub strategy linked in [MAYA-FINDS-HQ.md](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/MAYA-FINDS-HQ.md). Apply only slots and volume rules that cover the target date. Reconcile the Posting Calendar and native Studio, then choose the next eligible future slot in America/Los_Angeles. Resolve missing or conflicting slot evidence before submitting.
 
 **Owner authorization (December 11, 2026, Las Vegas).** Standing authorization covers routine organic preparation and reconciliation for @maya._.finds within the existing account and permissions. Use the consolidated batch approval below for exact ready posts and honor any required current browser or platform confirmation. Preserve existing ad permissions.
