@@ -1,6 +1,6 @@
 # Maya Gemini videos · December 13 evening (Las Vegas)
 
-Five new portrait renders played. Sixth submission acknowledged. Base selection used the leopard sales control, Cider and polka commercial retests, plus two distinct owner-uploaded new product tests. The three new seller reference files matched the manifest hashes and reached image generation as actual attachments. The original three saved stills were visually checked before reuse. All six inputs reached Mike’s Gemini composer with Portrait visibly selected before Send. Current creator eligibility and variant attachability for the new products remain open. No TikTok actions.
+Six new 9:16 portrait renders played and verified. Gemini returned 10-second clips. Base selection used the leopard sales control, Cider and polka commercial retests, plus two distinct owner-uploaded new product tests. The three new seller reference files matched the manifest hashes and reached image generation as actual attachments. The original three saved stills were visually checked before reuse. All six inputs reached Mike’s Gemini composer with Portrait visibly selected before Send. Current creator eligibility and variant attachability for the new products remain open. No TikTok actions.
 
 ## 1. Dark fitted leopard set
 
@@ -44,7 +44,7 @@ Animate the supplied still as the exact first frame. Start with a clear side ste
 
 ## 6. Vanshee Show silver heather maxi set
 
-optional new product creative test. Product ID `1732825726741353055`. [Exact seller reference](https://chatgpt.com/library?file_id=libfile_c5870776744081919b5ff2948c20cf4f&account_id=personal). Submitted still SHA-256 `b1b8d79ce961d76d3a8f10c00e5cc4a7442d50e044cc502c58c6364f7233595a`. [Gemini chat](https://gemini.google.com/u/1/app/71d4d64fe7940520?pageId=none). Acknowledged by Gemini. Playback pending.
+optional new product creative test. Product ID `1732825726741353055`. [Exact seller reference](https://chatgpt.com/library?file_id=libfile_c5870776744081919b5ff2948c20cf4f&account_id=personal). Submitted still SHA-256 `b1b8d79ce961d76d3a8f10c00e5cc4a7442d50e044cc502c58c6364f7233595a`. [Gemini chat](https://gemini.google.com/u/1/app/71d4d64fe7940520?pageId=none). Portrait, 10 seconds. Reviewed beginning, middle and end. The opening half-step visibly moves the maxi skirt, the flare stays intact and the fabric returns naturally to the first pose.
 
 ```text
 Animate the supplied still as the exact first frame. In the first second, take one clear diagonal half-step and gently turn so the silver skirt hem visibly swings across the rug. Step back to the starting stance and let the sweatshirt and skirt settle naturally, with a smaller return sway near the end. Preserve the heather texture, dropped shoulders, crew neck, fitted mermaid cut, full hem and exact mirror framing. No added slit. Fixed camera. 9:16 portrait, eight seconds, silent, no text or transitions.
