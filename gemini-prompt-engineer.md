@@ -18,6 +18,8 @@ Use Maya reference, exact product images, and a viral reference video when suppl
 
 ## Motion-only wording for supplied stills
 
+For Maya outfit clips, make the movement easy to spot at phone size. Begin one clear product-revealing action within the first second and let it return or recur later. For full-length lounge sets, use a small outward step and return to move both trouser hems and the pullover naturally. Keep the camera steady and preserve the garment's pattern, construction and fit.
+
 For approved Maya stills, begin with “Animate the supplied still as the exact first frame.” Give one clear garment-related motion, its visible effect on the fabric, and any essential framing or product constraints. Keep identity, age, and person/model descriptions out of the generation prompt. Use explicit Portrait (9:16) in the composer. If Gemini returns a real-people refusal on an approved synthetic still, record the actual message. If quota permits, make one fresh-chat retry using concise motion-only wording. If the retry is refused, hold that item and fill its slot with the next approved backup while included usage remains. Prompt acceptance and refusal cause remain unverified until observed.
 
 ## Video prompt structure
