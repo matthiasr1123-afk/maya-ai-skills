@@ -2,7 +2,7 @@
 
 > **Active Maya handoff:** Before any Run Maya, Gemini prompt, manual edit or posting brief, follow the [standing Run Maya growth rules](docs/maya-creative-brief.md#standing-run-maya-growth-rules), the latest dated production decision and the [standing posting and measurement rules](docs/maya-december-posting-plan.md#standing-posting-and-measurement-rules). Use one current evidence set across analytics, production and posting. The incident hold and exact owner approvals govern publishing.
 
-> **Standing mobile scheduling workflow.** For any authorized Maya run, use the [seven-step mobile workflow](docs/tiktok-shop-mobile-scheduler.md). This is the current operating order. The incident notes below preserve historical results.
+> **Standing mobile scheduling workflow.** For any authorized Maya run, use the [seven-step mobile workflow](docs/tiktok-shop-mobile-scheduler.md). This is the current operating order, including the [verified native time picker](docs/tiktok-shop-mobile-scheduler.md#native-scheduling-time-picker). The incident notes below preserve historical results.
 
 ## December 12 — Publishing incident update
 
