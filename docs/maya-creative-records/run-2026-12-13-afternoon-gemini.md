@@ -148,3 +148,13 @@ Animate the uploaded starting frame as a vertical 9:16 fashion clip. Start with 
 ```text
 Animate the supplied still as the exact first frame. Within the first second, make a small weight shift so the charcoal leopard fabric folds change at the knee and the lower hems sway once, then settle. Keep the exact rosette scale, charcoal colors, matching top, waistband, seams, hem length, and original sage-entryway composition. Fixed camera, full-bleed 9:16 portrait, eight seconds, silent, no text or transitions.
 ```
+
+## Sixth-slot attempt
+
+The owner authorized an immediate sixth video. Used the [registered Sanuuchic coffee-brown fine-striped lounge-set seller image](https://chatgpt.com/library?file_id=libfile_e4c03786da6c8191a21ed614e976d6df&account_id=personal), SHA-256 `877f15e91133290f2768c5bdd11867a10e0ac7829cd1d17fd749f23a97bc179b`. The hash matched the manifest and the actual image was transferred to native image generation. Exact matched seller listing `1732603722929508501`. The owner-supplied Showcase snapshot and exact public variant match cover offline creative testing. Current affiliate attachability remains unverified and publishing is held.
+
+The new blue-entryway still is 941×1672, SHA-256 `e11b746a62e804bdbe7cc3b0a3d847bba70a2564612bcdd961f943d695e21f94`. The brown ground, thin cream horizontal stripes, ribbed crew neck, loose long sleeves, and wide-leg pants were visually checked against the seller image. The actual still attachment, motion prompt and Portrait (9:16) were confirmed in Mike's Gemini composer. [Gemini receipt](https://gemini.google.com/u/1/app/3dca779b042cd74b?pageId=none). Gemini acknowledged the render. Playback pending.
+
+```text
+Animate the supplied still as the exact first frame. In the first second, make a small weight shift so the trouser hems sway and a fold moves across the pullover. Ease back gently with a second smaller shift. Keep the coffee-brown color, fine cream stripes, ribbed neckline, loose sleeves, wide-leg cut, and mirror crop consistent. Hold the camera and phone position steady. Full-bleed 9:16 portrait, eight seconds, silent, no text or transitions.
+```
