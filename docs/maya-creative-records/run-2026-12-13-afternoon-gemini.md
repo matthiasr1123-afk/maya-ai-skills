@@ -1,8 +1,8 @@
 # Run Maya, Make Gemini Videos · December 13 afternoon (Las Vegas)
 
-Reused three December 12 approved stills and generated two new stills. Used the December 13 production decision and the latest available mapped offers. Substitute Noely for the unconfirmed current taupe variant. The full-length flare treatment was adapted to a calf-cropped mirror fit check to avoid inventing hems not visible in the saved charcoal leopard reference. Live offer and stock not rechecked. Caption copy is provisional until footage review. No TikTok actions.
+Reused three December 12 approved stills and generated two new stills. Used the December 13 production decision and the latest available mapped offers. Substituted Noely for the unconfirmed current taupe variant. The full-length flare treatment was adapted to a calf-cropped mirror fit check to avoid inventing hems not visible in the saved charcoal leopard reference. Live offer and stock not rechecked. Caption copy is provisional until footage review. No TikTok actions.
 
-Pilot: Leopard seated, Gemini chat `035fb584816ea85a`, submitted with explicit Portrait (9:16), image and prompt confirmed. Rendered and reviewed in portrait at 10 seconds.
+Pilot: Leopard seated, Gemini chat `035fb584816ea85a`, submitted with explicit Portrait (9:16), image and prompt confirmed. Gemini refused the first attempt. The motion-only retry rendered in portrait at 10 seconds.
 
 ## 1. Dark-Gray-Leopard-Slate-Car.png
 
@@ -127,11 +127,13 @@ Animate the supplied still as the exact first frame. In the first second, gently
 
 ## Gemini playback checks
 
+Four portrait renders verified. The smoked-mirror slot remains held.
+
 - Slate-car leopard `0d01b83d7366f18a`: portrait playback, 10 seconds. Hand movement and leopard fabric folds were visible near the opening.
 - Burgundy polka-dot kitchen `ae4fc0c6d6bb2428`: portrait playback, 10 seconds. Rendered from the earlier pilot submission.
 - Cider plaid mirror `e7d5bcf7c38eebea`: portrait playback, 10 seconds. Hem moved and the wine plaid, ruffle, and mirror framing held through the reviewed frames.
 - Noely chocolate atrium `ed0ffd8a4d71e376`: portrait playback, 10 seconds. The button, chocolate color, crop, and wide-leg drape held through the reviewed frames with visible fabric movement.
-- Smoked-mirror leopard `6aabbfb432ce032c`: real-people refusal after the first motion-only prompt. Same synthetic still resubmitted in fresh Portrait chat `3e10634c8beca076` with the simplified prompt below. Retry pending.
+- Smoked-mirror leopard `6aabbfb432ce032c`: real-people refusal after the first motion-only prompt. Same synthetic still resubmitted in fresh Portrait chat `3e10634c8beca076` with the simplified prompt below. Gemini returned the same refusal on the retry. Held after one fresh-chat retry.
 
 ```text
 Animate the uploaded starting frame as a vertical 9:16 fashion clip. Start with a small change in the fabric folds within the first second. Let the leopard fabric shift gently once and settle naturally. Keep the original framing, print scale, colors, seams, and mirror reflection consistent. Keep the camera fixed. No text, graphics, or transitions.
