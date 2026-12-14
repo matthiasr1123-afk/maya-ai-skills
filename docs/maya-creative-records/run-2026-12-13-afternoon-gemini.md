@@ -1,0 +1,90 @@
+# Run Maya, Make Gemini Videos · December 13 afternoon (Las Vegas)
+
+Reused three December 12 approved stills and generated two new stills. Used the December 13 production decision and the latest available mapped offers. Substitute Noely for the unconfirmed current taupe variant. The full-length flare treatment was adapted to a calf-cropped mirror fit check to avoid inventing hems not visible in the saved charcoal leopard reference. Live offer and stock not rechecked. Caption copy is provisional until footage review. No TikTok actions.
+
+Pilot: Leopard seated, Gemini chat `035fb584816ea85a`, submitted with explicit Portrait (9:16), image and prompt confirmed. Result pending.
+
+## 1. Dark-Gray-Leopard-Slate-Car.png
+
+Offer `1732760758032896607`. [Dark-Gray-Leopard-Slate-Car.png](https://chatgpt.com/library?file_id=libfile_be656ad59b348191b6c011a03f0cee21&account_id=personal)
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create one continuous 8-second, full-bleed vertical 9:16 iPhone outfit clip.
+
+Within the first second, the seated model glides her resting hand a few centimeters down the visible thigh, gently smoothing the fabric. She eases it back and repeats a smaller stroke before the end. Keep the raised knee in frame and let the fabric move naturally under the hand. Preserve the dark-gray leopard pattern and scale, round neckline, and matching leggings. Keep the slate car seat and evergreen window glimpse.
+
+Keep the same camera height, tilt, crop and lighting with subtle handheld motion. Keep the face out of view and all movement anatomically natural. Silent. No added text, logos, watermark, or UI.
+```
+
+```text
+this print has my heart 🖤
+#leopardprint #matchingset #carfitcheck #outfitinspo #tiktokfashion
+```
+
+## 2. Cider-Wine-Antique-Mirror.png
+
+Offer `1729492663653733463`. [Cider-Wine-Antique-Mirror.png](https://chatgpt.com/library?file_id=libfile_cd0108b4149081919d659a96e1fea457&account_id=personal)
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create one continuous 8-second, full-bleed vertical 9:16 iPhone outfit clip.
+
+Within the first second, the model turns slightly at the hips and releases the edge of the skirt so the ruffle swings. Return gently with a second small weight shift. Keep the phone covering her face and both boots grounded. Preserve the diagonal wine plaid, neckline, dropped gathered seam and single ruffle. Keep the antique brass mirror and warm light and show the entire dress.
+
+Keep the same camera height, tilt, crop and lighting with subtle handheld motion. Keep the face out of view and all movement anatomically natural. Silent. No added text, logos, watermark, or UI.
+```
+
+```text
+burgundy plaid season 🍒
+#plaiddress #burgundystyle #ruffledress #outfitinspo #winterfashion
+```
+
+## 3. Leopard-Smoked-Mirror.png
+
+Offer `1732760758032896607`. [Leopard-Smoked-Mirror.png](https://chatgpt.com/library?file_id=libfile_b2fbbcb11d1c81918655956a5e2ecce1&account_id=personal)
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create one continuous 8-second, full-bleed vertical 9:16 iPhone outfit clip.
+
+Within the first second, shift weight to the straighter leg and gently bend the opposite knee so the waist and thigh folds move. Ease back through center and repeat a smaller shift. Keep the phone in place covering the face and the free hand relaxed. Preserve the dark-gray rosette scale, round neckline, fitted top and matching leggings. Keep the same mirror angle and shoulders-to-mid-shin crop.
+
+Keep the same camera height, tilt, crop and lighting with subtle handheld motion. Keep the face out of view and all movement anatomically natural. Silent. No added text, logos, watermark, or UI.
+```
+
+```text
+dark leopard in the mirror 🖤
+#leopardset #animalprintstyle #mirrorfitcheck #outfitinspo #tiktokfashion
+```
+
+## 4. Burgundy-Polka-Dot-Vintage-Kitchen.png
+
+Offer `1732654865591931610`. [Burgundy-Polka-Dot-Vintage-Kitchen.png](https://chatgpt.com/library?file_id=libfile_5353333f6c3c819191f49ffd34e98583&account_id=personal)
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create one continuous 8-second, full-bleed vertical 9:16 iPhone outfit clip.
+
+Within the first second, the hand already at the jacket hem slides a few centimeters upward beside the zipper. Let the forearm lower naturally and repeat a smaller pass before the end so the sleeve and jacket folds move throughout. Keep the zipper at its starting height and both shoes planted. Preserve the burgundy stand-collar jacket, cuffs, drawstrings, straight legs and tiny ivory dots on both pieces. Hold the collar-to-shoes kitchen framing.
+
+Keep the same camera height, tilt, crop and lighting with subtle handheld motion. Keep the face out of view and all movement anatomically natural. Silent. No added text, logos, watermark, or UI.
+```
+
+```text
+the little dots on this set
+#polkadotset #burgundyoutfit #matchingsets #outfitinspo #tiktokfashion
+```
+
+## 5. Noely-Chocolate-Sunlit-Atrium.png
+
+Offer `1732903347972182511`. [Noely-Chocolate-Sunlit-Atrium.png](https://chatgpt.com/library?file_id=libfile_26d3ed0e6d9c81918fbc240916b8b20c&account_id=personal)
+
+```text
+Use the attached AI-generated still of a fictional adult fashion model as the exact first frame. Create one continuous 8-second, full-bleed vertical 9:16 iPhone outfit clip.
+
+Within the first second, shift weight toward the viewer-left foot and soften the opposite knee so the wide hems start to sway. Ease through center and repeat a smaller weight shift before the end, with both flats planted. Keep both arms relaxed. Preserve the chocolate color, single center button, smooth waistband, discreet fly and full palazzo drape. Hold the atrium framing from waist through both shoes.
+
+Keep the same camera height, tilt, crop and lighting with subtle handheld motion. Keep the face out of view and all movement anatomically natural. Silent. No added text, logos, watermark, or UI.
+```
+
+```text
+chocolate brown with everything 🤎
+#palazzopants #chocolatebrown #widelegpants #outfitinspo #tiktokfashion
+```
