@@ -2,7 +2,7 @@
 
 > **Active Maya handoff:** Before any Run Maya, Gemini prompt, manual edit or posting brief, follow the [standing Run Maya growth rules](docs/maya-creative-brief.md#standing-run-maya-growth-rules), the latest dated production decision and the [standing posting and measurement rules](docs/maya-december-posting-plan.md#standing-posting-and-measurement-rules). Use one current evidence set across analytics, production and posting. The incident hold and exact owner approvals govern publishing.
 
-> **Standing mobile scheduling workflow.** For authorized Maya runs, use the [direct Drive and native iPhone workflow](docs/tiktok-shop-mobile-scheduler.md), including the [verified native time picker](docs/tiktok-shop-mobile-scheduler.md#native-scheduling-time-picker). The Q30 receipt confirms the one-video route. Five unattended receipts and a separately approved ten-post pass are required before larger batches. The Publishing HOLD continues outside exact authorization.
+> **Standing mobile scheduling workflow.** Use **Schedule Maya posts**, **Schedule Maya overnight**, **Resume Maya scheduling**, or **Finish Maya drafts** with the [direct Drive and native iPhone workflow](docs/tiktok-shop-mobile-scheduler.md). The approved manifest, native receipts and existing queue govern every batch. The Q30 receipt confirms one video. Require five consecutive unattended receipts, a separately approved ten-post pass and successful publication before a larger overnight run. The publishing HOLD continues outside exact authorization.
 
 ## December 12 — Publishing incident update
 
