@@ -260,3 +260,7 @@ This supersedes all earlier camera-only, frozen-pose and still-character prompt 
 
 ## December 6 creative defaults
 Use the [standing fit and editorial handoff](docs/maya-creative-brief.md#standing-fit-tests-and-edit-delivery) for each Maya creative and edit. The competitor angles, hooks and sound metadata are test leads. Compare Maya's own age-matched sales and commission and log actual passes, failures and outcomes by video ID.
+
+## December 13 — Sanuuchic striped lounge set movement feedback
+
+The owner found the [sixth portrait clip](https://gemini.google.com/u/1/app/3dca779b042cd74b?pageId=none) acceptable but flagged that the movement was too slight. The prompt used two small weight shifts. Next time use a small outward step and return starting in the first second so the hems visibly swing and the pullover moves. Keep the framing steady and inspect the motion in actual playback. This updated action is pending a generation test.
