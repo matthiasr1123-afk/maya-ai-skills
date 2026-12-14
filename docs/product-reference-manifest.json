@@ -10,7 +10,7 @@
     "Approved folder is not proof of exact seller fidelity; visually compare product.",
     "Do not generate from Needs Verification without approval.",
     "Never substitute similar products; log failures honestly.",
-    "December 13 Showcase candidate order applies to the challenger slot starting December 14 Las Vegas. Only a current account-specific eligible offer, confirmed exact variant and loaded saved reference clear a candidate. Historical displayed earnings and a public listing match do not establish current commission or eligibility."
+    "December 13 Showcase candidate order applies to the two new-product slots starting December 14 Las Vegas. Only a current account-specific eligible offer, confirmed exact variant and loaded saved reference clear a candidate. Historical displayed earnings and a public listing match do not establish current commission or eligibility."
   ],
   "entries": [
     {
@@ -930,7 +930,7 @@
       "08:00",
       "14:00"
     ],
-    "challenger_limit_per_batch": 1,
+    "target_new_products_per_batch": 2,
     "priority_names": [
       "Brown fine-striped lounge set",
       "Rainbow striped knit cardigan set",
@@ -943,6 +943,6 @@
       "Chocolate striped open-back lounge set",
       "Turquoise wide-leg drawstring pants"
     ],
-    "gate": "Confirm the exact offer and variant in Maya Creator Showcase, then load the actual verified file before selecting a challenger. Keep the existing lead seller and commercial retests. Deduplicate across scheduled and manual batches."
+    "gate": "Confirm the exact offer and variant in Maya Creator Showcase, then load the actual verified file before selecting a new product. Use two distinct verified new offers and three exact-offer proven winners by default. Preflight a backup. Deduplicate across scheduled and manual batches."
   }
 }
