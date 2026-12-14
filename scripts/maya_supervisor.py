@@ -88,7 +88,7 @@ def generation_lineage(record):
     return None
 
 
-def offer_ready(offer, variant, at):
+def offer_identity_matches(offer, variant):
     if not values(offer, "product_id", "listing_url", "variant"):
         return False
     product_id = offer["product_id"]
@@ -99,8 +99,13 @@ def offer_ready(offer, variant, at):
             and any(host == domain or host.endswith("." + domain)
                     for domain in ("tiktok.com", "tiktokshop.com"))
             and re.search(rf"(?<!\d){product_id}(?!\d)", link.path + "?" + link.query)
-            and offer["variant"] == variant and offer.get("availability") == "IN_STOCK"
-            and eligible_status(offer, product_id, at) == "ELIGIBLE")
+            and offer["variant"] == variant)
+
+
+def offer_ready(offer, variant, at):
+    return (offer_identity_matches(offer, variant)
+            and offer.get("availability") == "IN_STOCK"
+            and eligible_status(offer, offer["product_id"], at) == "ELIGIBLE")
 
 
 def set_stage(item, status, next_action, **fields):
@@ -201,8 +206,13 @@ def process(record, item, output, folder_id, commit):
             gate = generation_lineage(record)
             if gate and gate[0] in {"generation_reference_gate", "edit_spec_gate"}:
                 return set_stage(item, *gate)
-            if not offer_ready(record.get("affiliate", {}), record["reference"]["variant"], now()):
-                return set_stage(item, "affiliate_preflight_gate", "Verify the exact active affiliate offer before a new generation.")
+            reference = record["reference"]
+            offer = record.get("affiliate", {})
+            if not (offer_identity_matches(offer, reference["variant"])
+                    and (not reference.get("affiliate_product_id")
+                         or reference["affiliate_product_id"] == offer["product_id"])):
+                return set_stage(item, "affiliate_identity_gate",
+                                 "Bind the recorded exact offer ID and variant to the approved reference.")
             if gate:
                 return set_stage(item, *gate)
         return set_stage(item, "download_pending", "Use authorized Gemini browser access and confirm saved bytes and conversation linkage.")
