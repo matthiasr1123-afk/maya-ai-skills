@@ -15,3 +15,7 @@ Use **Schedule Maya posts** for an authorized run on `@maya._.finds`. Use each d
 Finish each step before moving on. If TikTok requires a new agreement, pause before accepting it and use the draft fallback when available. Never substitute an unapproved video, product or time. Use $0.
 
 [Private implementation reference](https://github.com/matthiasr1123-afk/ai-infrastructure-hq/tree/main/skills/tiktok-shop-mobile-scheduler)
+
+## Native scheduling time picker
+
+Use the [verified row-tap procedure](https://github.com/matthiasr1123-afk/ai-infrastructure-hq/blob/main/skills/tiktok-shop-mobile-scheduler/references/native-operations.md#q79-verified-interaction-trace). Tap one visible row on the intended wheel and read all three centered values after every tap. Verify the approved time after **Done** and again after reopening the picker. If the attempt cannot be completed, resume from the existing draft. A pending Schedule tap requires a native receipt check before any retry or new delivery.
