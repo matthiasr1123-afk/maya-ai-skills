@@ -88,3 +88,39 @@ Keep the same camera height, tilt, crop and lighting with subtle handheld motion
 chocolate brown with everything 🤎
 #palazzopants #chocolatebrown #widelegpants #outfitinspo #tiktokfashion
 ```
+
+## Gemini status and motion-only prompts
+
+- Leopard pilot `035fb584816ea85a`: Gemini refused with “I can't make videos of real people in situations like that. Can I help you with something else?” The input was a known synthetic still. No cause confirmed.
+- Polka-dot alternative pilot `ae4fc0c6d6bb2428`: submitted in confirmed Portrait before the owner’s wording update, render pending.
+- Leopard retry `0d01b83d7366f18a`: same approved still, new chat, Portrait checked before Send, motion-only prompt below. Result pending.
+
+### 1
+
+```text
+Animate the supplied still as the exact first frame. One continuous eight-second portrait 9:16 clip. In the first second, slide the resting hand a few centimeters down the leopard-print thigh so the fabric folds shift. Return gently and repeat once. Keep the slate car crop, light, print and fit unchanged. Silent, no text, zoom or transitions.
+```
+
+### 2
+
+```text
+Animate the supplied still as the exact first frame. In the first second, release the skirt edge with a slight turn so the wine plaid ruffle swings. Ease back and add a small shift so the ruffle keeps moving. Keep the phone in place, the full dress in frame, and preserve the plaid, dropped seam and brass mirror. Eight seconds, 9:16, silent, no zoom or overlays.
+```
+
+### 3
+
+```text
+Animate the supplied still as the exact first frame. In the first second, gently bend one knee and shift weight so the leopard fabric folds move at the waist and thigh. Ease back and repeat softly. Keep the phone, crop, rosettes, round neckline and matching fit fixed. Eight seconds, 9:16, silent, no zoom or overlays.
+```
+
+### 4
+
+```text
+Animate the supplied still as the exact first frame. In the first second, slide the hand at the jacket hem a few centimeters alongside the zipper. Lower it gently and repeat a smaller slide before the end. Preserve both burgundy pieces, ivory dots, stand collar, drawstrings, straight hems and the kitchen framing. Eight seconds, 9:16, silent, no zoom or overlays.
+```
+
+### 5
+
+```text
+Animate the supplied still as the exact first frame. In the first second, gently shift weight and soften the opposite knee so the chocolate palazzo hems sway. Return to center and repeat a smaller shift with both flats planted. Preserve the centered button, flat waistband, full leg drape and atrium crop. Eight seconds, 9:16, silent, no zoom or overlays.
+```
