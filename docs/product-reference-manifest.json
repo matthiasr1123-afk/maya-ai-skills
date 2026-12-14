@@ -348,7 +348,14 @@
       "account": "Maya",
       "name": "Dark leopard fitted matching set — user attached reference",
       "status": "user_confirmed_reference",
-      "visual_fidelity": "Dark charcoal leopard fitted long-sleeve top and matching leggings; exact seller SKU and affiliate eligibility unverified.",
+      "visual_fidelity": "Dark charcoal leopard fitted long-sleeve top and matching lower garment; saved seated reference shows the torso and knees, not the full hem or size label. Preserve the actual visible crop and pattern.",
+      "historical_listing_mapping": {
+        "listing_id": "1732760758032896607",
+        "variant_color": "Dark gray",
+        "status": "historical_exact_reference_mapping_verified_2026-12-14",
+        "evidence": "The existing private Product Mapping row explicitly names this manifest reference and the exact historical listing and color; saved-reference registry matched and original image pixels were inspected on Dec 14. This is not a new seller-page or creator eligibility check. Full lower-leg cut and garment size are not established by the cropped still.",
+        "current_creator_eligibility": "UNKNOWN_PUBLISHING_HOLD"
+      },
       "saved_reference_migration": {
         "status": "saved_verified",
         "saved_name": "Maya — Dark Leopard Fitted Matching Set",
