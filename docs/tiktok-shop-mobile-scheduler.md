@@ -10,6 +10,8 @@ Use **Schedule Maya posts** for an authorized run on `@maya._.finds`. Use each d
 6. Open **Link → Product**, attach the exact approved product ID, and confirm the product chip in the editor. Skip separate stock, variant and Showcase checks.
 7. Enable the AI disclosure, set the approved Las Vegas time, and use the native **Schedule** button under the run's authorization. Leave the automatic ad disclosures alone. Skip the ad disclosure settings and checks. Wait for TikTok to confirm the schedule before opening the next video. Then repeat steps 4–7 for each remaining video.
 
-Finish each step before moving on. If a step fails, the result is ambiguous, or TikTok requires a new agreement, pause and report the exact blocker. Never retry an ambiguous delivery or substitute an unapproved video, product or time. Use $0.
+**If a step is unsuccessful**, save the current video to TikTok **Drafts** on the mirrored iPhone when the editor is available. Close any unconfirmed time picker without applying its values. Confirm **Draft saved**, then stop that run and report which step was incomplete. Resume from the existing draft. If TikTok's editor never opened or the outcome of a submission is uncertain, preserve the existing Inbox or editor state and report it without another upload or duplicate draft.
+
+Finish each step before moving on. If TikTok requires a new agreement, pause before accepting it and use the draft fallback when available. Never substitute an unapproved video, product or time. Use $0.
 
 [Private implementation reference](https://github.com/matthiasr1123-afk/ai-infrastructure-hq/tree/main/skills/tiktok-shop-mobile-scheduler)
