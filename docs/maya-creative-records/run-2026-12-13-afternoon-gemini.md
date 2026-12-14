@@ -2,7 +2,7 @@
 
 Reused three December 12 approved stills and generated two new stills. Used the December 13 production decision and the latest available mapped offers. Substitute Noely for the unconfirmed current taupe variant. The full-length flare treatment was adapted to a calf-cropped mirror fit check to avoid inventing hems not visible in the saved charcoal leopard reference. Live offer and stock not rechecked. Caption copy is provisional until footage review. No TikTok actions.
 
-Pilot: Leopard seated, Gemini chat `035fb584816ea85a`, submitted with explicit Portrait (9:16), image and prompt confirmed. Result pending.
+Pilot: Leopard seated, Gemini chat `035fb584816ea85a`, submitted with explicit Portrait (9:16), image and prompt confirmed. Rendered and reviewed in portrait at 10 seconds.
 
 ## 1. Dark-Gray-Leopard-Slate-Car.png
 
@@ -92,7 +92,7 @@ chocolate brown with everything 🤎
 ## Gemini status and motion-only prompts
 
 - Leopard pilot `035fb584816ea85a`: Gemini refused with “I can't make videos of real people in situations like that. Can I help you with something else?” The input was a known synthetic still. No cause confirmed.
-- Polka-dot alternative pilot `ae4fc0c6d6bb2428`: submitted in confirmed Portrait before the owner’s wording update, render pending.
+- Polka-dot alternative pilot `ae4fc0c6d6bb2428`: submitted in confirmed Portrait before the owner’s wording update, rendered and reviewed in portrait at 10 seconds.
 - Leopard retry `0d01b83d7366f18a`: same approved still, new chat, Portrait checked before Send, motion-only prompt below. Result pending.
 
 ### 1
@@ -123,4 +123,16 @@ Animate the supplied still as the exact first frame. In the first second, slide 
 
 ```text
 Animate the supplied still as the exact first frame. In the first second, gently shift weight and soften the opposite knee so the chocolate palazzo hems sway. Return to center and repeat a smaller shift with both flats planted. Preserve the centered button, flat waistband, full leg drape and atrium crop. Eight seconds, 9:16, silent, no zoom or overlays.
+```
+
+## Gemini playback checks
+
+- Slate-car leopard `0d01b83d7366f18a`: portrait playback, 10 seconds. Hand movement and leopard fabric folds were visible near the opening.
+- Burgundy polka-dot kitchen `ae4fc0c6d6bb2428`: portrait playback, 10 seconds. Rendered from the earlier pilot submission.
+- Cider plaid mirror `e7d5bcf7c38eebea`: portrait playback, 10 seconds. Hem moved and the wine plaid, ruffle, and mirror framing held through the reviewed frames.
+- Noely chocolate atrium `ed0ffd8a4d71e376`: portrait playback, 10 seconds. The button, chocolate color, crop, and wide-leg drape held through the reviewed frames with visible fabric movement.
+- Smoked-mirror leopard `6aabbfb432ce032c`: real-people refusal after the first motion-only prompt. Same synthetic still resubmitted in fresh Portrait chat `3e10634c8beca076` with the simplified prompt below. Retry pending.
+
+```text
+Animate the uploaded starting frame as a vertical 9:16 fashion clip. Start with a small change in the fabric folds within the first second. Let the leopard fabric shift gently once and settle naturally. Keep the original framing, print scale, colors, seams, and mirror reflection consistent. Keep the camera fixed. No text, graphics, or transitions.
 ```
