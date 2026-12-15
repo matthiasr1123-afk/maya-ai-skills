@@ -30,6 +30,8 @@ For Maya outfit clips, make the movement easy to spot at phone size. Begin one c
 For approved Maya stills, begin with “Animate the supplied still as the exact first frame.” Give one clear garment-related motion, its visible effect on the fabric, and any essential framing or product constraints. Keep identity, age, and person/model descriptions out of the generation prompt. Use explicit Portrait (9:16) in the composer. If Gemini returns a real-people refusal on an approved synthetic still, record the actual message. If quota permits, make one fresh-chat retry using concise motion-only wording. If the retry is refused, hold that item and fill its slot with the next approved backup while included usage remains. Prompt acceptance and refusal cause remain unverified until observed.
 
 ## Video prompt structure
+
+Use the [daily camera-angle rotation and TikTok safe-zone check](docs/maya-creative-brief.md#daily-run-maya-camera-angles-and-tiktok-safe-zone). Preserve the approved camera geometry and keep the product detail and full motion path inside the unobstructed center of the 9:16 frame. Leave clear space for TikTok's header, right-side buttons, bottom caption and Shop anchor. Validate the opening and widest movement with a UI overlay preview after rendering.
 1. Vertical 9:16, normally 7–10 seconds, authentic iPhone footage and natural light.
 2. Immediate first-second product-first visual hook, no slow introduction.
 3. Lock camera geometry to reference: camera height, distance, tilt, angle, mirror vs direct view, crop boundaries, subject placement and product frame occupancy.
