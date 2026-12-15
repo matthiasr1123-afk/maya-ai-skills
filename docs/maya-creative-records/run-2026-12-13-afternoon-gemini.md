@@ -158,3 +158,16 @@ The new blue-entryway still is 941×1672, SHA-256 `e11b746a62e804bdbe7cc3b0a3d84
 ```text
 Animate the supplied still as the exact first frame. In the first second, make a small weight shift so the trouser hems sway and a fold moves across the pullover. Ease back gently with a second smaller shift. Keep the coffee-brown color, fine cream stripes, ribbed neckline, loose sleeves, wide-leg cut, and mirror crop consistent. Hold the camera and phone position steady. Full-bleed 9:16 portrait, eight seconds, silent, no text or transitions.
 ```
+
+## Prepared Batch v4 intake checkpoint
+
+These recovered Gemini sources are assigned to existing prepared cards. Skip them in future editing and new posting-batch intake. Scheduling and publication are tracked separately.
+
+| Maya card | Gemini conversation ID | Original MP4 SHA-256 |
+| --- | --- | --- |
+| Q86 | `ed0ffd8a4d71e376` | `3a34c4ceaef09f1995db8af8ada4ba17a465cfc4b304bd0acae69b9a5eaef787` |
+| Q88 | `0d01b83d7366f18a` | `b3a33ca89595c82a3e1e8efebbb7fc189d92ad3ddcde35af2305fd1a539179e6` |
+| Q89 | `ae4fc0c6d6bb2428` | `c2623aee9cb05a6ba5162e44196c616034a9cff4d9c159c2f51b56e8354f6846` |
+| Q91 | `e7d5bcf7c38eebea` | `d76b5725464bf13f5312a486788cd72e56c0b67e305185d907553d6fe790b45b` |
+| Q92 | `7a6924e2487cf00b` | `f274d9075f5a2769ee21b7a7ed3b993d6722b646e31958d4c87cb61f32337989` |
+| Q93 | `3dca779b042cd74b` | `792c38feba7ac58a9ddcd03af94875d59847924bebdd69f4a8215d17d464a59d` |

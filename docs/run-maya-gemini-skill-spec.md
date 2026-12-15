@@ -11,3 +11,7 @@
 7. Save image ID, prompt version, actual conversation link, attempt result and QC evidence per creative. Update the learning log from observations only. Read back each record and report the pass, fail and pending counts. When resuming, reuse verified work and never resubmit a recorded attempt without checking its result first.
 
 Recovery seen December 9: Chrome reached Gemini and allowed the Mike account switch. TikTok and the Affiliate Center displayed a privacy error. Resume with signed-in Creator Marketplace evidence or exact offer screens for the account. No attachment method was tested on this run.
+
+### Existing footage and editing intake
+
+Before selecting, downloading or editing a Gemini source for a new Maya batch, check the current Posting Queue, Prepared Batch and [consumed-source registry](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/scripts/maya_consumed_sources.json). Exclude a match by Gemini conversation ID or original MP4 SHA-256, even when renamed or recovered through another path. Reuse the existing posting card. Prepared sources are already allocated for editing purposes. Their posting and receipt status stays independent.

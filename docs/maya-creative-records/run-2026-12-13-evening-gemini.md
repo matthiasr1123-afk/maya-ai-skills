@@ -49,3 +49,15 @@ optional new product creative test. Product ID `1732825726741353055`. [Exact sel
 ```text
 Animate the supplied still as the exact first frame. In the first second, take one clear diagonal half-step and gently turn so the silver skirt hem visibly swings across the rug. Step back to the starting stance and let the sweatshirt and skirt settle naturally, with a smaller return sway near the end. Preserve the heather texture, dropped shoulders, crew neck, fitted mermaid cut, full hem and exact mirror framing. No added slit. Fixed camera. 9:16 portrait, eight seconds, silent, no text or transitions.
 ```
+
+## Prepared Batch v4 intake checkpoint
+
+These recovered Gemini sources are assigned to existing prepared cards. Skip them in future editing and new posting-batch intake. Scheduling and publication are tracked separately.
+
+| Maya card | Gemini conversation ID | Original MP4 SHA-256 |
+| --- | --- | --- |
+| Q85 | `78cae4e07d8154cc` | `14a7df3372bea1f507b9985d2e3b9187500a32753d3dc79a7e0375fb70b3994d` |
+| Q87 | `517564bfe07e04ea` | `d5e33dc708fbfd6c610d363ef9749a17a4db16b46ecdb61c2fce0dd0eeb2ad18` |
+| Q90 | `71d4d64fe7940520` | `eb8a3bbbfdd9c6b0a84b4dd27bb9508936cf802f411eb8185845745b7b470870` |
+| Q94 | `77255bca7e1609a4` | `2784fd6a00f8297f5a6a4fd6f3e4c82d1a2579e5d21f8472f1ed7b461365a30f` |
+| Q95 | `4be8da66e2310092` | `81509ada4c21aef4fe28591c8672acda12c9c523452e397bcdfb9bfb9a08893a` |

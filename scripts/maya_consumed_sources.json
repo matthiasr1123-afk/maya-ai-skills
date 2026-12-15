@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "description": "Sources already placed in the prepared posting batch. Exclude from all new edit and intake batches.",
+  "sources": [
+    {
+      "queue_row": 85,
+      "gemini_conversation": "78cae4e07d8154cc",
+      "source_sha256": "14a7df3372bea1f507b9985d2e3b9187500a32753d3dc79a7e0375fb70b3994d",
+      "status": "prepared_for_posting"
+    },
+    {
+      "queue_row": 86,
+      "gemini_conversation": "ed0ffd8a4d71e376",
+      "source_sha256": "3a34c4ceaef09f1995db8af8ada4ba17a465cfc4b304bd0acae69b9a5eaef787",
+      "status": "prepared_for_posting"
+    },
+    {
+      "queue_row": 87,
+      "gemini_conversation": "517564bfe07e04ea",
+      "source_sha256": "d5e33dc708fbfd6c610d363ef9749a17a4db16b46ecdb61c2fce0dd0eeb2ad18",
+      "status": "prepared_for_posting"
+    },
+    {
+      "queue_row": 88,
+      "gemini_conversation": "0d01b83d7366f18a",
+      "source_sha256": "b3a33ca89595c82a3e1e8efebbb7fc189d92ad3ddcde35af2305fd1a539179e6",
+      "status": "prepared_for_posting"
+    },
+    {
+      "queue_row": 89,
+      "gemini_conversation": "ae4fc0c6d6bb2428",
+      "source_sha256": "c2623aee9cb05a6ba5162e44196c616034a9cff4d9c159c2f51b56e8354f6846",
+      "status": "prepared_for_posting"
+    },
+    {
+      "queue_row": 90,
+      "gemini_conversation": "71d4d64fe7940520",
+      "source_sha256": "eb8a3bbbfdd9c6b0a84b4dd27bb9508936cf802f411eb8185845745b7b470870",
+      "status": "prepared_for_posting"
+    },
+    {
+      "queue_row": 91,
+      "gemini_conversation": "e7d5bcf7c38eebea",
+      "source_sha256": "d76b5725464bf13f5312a486788cd72e56c0b67e305185d907553d6fe790b45b",
+      "status": "prepared_for_posting"
+    },
+    {
+      "queue_row": 92,
+      "gemini_conversation": "7a6924e2487cf00b",
+      "source_sha256": "f274d9075f5a2769ee21b7a7ed3b993d6722b646e31958d4c87cb61f32337989",
+      "status": "prepared_for_posting"
+    },
+    {
+      "queue_row": 93,
+      "gemini_conversation": "3dca779b042cd74b",
+      "source_sha256": "792c38feba7ac58a9ddcd03af94875d59847924bebdd69f4a8215d17d464a59d",
+      "status": "prepared_for_posting"
+    },
+    {
+      "queue_row": 94,
+      "gemini_conversation": "77255bca7e1609a4",
+      "source_sha256": "2784fd6a00f8297f5a6a4fd6f3e4c82d1a2579e5d21f8472f1ed7b461365a30f",
+      "status": "prepared_for_posting"
+    },
+    {
+      "queue_row": 95,
+      "gemini_conversation": "4be8da66e2310092",
+      "source_sha256": "81509ada4c21aef4fe28591c8672acda12c9c523452e397bcdfb9bfb9a08893a",
+      "status": "prepared_for_posting"
+    }
+  ]
+}

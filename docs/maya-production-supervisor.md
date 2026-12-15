@@ -87,3 +87,7 @@ Offline readiness uses the last verified product identity and depicted variant t
 Supply the exact upstream fields to the existing private posting package; the Mobile Scheduler reads one card at a time. Do not repeat a full inventory audit for unchanged, hash-bound evidence.
 
 The execution caption is the Posting Queue’s Creative caption and Hashtags joined in order. The historical Post caption column remains unchanged. Prior full playback, SHA-256, probe metadata and exact sound evidence can be reused when bound to the same Approved export. Keep native duplicate reconciliation and a verified conflict-free slot open until the evidence exists.
+
+## Sources already in a prepared posting batch
+
+Before selecting, downloading or editing a Gemini source for a new Maya batch, check the current Posting Queue, Prepared Batch and [consumed-source registry](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/scripts/maya_consumed_sources.json). Exclude a match by Gemini conversation ID or original MP4 SHA-256, even when renamed or recovered through another path. Reuse the existing posting card. Prepared sources are already allocated for editing purposes. Their posting and receipt status stays independent. The supervisor reports `already_in_posting_batch` before screening or rendering. Keep the registry alongside the supervisor executable.

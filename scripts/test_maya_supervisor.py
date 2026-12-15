@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from argparse import Namespace
+from unittest.mock import patch
 
 import maya_batch_edit as editor
 import maya_supervisor as supervisor
@@ -70,6 +72,25 @@ class ProductionTest(unittest.TestCase):
         return {"decision": "pass", "sha256": digest, "binding": binding, "full_playback": True,
                 "reviewer": "fixture", "evidence": "synthetic evidence", "checked_at": supervisor.now().isoformat(),
                 "checks": {name: True for name in (*supervisor.VISUAL_CHECKS, "edit")}}
+
+    def test_posting_batch_sources_skip_new_edits_by_hash_and_conversation(self):
+        registry = self.root / "consumed.json"
+        editor.write_json(registry, {"schema": 1, "sources": [{
+            "queue_row": 85, "source_sha256": self.digest, "gemini_conversation": "abc123"}]})
+        self.workspace.mkdir()
+        intake = self.root / "intake.json"
+        editor.write_json(intake, {"records": [{
+            "asset_id": "known-chat", "conversation_url":
+                "https://gemini.google.com/u/1/app/abc123?pageId=none"}]})
+        options = Namespace(intake=intake, sources=self.sources, only=None)
+        with patch.object(supervisor, "CONSUMED_SOURCES", registry):
+            self.assertEqual(supervisor.supervise(self.workspace, options), 0)
+        state = supervisor.read_json(self.checkpoint)
+        for asset in ("known-chat", f"source-{self.digest}"):
+            item = state["items"][asset]
+            self.assertEqual(item["status"], "already_in_posting_batch")
+            self.assertIn("Q85", item["next_action"])
+        self.assertEqual(list((self.workspace / "exports").iterdir()), [])
 
     def test_unidentified_existing_footage_reaches_approved_and_restarts(self):
         shutil.copyfile(self.motion, self.sources / "gemini_generated_video_duplicate.mp4")

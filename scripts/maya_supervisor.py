@@ -20,6 +20,7 @@ ERRORS = (KeyError, ValueError, OSError, TypeError, subprocess.SubprocessError)
 ASSET_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}\Z")
 HASH = re.compile(r"[0-9a-f]{64}\Z")
 GEMINI = re.compile(r"https://gemini\.google\.com/(?:u/\d+/)?app/([0-9a-f]+)\Z")
+CONSUMED_SOURCES = Path(__file__).with_name("maya_consumed_sources.json")
 RECORD_FIELDS = {
     "asset_id", "creative_record", "batch_id", "conversation_url", "conversation_aliases",
     "source_sha256", "source", "legacy", "prior_note", "reference", "image", "gemini",
@@ -29,7 +30,7 @@ RECORD_FIELDS = {
 CREATIVE_QA_VERSION = 1
 VISUAL_CHECKS = ("movement", "anatomy", "framing", "face_framing", "garment_integrity")
 TERMINAL = {"held", "rejected", "browser_resolved", "verified_upload", "publish_eligible",
-            "scheduled_verified"}
+            "scheduled_verified", "already_in_posting_batch"}
 
 
 def now():
@@ -293,10 +294,26 @@ def identity(record):
     url = record.get("conversation_url")
     urls = ([url] if url else []) + record.get("conversation_aliases", [])
     for candidate in urls:
-        match = GEMINI.fullmatch(candidate)
+        match = GEMINI.fullmatch(candidate.split('?', 1)[0].split('#', 1)[0])
         if not match:
             raise ValueError(f"Invalid Gemini conversation URL for {record['asset_id']}")
         yield match[1]
+
+
+def consumed_sources(path):
+    data = read_json(path)
+    if data.get("schema") != 1:
+        raise ValueError("Unsupported consumed-source registry schema")
+    hashes, conversations = {}, {}
+    for record in data["sources"]:
+        digest, conversation, row = (record[key] for key in
+                                     ("source_sha256", "gemini_conversation", "queue_row"))
+        if (not HASH.fullmatch(digest) or not re.fullmatch(r"[0-9a-f]+", conversation)
+                or type(row) is not int or row < 2 or digest in hashes or conversation in conversations):
+            raise ValueError("Invalid or duplicate consumed-source registry entry")
+        hashes[digest] = row
+        conversations[conversation] = row
+    return hashes, conversations
 
 
 def merge_intake(state, intake):
@@ -328,6 +345,7 @@ def merge_intake(state, intake):
 
 
 def supervise(root, options):
+    consumed_hashes, consumed_conversations = consumed_sources(CONSUMED_SOURCES)
     output = root / "exports"
     output.mkdir(exist_ok=True)
     checkpoint = root / "queue.json"
@@ -412,7 +430,13 @@ def supervise(root, options):
             elif aliases:
                 source = aliases[0]
             item["source"] = source
-            if (hashes[digest] > 1 or any(conversations[url] > 1 for url in identity(record))
+            source_conversations = tuple(identity(record))
+            used_queue_row = consumed_hashes.get(digest) or next((consumed_conversations[url]
+                for url in source_conversations if url in consumed_conversations), None)
+            if used_queue_row:
+                set_stage(item, "already_in_posting_batch",
+                          f"Reuse the existing Q{used_queue_row} card. Skip this source in new edits.")
+            elif (hashes[digest] > 1 or any(conversations[url] > 1 for url in source_conversations)
                     or receipts[record.get("drive", {}).get("id")] > 1
                     or native_ids[record.get("native", {}).get("id")] > 1):
                 set_stage(item, "duplicate_conflict", "Reconcile duplicate source, conversation or external ID in the private intake.")
