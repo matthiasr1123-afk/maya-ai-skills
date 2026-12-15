@@ -1,6 +1,6 @@
 # Run Maya Gemini videos · December 14, 2026 (Las Vegas)
 
-Four new 9:16 clips verified. One retry rendering. The initial leopard pilot `6dd7fde0a3f87143` received a real-people refusal and was replaced with a distinct waistband still after the taupe pilot passed. All submitted files were checked for portrait framing and each attachment and Portrait choice was verified in Mike's Gemini composer. The actual Sanuuchic and CHOUYATOU seller PNGs matched the manifest checksums and reached native image generation. The base used three existing-product slots (including retests) and two newer-product slots. Creator eligibility and native posting clearance are separate. No TikTok action.
+Five new 9:16 clips verified. The optional sixth is in preparation. The initial leopard pilot `6dd7fde0a3f87143` received a real-people refusal and was replaced with a distinct waistband still after the taupe pilot passed. All submitted files were checked for portrait framing and each attachment and Portrait choice was verified in Mike's Gemini composer. The actual Sanuuchic and CHOUYATOU seller PNGs matched the manifest checksums and reached native image generation. The base used three existing-product slots (including retests) and two newer-product slots. Creator eligibility and native posting clearance are separate. No TikTok action.
 
 ## 1. Halara taupe ribbed flares
 
@@ -28,7 +28,7 @@ Animate the supplied still as the exact first frame. In the first second, shift 
 
 ## 4. Sanuuchic coffee-brown lounge set
 
-new-product rotation, distinct treatment of an earlier test. Product ID `1732603722929508501`. [Seller reference](https://chatgpt.com/library?file_id=libfile_e4c03786da6c8191a21ed614e976d6df&account_id=personal). Submitted still SHA-256 `3795842ef879692937c9d6c0473dea1e2213e2a35a42b21f84c74c431141c09d`. [Gemini](https://gemini.google.com/u/1/app/517f47564af1501e?pageId=none). First chat c9324183b910c409 reported unusually high traffic and full capacity. Retry acknowledged, review pending.
+new-product rotation, distinct treatment of an earlier test. Product ID `1732603722929508501`. [Seller reference](https://chatgpt.com/library?file_id=libfile_e4c03786da6c8191a21ed614e976d6df&account_id=personal). Submitted still SHA-256 `3795842ef879692937c9d6c0473dea1e2213e2a35a42b21f84c74c431141c09d`. [Gemini](https://gemini.google.com/u/1/app/517f47564af1501e?pageId=none). First chat c9324183b910c409 reported unusually high traffic and full capacity. The retry passed 9:16 playback at 10 seconds with a visible opening step and a second step later. The cream stripe spacing and trouser shape stayed consistent.
 
 ```text
 Animate the supplied still as the exact first frame. Take one visible side step immediately so the brown striped trouser hems swing apart and the pullover drapes across the waist. Step back, then make a second smaller step before the end. Keep the thin cream stripe spacing, coffee brown color, ribbed crew neck, wide legs and neck-down crop. Locked camera, 9:16 portrait, eight seconds, silent, no overlays.
