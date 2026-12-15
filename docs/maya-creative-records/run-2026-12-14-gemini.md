@@ -1,6 +1,6 @@
 # Run Maya Gemini videos · December 14, 2026 (Las Vegas)
 
-Five new 9:16 clips verified. The optional sixth is in preparation. The initial leopard pilot `6dd7fde0a3f87143` received a real-people refusal and was replaced with a distinct waistband still after the taupe pilot passed. All submitted files were checked for portrait framing and each attachment and Portrait choice was verified in Mike's Gemini composer. The actual Sanuuchic and CHOUYATOU seller PNGs matched the manifest checksums and reached native image generation. The base used three existing-product slots (including retests) and two newer-product slots. Creator eligibility and native posting clearance are separate. No TikTok action.
+Five new 9:16 clips verified. The optional sixth was submitted and accepted for rendering. The initial leopard pilot `6dd7fde0a3f87143` received a real-people refusal and was replaced with a distinct waistband still after the taupe pilot passed. All submitted files were checked for portrait framing and each attachment and Portrait choice was verified in Mike's Gemini composer. The actual Sanuuchic and CHOUYATOU seller PNGs matched the manifest checksums and reached native image generation. The base used three existing-product slots (including retests) and two newer-product slots. Creator eligibility and native posting clearance are separate. No TikTok action.
 
 ## 1. Halara taupe ribbed flares
 
@@ -41,3 +41,22 @@ new-product rotation, distinct treatment of an earlier test. Product ID `1732849
 ```text
 Animate the supplied still as the exact first frame. Bring the outward foot back to center in the first second, then take a short side step so both colorful knit hems and the cardigan edge visibly swing. Return and settle naturally. Keep every button and stripe, the original knit texture, wide-leg length and neck-down crop. Fixed 9:16 camera, eight seconds, silent, no text.
 ```
+
+## 6. Wake Seasons woodland camo set
+
+Optional newer-product treatment. Product ID `1732299461191438526`. The [exact seller reference](https://chatgpt.com/library?file_id=libfile_ad587f9b168c81919bde8ea4a31f290f&account_id=personal) reached native image generation and matched checked SHA-256 `bf842e180e19aaac709b540ea340d04c1a9be41731b119977b18b181fd0526db`. The porch treatment removes the handheld cup from the earlier car setup. The submitted still measured 941×1671 and its SHA-256 is `b756ce6deb18f6a170161083564d991a8c02c1d7136158569845561b05b245bb`. The attachment and explicit Portrait setting were verified before Send. [Gemini receipt](https://gemini.google.com/u/1/app/997e62ebf34e6e2d?pageId=none). Gemini acknowledged the render. Playback pending.
+
+```text
+Animate the supplied still as the exact first frame. In the first second begin a clear diagonal step toward the edge of the brick path, then return to the starting stance so the short hems and tee fabric visibly swing. Add a smaller step in the other direction before settling. Keep the exact woodland print, sleeve and shorts length, small centered pale tag and original neck-down crop. Fixed camera, 9:16 portrait, eight seconds, silent, no UI, text or transitions.
+```
+
+## Draft creative captions for review during editing
+
+| Clip | Caption | Tags |
+| --- | --- | --- |
+| Taupe flares | these flares with white sneakers | #flaredpants #ribbedpants #carfitcheck #neutraloutfit #outfitinspo |
+| Leopard | charcoal leopard wins again 🖤 | #leopardprint #matchingset #animalprint #fitcheck #outfitinspo |
+| Aria jeans | the back pockets on these | #missmejeans #bootcutjeans #denimoutfit #embroideredjeans #outfitinspo |
+| Brown striped set | coffee brown stripes 🤎 | #stripedset #loungewearset #brownoutfit #matchingset #outfitinspo |
+| Rainbow knit | these rainbow stripes 🌈 | #rainbowknit #cardiganset #knitoutfit #matchingset #outfitinspo |
+| Woodland camo | camo and sneakers today | #woodlandcamo #camoset #shortsset #sneakerstyle #outfitinspo |
