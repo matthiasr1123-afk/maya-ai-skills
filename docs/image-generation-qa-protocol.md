@@ -23,6 +23,8 @@ One on-demand "Run Maya" command produces five **separate** accurate 9:16 photos
 
 ## Final review before delivering a Maya batch
 
+Apply the [daily camera-angle rotation and TikTok safe-zone check](maya-creative-brief.md#daily-run-maya-camera-angles-and-tiktok-safe-zone). Compare the still and planned motion to an on-phone 9:16 overlay preview. Check that featured product details stay clear of the top header, right-side engagement stack, lower Shop anchor and caption. Reframe and recheck any overlap before approval.
+
 - Review each final PNG at full size against its exact source. Check every visible limb from shoulder to hand, including sleeves, wrists and frame edges. Reject extra, disconnected or unintentionally cropped limbs. Check product color, texture and pattern, seams, tag size and placement, drawstrings, framing and the actual export dimensions.
 - For a zoom-out with two frames, use the same composition and pose in both. Derive the opener from the verified wide frame so the plaid, folds and background match through the reveal.
 - Read each Gemini prompt against the final PNG or frame pair. Check that the described movement stays within the available framing, keeps the product visible and matches the supplied frames. Fix any image or prompt failures and review the revised version before delivery.
