@@ -12,7 +12,7 @@ Five base clips verified in Mike’s signed-in Gemini desktop app. Each played i
 | Sanuuchic stripes, newer retest | [Sage laundry](https://gemini.google.com/u/1/app/852fe8d9c5e638cf) | Opening foot reset then pullover hem sweep, later side turn and step. |
 | Vanshee gray maxi, newer retest | [Coral-rug mirror](https://gemini.google.com/u/1/app/7a8951198ac1dfa6) | Early toe sweep and hem movement, free-hand adjustment, then later stepping and hem swing. |
 
-Gemini displayed its included-video reset for **December 16 at 12:23 p.m. Las Vegas**. Rainbow knit remains the optional sixth, with its exact attached-source lineage, starting still and prompt in the checkpoint below. Recover this saved input after the reset before making any extra variation.
+Gemini displayed its included-video reset for **December 16 at 12:23 p.m. Las Vegas**. The optional sixth completed after reset using its saved still and prompt. The verified batch has six clips, three proven treatments and three newer retests with the optional slot included.
 
 ## Initial checkpoint
 
@@ -77,7 +77,10 @@ Animate the supplied still as frame one in portrait 9:16. Within the first secon
 
 ## CHOUYATOU rainbow set
 
-Shop ID `1732849091297841545`. Optional newer retest, frontal fit check, navy mudroom and cream shoes. Still and prompt staged, Gemini submission pending.
+Shop ID `1732849091297841545`. Optional newer retest, frontal fit check, navy mudroom and cream shoes. Completed after the reset. The saved still was successfully attached to the signed-in desktop Gemini composer, Portrait was selected before submission, and Gemini rendered on the first submitted attempt.
+
+- [Verified Gemini render](https://gemini.google.com/u/1/app/4cc009dd71e35213). Download verified at 720 × 1280 and 10.03 seconds. The opening step swings the hems, the turn and hand sweep show the cardigan fit, and a returning step shows both pant legs. Sampled frames preserve the rainbow knit, button row and phone-covered framing.
+- Export `maya-rainbow-knit-2026-12-16.mp4` · SHA-256 `ded993fb72b4c0602f2245b2b4d001edc81da47a638ba8a2d3b2f6afccddb86b`.
 
 - Source `Maya-Reference-CHOUYATOU-Rainbow-Knit-Cardigan-Set.png` · SHA-256 `a64ff1de9e143cea80245ec122c1dc97d71be977f1995260c4ceca45a24ae80b`.
 - Still `exec-1bfc154b-5977-4c74-b76f-8983248daf96.png` · SHA-256 `0a70661cce6aaeaae4b06474d6967598939ff8fdeca659d6c3097630ee85a0fc`.
