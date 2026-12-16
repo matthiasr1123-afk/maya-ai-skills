@@ -61,6 +61,8 @@ Return a brief execution record with actual assets, rationale, verified outputs 
 
 ## Daily Run Maya camera angles and TikTok safe zone
 
+**Start with a winning reference angle.** For each standard Run Maya shot, pick a saved, owner-approved or performance-backed visual reference that shows the right product detail. Preserve its camera height, distance, tilt, crop, product size in frame and the action that makes the detail easy to see. Give the shot a Maya twist with a fresh background, lighting, coordinated styling, shoes, jewelry or one simple accessory. Change the look and keep the featured seller garment exact. Rotate among the existing reference angles for variety. Use small framing adjustments for garment visibility and the TikTok safe zone. Reserve a new camera angle for a separately requested experiment, and record the reference and the specific twist in the shot plan.
+
 Use these owner-selected pants references in the manual and scheduled Run Maya shot rotation. When the batch includes suitable bottoms, use at least one of these treatments and rotate between them across runs. Pick an angle by the buyer detail it reveals. Record the reference filename, angle, starting crop, first-second action and buyer detail in the shot plan before rendering. Use original Maya scenes and the exact seller garment. Carry over camera height, distance, tilt, crop and positioning from the reference where compatible with the safe zone. References are still screenshots. The opening actions below are proposed Maya treatments. Visible counts are snapshot likes, with no same-age or sales comparison.
 
 | Reference | Camera setup | Suggested opening |
