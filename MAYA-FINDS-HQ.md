@@ -33,6 +33,8 @@ Eight stages: selected → mapped → image inspected → Gemini original inspec
 
 ## Run Maya camera-angle rotation and safe zone
 
+For the next batch and future Run Maya runs, start with a saved winning reference angle for each shot. Keep its camera height, distance, tilt, crop, product size and the movement that demonstrates the product. Add a small Maya twist through the setting, lighting, coordinated outfit or accessories. Rotate the saved angles across the batch. See the [creative brief](docs/maya-creative-brief.md#daily-run-maya-camera-angles-and-tiktok-safe-zone) for how to document the reference and variation.
+
 For every daily Run Maya, use the [three owner-selected pants camera references and TikTok safe-zone check](docs/maya-creative-brief.md#daily-run-maya-camera-angles-and-tiktok-safe-zone). Use a reference treatment when suitable and rotate it across runs. Keep seller-identifying details and the full motion path clear of the top header, right-side engagement buttons and lower Shop and caption overlays. Verify the opening, widest movement and final cut before marking footage ready.
 
 ## December 12 — Publishing incident update
