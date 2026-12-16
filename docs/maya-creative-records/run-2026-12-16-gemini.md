@@ -1,5 +1,21 @@
 # Run Maya Gemini · December 16, 2026 morning · Las Vegas
 
+## Desktop recovery · December 16, 2026
+
+Five base clips verified in Mike’s signed-in Gemini desktop app. Each played in 9:16 portrait at 10 seconds. All five showed opening garment action and at least two distinct movements. The initial seated leopard stays held. The earlier unconfirmed taupe retry was recovered as a [capacity failure](https://gemini.google.com/u/1/app/f93492bc8e9b03b4), then a fresh redo eventually finished and passed. No TikTok submission or paid upgrade.
+
+| Slot | Gemini render | Observed motion |
+| --- | --- | --- |
+| Halara taupe, proven | [Porch flares](https://gemini.google.com/u/1/app/eeffd550b4568e15) | Opening crossed step with hem swing, later forward step at around 7 seconds, button and both flares visible. Full Gemini playback reached 10 seconds. |
+| Standing charcoal leopard, proven | [Cobalt room](https://gemini.google.com/u/1/app/5a871db85b58033e) | Released hem, hand across thighs, and side turn during the second half. Lower face briefly enters the top edge on the turn. |
+| Seated charcoal leopard, proven | [Car-seat redo](https://gemini.google.com/u/1/app/b331eca919e076ed) | Early thigh brush, raised knee by 2 seconds, alternate knee position by 6 seconds, hand passes across fabric through later frames. |
+| Sanuuchic stripes, newer retest | [Sage laundry](https://gemini.google.com/u/1/app/852fe8d9c5e638cf) | Opening foot reset then pullover hem sweep, later side turn and step. |
+| Vanshee gray maxi, newer retest | [Coral-rug mirror](https://gemini.google.com/u/1/app/7a8951198ac1dfa6) | Early toe sweep and hem movement, free-hand adjustment, then later stepping and hem swing. |
+
+Gemini displayed its included-video reset for **December 16 at 12:23 p.m. Las Vegas**. Rainbow knit remains the optional sixth, with its exact attached-source lineage, starting still and prompt in the checkpoint below. Recover this saved input after the reset before making any extra variation.
+
+## Initial checkpoint
+
 Checkpoint. Zero videos passed. One portrait render was made and held for an overly static ending. Two subsequent pilots explicitly hit Gemini capacity. A single taupe retry was sent and remains unverified because the Mac session disconnected. Keep the supplied source images and prompts for resumption. Recover the existing retry before sending anything new. If it passes, continue the remaining base slots. Rework the seated leopard ending with a distinctly visible second knee and hand reposition through the final frame. Attempt rainbow only after five pass.
 
 Planned base mix is three proven treatments across two documented products and two newer-product retests. The selected formats preserve saved angles, with modest changes to settings and styling. Each listed visual reached native still generation. An attached still reached Gemini for the three named pilot chats. Current TikTok eligibility and final overlays were outside the generation review.
