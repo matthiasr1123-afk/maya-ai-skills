@@ -1,6 +1,6 @@
 # Maya Gemini download reconciliation · December 16, 2026 · Las Vegas
 
-Eleven byte-verified originals saved together in workspace folder `Gemini-New-Undownloaded-2026-12-16`. All eleven are 720 × 1280, 10.03 seconds. No edits, uploads, or TikTok actions. Status: partial history scan. Google presented an access-verification page in the older group. Some more recent native save messages also had no corresponding local receipt. Resume using the exact links below and recheck Drive, the ledger and the destination before downloading again.
+Eighteen byte-verified portrait originals saved together in workspace folder `Gemini-New-Undownloaded-2026-12-16`. All eleven are 720 × 1280, 10.03 seconds. No edits, uploads, or TikTok actions. Status: partial history scan. Google presented an access-verification page in the older group. Some more recent native save messages also had no corresponding local receipt. Resume using the exact links below and recheck Drive, the ledger and the destination before downloading again.
 
 ## Reconciliation evidence
 
@@ -70,3 +70,24 @@ Also reconcile the recent chats where Gemini showed a desktop save message or a 
 - [Still Animation Request](https://gemini.google.com/u/1/app/ee86478205ca4dd4)
 - [Subtle Thigh Brush Animation](https://gemini.google.com/u/1/app/d0295d8c1c2daa0e)
 - [Woodland Print Animation](https://gemini.google.com/u/1/app/fb13308b5cdd7b98)
+
+## Owner-cleared verification and resumed checks
+
+This supersedes the Google verification and pending states above. The owner cleared the challenge. Plush Cable-Knit Lounge Pants and Fashion Outfit Video Prompt contain text responses without downloadable video. Seven additional distinct portrait originals were copied into the same intake folder and full-decode verified. Five distinct landscape originals remain in Downloads outside the portrait intake. Source hashes checked against the prior local, Drive and posting records returned no matches. No edits, uploads or posts.
+
+| Gemini chat | Original filename | SHA-256 | Disposition |
+| --- | --- | --- | --- |
+| [Outfit Clip Generation](https://gemini.google.com/u/1/app/aa5dbb3a4b757ba2) | `gemini_generated_video_400d5529.mp4` | `44976c79f9519910c3016647e76500056dc717675b86632e985cecb3b0fc6e92` | Kept |
+| [Fashion Outfit Clip](https://gemini.google.com/u/1/app/7648ad4cbe03caa3) | `gemini_generated_video_d9cfe228.mp4` | `d78f6f536bc2186eea40bf89ffd37717410f41c453fca32914ae2acfb7faab51` | Kept |
+| [Faux Model Outfit Video](https://gemini.google.com/u/1/app/b9ad24349fc9ce35) | `gemini_generated_video_aeb2e15e.mp4` | `4137ad25aea2936bda885f6a6a37053ba87aabfed0af32199fb9ef22a569c212` | Kept |
+| [Green Kitchen Outfit](https://gemini.google.com/u/1/app/21e76452b01417bc) | `gemini_generated_video_720eb898.mp4` | `0db0d22e8126ace6f34c33be67d818b585bd3f25541ec418154bf0e2118b0f49` | Kept |
+| [Mustard Cargo Video](https://gemini.google.com/u/1/app/f17cb1f5ed56c3e8) | `gemini_generated_video_c2252ccd.mp4` | `bfc62cce2ce3b9882de27b436aa98a736bcae9ffd5be0b0828436a5b49e236de` | Kept |
+| [Corduroy Outfit Video](https://gemini.google.com/u/1/app/ee58bdfb7ed91821) | `gemini_generated_video_b4697a10.mp4` | `0a9e3400e297f30482450cd71e176966b1318b1c6f0e1c2f364f75ba11e59229` | Kept |
+| [Outfit Video Generation](https://gemini.google.com/u/1/app/7fbad26ec1cd5d8b) | `gemini_generated_video_5b38923a.mp4` | `0baa016fdc01993b25d9af7380656b0fe62813438eb41bd395e6b202e5d581d7` | Kept |
+| [Denim Outfit Video](https://gemini.google.com/u/1/app/ae3b16ed6ea935ac) | `gemini_generated_video_b7030bee.mp4` | `45723d595d1552e3cd33c16c0774054a2a47f5156525c59ad858e8a1116bc622` | Landscape held in Downloads |
+| [Outfit Clip Generation](https://gemini.google.com/u/1/app/e4228eb1609feb97) | `gemini_generated_video_ef50de56.mp4` | `1abbfb7e447a6b23680c0eb09d6f211158126a54a67547668e9fadd5d0d3dc94` | Landscape held in Downloads |
+| [Plaid Dress Outfit Clip](https://gemini.google.com/u/1/app/ceca0fd000a5bdf3) | `gemini_generated_video_6410c1ef.mp4` | `fc212c8512e19e07efdb0c5ce650e31273ec7603571b40edd42c2ec0e497dbb6` | Landscape held in Downloads |
+| [Fashion Outfit Clip](https://gemini.google.com/u/1/app/84a83502f49ce49e) | `gemini_generated_video_66ecdb3c.mp4` | `7ce9ce686fe763f72611c4e9e953ca929f2a4ba137b0abecdd6c71a4de37d036` | Landscape held in Downloads |
+| [AI Outfit Video](https://gemini.google.com/u/1/app/03fe4713e7d223f9) | `gemini_generated_video_9f3aff7b.mp4` | `0d9b84bfb19997f6ff73ee15d300eb8519388e63e58a75e93eb5d3ef9051d9a3` | Landscape held in Downloads |
+
+Recent retries recovered local matches for Portrait Animation Request, Ribbed Fabric Animation, Rainbow Knit Animation, Still Animation Request, Subtle Thigh Brush Animation and Woodland Print Animation. Some browser receipts arrived while the next chat was open. Do not claim an exact join for Cardigan Animation Instructions or Sneaker Animation Prompt from those receipts. The next historical segment is covered by the December 10 source ledger through its inclusive checkpoint. Earlier Maya history has not been exhaustively verified.
