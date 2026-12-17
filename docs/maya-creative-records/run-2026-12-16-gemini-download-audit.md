@@ -1,6 +1,6 @@
 # Maya Gemini download reconciliation · December 16, 2026 · Las Vegas
 
-Fifty-four byte-verified portrait originals saved together in workspace folder `Gemini-New-Undownloaded-2026-12-16`. All eleven are 720 × 1280, 10.03 seconds. No edits, uploads, or TikTok actions. Status: partial history scan. Google presented an access-verification page in the older group. Some more recent native save messages also had no corresponding local receipt. Resume using the exact links below and recheck Drive, the ledger and the destination before downloading again.
+Seventy-two byte-verified portrait originals saved together in workspace folder `Gemini-New-Undownloaded-2026-12-16`. All eleven are 720 × 1280, 10.03 seconds. No edits, uploads, or TikTok actions. Status: partial history scan. Google presented an access-verification page in the older group. Some more recent native save messages also had no corresponding local receipt. Resume using the exact links below and recheck Drive, the ledger and the destination before downloading again.
 
 ## Reconciliation evidence
 
@@ -148,3 +148,34 @@ The next eighteen portrait MP4s matched no prior Work local, Drive, or posting-r
 | [Burgundy Plaid Fashion Clip](https://gemini.google.com/u/1/app/9d315a1ea2c51ae2) | `gemini_generated_video_050c356d.mp4` | `9717277303659bc56d1841aa480bedaab506e6ecc3e107b061b0036561a5d8fa` |
 
 In this segment Taupe Pants Video has no unambiguous new receipt and Vertical Product Video did not load a completed control. Video Generation Request Refused and the two couple photo chats showed no video download. Starting with [Cognac Seat Outfit Video](https://gemini.google.com/u/1/app/954ef288c6cea6e3), additional downloads through [AI Fashion Outfit Video Generation](https://gemini.google.com/u/1/app/c4232b2d0f55f94a) remain in reconciliation. Earlier history remains open.
+
+## Next archival receipt group
+
+Eighteen further distinct Maya portraits were matched with the file-save timeline and photographed product/setting, compared against prior files and source records, and added unchanged. Four two-person outdoor winter clips remain in Downloads outside the Maya folder because their account attribution could not be established. No editing or posting.
+
+| Gemini chat | Original filename | SHA-256 | Status |
+| --- | --- | --- | --- |
+| [Cognac Seat Outfit Video](https://gemini.google.com/u/1/app/954ef288c6cea6e3) | `gemini_generated_video_03676b57.mp4` | `aa38c4333089adb4f4fb1b445de7acc1651ac6223a672fce8532e4fa8dd0314f` | Kept |
+| [Burgundy Plaid Dress Fit Check](https://gemini.google.com/u/1/app/9400411d56883fd1) | `gemini_generated_video_a140ca6a.mp4` | `ae55cd4a7ea8f5154411e0c7dae08e44f095427eded7909fb8c0aaed924d2cfc` | Kept |
+| [Vertical Textured Fashion Video Generation](https://gemini.google.com/u/1/app/c3ce1173ca0d68f6) | `gemini_generated_video_6d9e0390.mp4` | `e9d227ee6ee390112b64a59caf02fc6fe6af93418c27df12907a68c814eb805f` | Kept |
+| [Car-Seat Fit Check Video Generation](https://gemini.google.com/u/1/app/d275df716d1cc59e) | `gemini_generated_video_6998fa02.mp4` | `ee89775262f5367454b0f07cd1b49c53e71b7d4ae9e5c119f23b23528f911426` | Kept |
+| [Outfit Fit Check Animation](https://gemini.google.com/u/1/app/b7b9e4bdb8a96b2) | `gemini_generated_video_e1eb7012.mp4` | `97c2dab171420c1c2ced1be8b0a717a65b2d0eb51684cc2d968c8c5cd821e0dc` | Kept |
+| [Burgundy Outfit Camera Drift](https://gemini.google.com/u/1/app/006c521f001800df) | `gemini_generated_video_9d25ea30.mp4` | `2430a0eb826b184277ac187c6d9cef5a56fd6c0f1770b1807f0c9b3579379e83` | Kept |
+| [Vertical Fit Check Video Generation](https://gemini.google.com/u/1/app/02d5d49215e46a23) | `gemini_generated_video_db2696e7.mp4` | `09d443d4a3580eece3ca53b80d5a2a23150c6d017d1288f3688cd1e80b47ce38` | Kept |
+| [Vertical Mirror Fit Check Video](https://gemini.google.com/u/1/app/b26070a98570e6ac) | `gemini_generated_video_522c4152.mp4` | `299438426e20cb194c40f27970947dff485d7c625f9fec29570a12aa5bb1a6ed` | Kept |
+| [First Of batch 11/29](https://gemini.google.com/u/1/app/1c96ae500f7de45e) | `gemini_generated_video_8396ce26.mp4` | `aeca4cdab92274a127ac0f51320c352ce51cba076b0c7b7b0cad8e181ee30421` | Kept |
+| [Holiday Lights Vertical Video Generation](https://gemini.google.com/u/1/app/7c040b53231e9bd3) | `gemini_generated_video_64059e31.mp4` | `49103ed7ea9e15c2258b42eacce11625d8cb64ba07167a4e19758b9d57b19958` | Account attribution hold for two-person winter source |
+| [Vertical Winter Walk Video Generation](https://gemini.google.com/u/1/app/3a748fa6c2c64dfe) | `gemini_generated_video_6edb9c4b.mp4` | `8bec911566b1950d4570aaf8ec4dc34bf5cd337bbc213de812c3e4a855ffe450` | Account attribution hold for two-person winter source |
+| [Snowy Evening Winter Walk](https://gemini.google.com/u/1/app/ace7e871ec91ba25) | `gemini_generated_video_9911a890.mp4` | `962e0a68336e4a4b591de5fb78b174026cf820d8852463caf53d26d1b0a8c353` | Account attribution hold for two-person winter source |
+| [Snowy Street Walk Video Generation](https://gemini.google.com/u/1/app/a311d1974aee8940) | `gemini_generated_video_3549f098.mp4` | `9241b73d134ffd5f7f05d01a1e18cf1f4d6f3ba10aa34947a7667b68f28640c4` | Account attribution hold for two-person winter source |
+| [AI Outfit Video Generation](https://gemini.google.com/u/1/app/79eb5b8100b53e7c) | `gemini_generated_video_55ec364d.mp4` | `5c81bb7a7165eae6e93216fcf0e743090a801f5c400476c555ebdf431167a254` | Kept |
+| [Gym Mirror Fit Check Video](https://gemini.google.com/u/1/app/a29a0c842e87aecb) | `gemini_generated_video_0e2374aa.mp4` | `c65c50a641883b34983f13251ef37d913b539eb23329328d6cca8c26e35ff97e` | Kept |
+| [Burgundy Velvet Dress Animation Video](https://gemini.google.com/u/1/app/d4d87b95c0015962) | `gemini_generated_video_6eb18ba5.mp4` | `887935070aed3a69a152626dec515d25ac4a2a557564a91b08896c4bd3e9cca1` | Kept |
+| [AI Fashion Mirror Fit Check](https://gemini.google.com/u/1/app/ac73de2c253660d3) | `gemini_generated_video_5d653660.mp4` | `49d45a577820d762abe16022122543a46bc1f198d89d7fbf092fcaed297f40f3` | Kept |
+| [Knee Denim Close-Up Video](https://gemini.google.com/u/1/app/b392f1722d42ce10) | `gemini_generated_video_b54d4f72.mp4` | `995b6652af76811892642711b5054fed56fa72538ff93037ccd603cf477b0f77` | Kept |
+| [Vertical Fit Check Video Generation](https://gemini.google.com/u/1/app/96b9be1993c2f3c8) | `gemini_generated_video_a8c00409.mp4` | `13a0736d0feadeea603e508fe70b0fe8f573ada5a95b896f2fc3e07cb4fe45f3` | Kept |
+| [Image Animation Request and Confirmation](https://gemini.google.com/u/1/app/300da02e723cd24a) | `gemini_generated_video_db446a80.mp4` | `675391aa3d2693fd18b9b962ca226fc14adaa97167193dec1fb097eca45ed6c6` | Kept |
+| [AI Fashion Outfit Video Generation](https://gemini.google.com/u/1/app/6ea840a1d523dda5) | `gemini_generated_video_f05f07a9.mp4` | `df50308603ba6272195cd228cfa224f3f88e6b47eebbaaeb6d728cc47aa0bb1e` | Kept |
+| [AI Fashion Outfit Video Generation](https://gemini.google.com/u/1/app/c4232b2d0f55f94a) | `gemini_generated_video_6e2245ec.mp4` | `a31d8c88ffb71d2cb713d2c39a3e11959914322a0f6ba117b3bc12af53a5310f` | Kept |
+
+Further download actions ran from [Outfit Video Generation Request](https://gemini.google.com/u/1/app/4b2d963948ba246e) through [Skier Print Pants Video Generation](https://gemini.google.com/u/1/app/3fd962babc021453). Reconcile those local receipts before downloading them again. Earlier history still open.
