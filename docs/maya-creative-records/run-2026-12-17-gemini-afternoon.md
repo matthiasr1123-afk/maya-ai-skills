@@ -15,3 +15,5 @@ Both close leopard source chats received an explicit real-person refusal and are
 | Heather gray maxi | 1732825726741353055 | https://gemini.google.com/u/1/app/aa4a97f5edba39a1 | pending | pending | render in progress |
 
 Mix deviated due to two leopard refusals; no fresh exact-offer commerce or live attachment check. Preserve offline source-only status.
+
+05th verified: Gray maxi source gemini_generated_video_37552d53.mp4 SHA256 6c159f1c72f872c6a1a5abcd6a37101338b7b493681eb05f689db764e2bcff41, 720x1280 10s, cuff movement, turn and steps. Total 5 passes afternoon. Bonus camo 1732299461191438526 corrected faceless porch still submitted; URL pending. First bonus still rejected before send for full face. Fine label detail not independently verified. No quota warning.
