@@ -1,6 +1,6 @@
 # Maya Gemini download reconciliation · December 16, 2026 · Las Vegas
 
-Eighteen byte-verified portrait originals saved together in workspace folder `Gemini-New-Undownloaded-2026-12-16`. All eleven are 720 × 1280, 10.03 seconds. No edits, uploads, or TikTok actions. Status: partial history scan. Google presented an access-verification page in the older group. Some more recent native save messages also had no corresponding local receipt. Resume using the exact links below and recheck Drive, the ledger and the destination before downloading again.
+Thirty-six byte-verified portrait originals saved together in workspace folder `Gemini-New-Undownloaded-2026-12-16`. All eleven are 720 × 1280, 10.03 seconds. No edits, uploads, or TikTok actions. Status: partial history scan. Google presented an access-verification page in the older group. Some more recent native save messages also had no corresponding local receipt. Resume using the exact links below and recheck Drive, the ledger and the destination before downloading again.
 
 ## Reconciliation evidence
 
@@ -91,3 +91,33 @@ This supersedes the Google verification and pending states above. The owner clea
 | [AI Outfit Video](https://gemini.google.com/u/1/app/03fe4713e7d223f9) | `gemini_generated_video_9f3aff7b.mp4` | `0d9b84bfb19997f6ff73ee15d300eb8519388e63e58a75e93eb5d3ef9051d9a3` | Landscape held in Downloads |
 
 Recent retries recovered local matches for Portrait Animation Request, Ribbed Fabric Animation, Rainbow Knit Animation, Still Animation Request, Subtle Thigh Brush Animation and Woodland Print Animation. Some browser receipts arrived while the next chat was open. Do not claim an exact join for Cardigan Animation Instructions or Sneaker Animation Prompt from those receipts. The next historical segment is covered by the December 10 source ledger through its inclusive checkpoint. Earlier Maya history has not been exhaustively verified.
+
+## Older history after the December 10 ledger
+
+Twenty-one distinct portrait files were recovered in the first group beyond the previous inclusive cutoff. Their SHA-256 values did not match local, Drive, or mapped posting records. Frame comparisons cleared the eighteen included here as distinct footage. Three hoodie sources are retained in Downloads only while retirement/product mapping is unresolved. Source association uses the native chat title, local file save time and visible garment/scene. No edit or posting activity.
+
+| Exact Gemini chat | Original filename | SHA-256 | Disposition |
+| --- | --- | --- | --- |
+| [Floral Pants Fit Check](https://gemini.google.com/u/1/app/7b3ea23341c00df4) | `gemini_generated_video_97266fe0.mp4` | `c7862a2ef5e9ebadbc181ac1e7d561fe5de1f4a95998de517359ad8fd5a33b40` | Kept |
+| [Plaid Dress Reveal](https://gemini.google.com/u/1/app/500a795e01f91fcd) | `gemini_generated_video_68e90e5b.mp4` | `aa20966af4b0f260a1b4730793537f4627dcc476b702c966d30dcc8f851dfaf4` | Kept |
+| [Vertical Fit Check](https://gemini.google.com/u/1/app/e559b605b73068ed) | `gemini_generated_video_a1ff8a69.mp4` | `0f1a8031873866cba82ab5afae73cd3f9cd59a7c38b37bd3e0118c4898b7f1d7` | Kept |
+| [Plaid Dress Reveal](https://gemini.google.com/u/1/app/29d84ecae909ea5b) | `gemini_generated_video_c53209b6.mp4` | `40591b87603c41076b03477e61e252e012268a5c42eafd9f3989229f9a9d4289` | Kept |
+| [Portrait Video Generation](https://gemini.google.com/u/1/app/6904335f6f170fd4) | `gemini_generated_video_8028fa04.mp4` | `709d6f9e312e5bd049a9c91cf32ccbcc5b2e5d8e09e0351853c9457371b5d889` | Kept |
+| [Leopard Print Portrait Video](https://gemini.google.com/u/1/app/916a87e72f9658c1) | `gemini_generated_video_1e75797a.mp4` | `66f1fe0d399c964778490d6ec79398d4f16c1249de9aa0a167b6d36e78040f5f` | Kept |
+| [Cobalt Jacket Fit Check](https://gemini.google.com/u/1/app/6a975ef44e4d4001) | `gemini_generated_video_8ef5541f.mp4` | `b7db6371af7c775df6cff6dc80eabf73f672166889c1b9071c007c96484d2db7` | Kept |
+| [Woodland Fit Check](https://gemini.google.com/u/1/app/860f76bad5063a17) | `gemini_generated_video_7947ed2f.mp4` | `660ddd21ada6e3c9978ca91784041b3ff14d6ee01729bad226d4a8cc3b295184` | Kept |
+| [Hoodie Product Video](https://gemini.google.com/u/1/app/600b12152a52462b) | `gemini_generated_video_15854a94.mp4` | `33cabe73843f0fd68e264c3baf84e3c93191a0418f7ce81d389fda662d561ef8` | Hoodie hold pending product identification |
+| [Cobalt Jacket Fit Check](https://gemini.google.com/u/1/app/bf8390f555597e8b) | `gemini_generated_video_4a522eee.mp4` | `91aa1a3193c8418e15e8af990a5264ada67bb0f95be5bc68bb9679ff1c26397f` | Kept |
+| [Woodland Outfit Fit Check](https://gemini.google.com/u/1/app/1d8f4ec89a112257) | `gemini_generated_video_cd4aa351.mp4` | `fad917708aca9cde2bc91a4a8ef0bbc1cd41d188ee7ede9375c72593d48191ea` | Kept |
+| [Charcoal Leopard Fleece Fit Check](https://gemini.google.com/u/1/app/1a252af313c6d536) | `gemini_generated_video_5616aeea.mp4` | `85093dd1d6ab32d67f8b7015b2dbcca4ac1bb5956dbb104888462f1ca3ee6f37` | Hoodie hold pending product identification |
+| [Fleece Fit Check](https://gemini.google.com/u/1/app/54c1eb7444dc0258) | `gemini_generated_video_8395f9de.mp4` | `582cfa38b8935bc1f42e91a30d84a0436f951306c51552008e7678fc9ec213c8` | Kept |
+| [Gym Mirror Fit Check](https://gemini.google.com/u/1/app/2ed7c1aedba5c113) | `gemini_generated_video_eebf53f8.mp4` | `369a3de561a97a6d9de98867238259a8966ea0501437b630dc301494e4df6ff7` | Kept |
+| [Woodland Print Mirror Fit Check](https://gemini.google.com/u/1/app/728f87046f81fd93) | `gemini_generated_video_a0620ba3.mp4` | `f48c033d4231d0476d3a662c2f9730aaf03a8bed6a3514c0a00996a4102cf529` | Kept |
+| [Hoodie Fit Check](https://gemini.google.com/u/1/app/681847703a0e8557) | `gemini_generated_video_10fd277e.mp4` | `9ca93765a7840dbc2a2823277d523858947501381228080c939e4adb544d4c5d` | Hoodie hold pending product identification |
+| [Fleece Fit Check](https://gemini.google.com/u/1/app/225ceef1031cac6d) | `gemini_generated_video_880deea4.mp4` | `3557abfcea514610c49556b7316fe7d6547d773ddaa5c1645fd53fde77b2b9c4` | Kept |
+| [Rust Floral Fit Check](https://gemini.google.com/u/1/app/9d2ea89f38e7fd17) | `gemini_generated_video_48bc7c1a.mp4` | `f1faf849a40c3294632e352826ad6d5934bbb25c6b743f6b86b62dd468bdd933` | Kept |
+| [Sage Velvet Fit Check](https://gemini.google.com/u/1/app/23e0f3849fda9c22) | `gemini_generated_video_491eabf7.mp4` | `c97f70d2d733398d77a8eb9e821ddc88d84955044ecceb7251502e098f4ad247` | Kept |
+| [Ski Boot Video Generation](https://gemini.google.com/u/1/app/9e621e2a01cd9508) | `gemini_generated_video_6b7ec957.mp4` | `3b79f77c0138e97048c5927f6abd444103b14b1c20d2a8458a0a53f57f63d54c` | Kept |
+| [Vertical Product Video](https://gemini.google.com/u/1/app/e0f07fb1b606f1cd) | `gemini_generated_video_0762ce79.mp4` | `df8f2213027a05d2e1f9c7529b0ba8959ade92825fc9ddd3f21538fe34d75e2e` | Kept |
+
+Receipt still unresolved for [Leopard Outfit Video](https://gemini.google.com/u/1/app/e86cb19c6f399f1c) and [Mirror Fit Check Video](https://gemini.google.com/u/1/app/82827913dbde1cf7). In the next segment, check transfer receipts starting with [Taupe Pants Video](https://gemini.google.com/u/1/app/967bd69a4f35d1b9). Download clicks extended through [Leopard Print Outfit Showcase](https://gemini.google.com/u/1/app/272480e33b93639f). Older history remains open.
