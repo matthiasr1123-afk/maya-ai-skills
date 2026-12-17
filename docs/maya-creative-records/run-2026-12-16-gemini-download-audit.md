@@ -1,12 +1,12 @@
 # Maya Gemini download reconciliation · December 16, 2026 · Las Vegas
 
-Eight byte-verified originals saved together in workspace folder `Gemini-New-Undownloaded-2026-12-16`. All eight decode successfully as 720 × 1280, 10.03 seconds. No edits, uploads, or TikTok actions. Status: partial history scan. Google presented an access-verification page in the older group. Some more recent native save messages also had no corresponding local receipt. Resume using the exact links below and recheck Drive, the ledger and the destination before downloading again.
+Eleven byte-verified originals saved together in workspace folder `Gemini-New-Undownloaded-2026-12-16`. All eleven are 720 × 1280, 10.03 seconds. No edits, uploads, or TikTok actions. Status: partial history scan. Google presented an access-verification page in the older group. Some more recent native save messages also had no corresponding local receipt. Resume using the exact links below and recheck Drive, the ledger and the destination before downloading again.
 
 ## Reconciliation evidence
 
 - Compared local Downloads, the existing December 16 intake folder and local Maya exports, the December 10 85-chat record and the [December 14 intake ledger](run-2026-12-14-gemini-intake.md).
 - Read back checksums for 285 Drive MP4 entries across Maya Raw, Approved, Scheduled, Ready, Holds and Archive/handoff folders. Compared source identities against the Posting Queue, Posting Calendar and Auto-Edit Review, including published and scheduled records and their known source hashes. Exact-source linkage is limited to the footage identified by those records.
-- Completed file saves were checked against prior checksums before approval for this folder. A sampled-frame comparison identified three near matches to existing edited sources and excluded them pending proof of a distinct take. Browser Downloads contains some interim comparison copies; none were delivered to this folder. Historic failed seated leopard remains excluded.
+- Completed file saves were checked against prior checksums before approval for this folder. A follow-up playback comparison confirmed that three close visual matches are separate takes from the same starting images. Their motion sequences differ from the existing edits. Browser Downloads contains some interim comparison copies; none were delivered to this folder. Historic failed seated leopard remains excluded.
 
 ## New verified originals
 
@@ -21,13 +21,15 @@ Eight byte-verified originals saved together in workspace folder `Gemini-New-Und
 | [Corduroy Outfit Video](https://gemini.google.com/u/1/app/a342dc95b80a80bd) | 21:46:52 | `gemini_generated_video_3547f758.mp4` | `56aca50eed89d0d3b406a10f74891848c66c34b34c0ce1ae3ec4ba6e5a62b098` |
 | [Outfit Video Generation](https://gemini.google.com/u/1/app/29e18e8898e95a07) | 21:46:52 | `gemini_generated_video_12aa96dc.mp4` | `6bd48f61ff73feacc1526db4f59d35f91dccbc21c8bfa231ba6e26abd8a5d7d6` |
 
-## Close visual matches excluded
+## Additional distinct takes verified on resume
 
-| Exact Gemini chat | Candidate file | Existing comparable source |
-| --- | --- | --- |
-| [Burgundy Fashion Outfit Clip](https://gemini.google.com/u/1/app/cd292c28bfdf5a60) | `gemini_generated_video_4b4222a9.mp4` | Q89 / gemini_generated_video_21241e4b.mp4 |
-| [Palazzo Pants Video](https://gemini.google.com/u/1/app/1fb8e902eec87aff) | `gemini_generated_video_cbd51633.mp4` | Q86 / gemini_generated_video_3a544720.mp4 |
-| [Leopard Outfit Clip](https://gemini.google.com/u/1/app/a2451ecce089afd6) | `gemini_generated_video_b2eb2ad7.mp4` | Q88 / gemini_generated_video_35189839.mp4 |
+These alternate takes use the same starting stills as the referenced edits. Comparing matched timestamps across each ten-second clip confirmed different garment motions and timing. Their files and hashes differ from the existing originals and exports, so the reviewed alternate takes were added to the same intake folder.
+
+| Exact Gemini chat | Original file | SHA-256 | Existing separate take |
+| --- | --- | --- | --- |
+| [Burgundy Fashion Outfit Clip](https://gemini.google.com/u/1/app/cd292c28bfdf5a60) | `gemini_generated_video_4b4222a9.mp4` | `c2004ab5964f8b00faf623b4c823a671f2b57ad34f5f3d30e56be3ff52d76758` | Q89 · Different hand path and finish |
+| [Palazzo Pants Video](https://gemini.google.com/u/1/app/1fb8e902eec87aff) | `gemini_generated_video_cbd51633.mp4` | `bdab6bc9033a284a0f086a5677a6b48dea9ec960af60c4b99de4580b9e63a236` | Q86 · Different leg sequence and return |
+| [Leopard Outfit Clip](https://gemini.google.com/u/1/app/a2451ecce089afd6) | `gemini_generated_video_b2eb2ad7.mp4` | `9df059559f8df1cfa98ce7007a92218f351c38009dd6acc6278727b8d9ff24c9` | Q88 · Different thigh sweep and hand position |
 
 ## Confirmed reusable originals
 
@@ -43,7 +45,7 @@ Start with [Plush Cable-Knit Lounge Pants](https://gemini.google.com/u/1/app/920
 
 | Gemini chat | Intake status |
 | --- | --- |
-| [Plush Cable-Knit Lounge Pants](https://gemini.google.com/u/1/app/920732680adad260) | Player did not load to a download control |
+| [Plush Cable-Knit Lounge Pants](https://gemini.google.com/u/1/app/920732680adad260) | Google reCAPTCHA reconfirmed on resume in the same Chrome session |
 | [Outfit Clip Generation](https://gemini.google.com/u/1/app/aa5dbb3a4b757ba2) | Google verification |
 | [Fashion Outfit Clip](https://gemini.google.com/u/1/app/7648ad4cbe03caa3) | Google verification |
 | [Denim Outfit Video](https://gemini.google.com/u/1/app/ae3b16ed6ea935ac) | Google verification |
