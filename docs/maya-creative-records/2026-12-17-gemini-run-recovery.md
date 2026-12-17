@@ -14,3 +14,6 @@ Initial standing leopard request failed with capacity error, not counted: https:
 
 ## Reconnect update
 All five original files now passed sampled-frame QC. Camo: opening tee lift, middle shorts brush, step/reposition through end. Sixth rainbow knit cardigan set (1732849091297841545) new inspected still, portrait confirmed, accepted in Mike Rantissi Gemini session https://gemini.google.com/u/1/app/c9cf4dc0ae9415d4 . Rendering, no quota warning. No publishing.
+
+## Afternoon verification
+Sixth rainbow-knit generation confirmed complete at https://gemini.google.com/u/1/app/c9cf4dc0ae9415d4 . 720x1280, 10 sec, sampled frames show hem release, cuff touch, side turn and step/reposition; original product appearance retained. Source gemini_generated_video_2ffae0a6.mp4, SHA256 `50bec537fa5f33747360fbc09225b44313e3b793024a9ddb410a5391d04299bd`. Reconciliation download 2609b9f1 is byte-identical; count only once. Six completed prior-run videos, not scheduled or edited.
