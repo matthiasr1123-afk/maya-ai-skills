@@ -11,3 +11,6 @@ Five new videos rendered in the signed-in Mike Rantissi account; four sampled-fr
 | Gray maxi | 1732825726741353055 | https://gemini.google.com/u/1/app/85e4c9063ca3836d | gemini_generated_video_659653ae.mp4 | PASS sampled frames; fabric smooth, stepping/turning |
 
 Initial standing leopard request failed with capacity error, not counted: https://gemini.google.com/u/1/app/83d0bc3b5fe58bfa . Fresh retry succeeded. Gemini produced 10-second portrait clips despite 8-second prompt requests. Resume by QC of camo, then sixth if no quota limit, using an original inspected product-accurate still. Do not resubmit completed chats or download historical videos.
+
+## Reconnect update
+All five original files now passed sampled-frame QC. Camo: opening tee lift, middle shorts brush, step/reposition through end. Sixth rainbow knit cardigan set (1732849091297841545) new inspected still, portrait confirmed, accepted in Mike Rantissi Gemini session https://gemini.google.com/u/1/app/c9cf4dc0ae9415d4 . Rendering, no quota warning. No publishing.
