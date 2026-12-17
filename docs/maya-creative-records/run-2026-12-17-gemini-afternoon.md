@@ -17,3 +17,6 @@ Both close leopard source chats received an explicit real-person refusal and are
 Mix deviated due to two leopard refusals; no fresh exact-offer commerce or live attachment check. Preserve offline source-only status.
 
 05th verified: Gray maxi source gemini_generated_video_37552d53.mp4 SHA256 6c159f1c72f872c6a1a5abcd6a37101338b7b493681eb05f689db764e2bcff41, 720x1280 10s, cuff movement, turn and steps. Total 5 passes afternoon. Bonus camo 1732299461191438526 corrected faceless porch still submitted; URL pending. First bonus still rejected before send for full face. Fine label detail not independently verified. No quota warning.
+
+## Final verification
+Sixth bonus camo completed: https://gemini.google.com/u/1/app/0d54539bf78753b9 ; source gemini_generated_video_e560492b.mp4, SHA256 `a7040f8b15ecaf01a3ce79f22484351e31a2451acac44d397aed753bd5479b54`, 720x1280 10s. Sampled frame QC: opening tee release, shorts touch, side-turn, return step, final ongoing movement. Fine waistband label detail not independently verified for publishing. Six distinct new afternoon source renders, six morning source renders, 12 distinct SHA256 across those originals. No quota limit observed. Two failed leopard requests not counted. Current exact Shop attachment and final edits not verified; no posting or automated edits. Ready for next separately authorized workflow.
