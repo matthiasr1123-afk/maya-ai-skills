@@ -1,6 +1,6 @@
 # Maya Gemini download reconciliation · December 16, 2026 · Las Vegas
 
-Thirty-six byte-verified portrait originals saved together in workspace folder `Gemini-New-Undownloaded-2026-12-16`. All eleven are 720 × 1280, 10.03 seconds. No edits, uploads, or TikTok actions. Status: partial history scan. Google presented an access-verification page in the older group. Some more recent native save messages also had no corresponding local receipt. Resume using the exact links below and recheck Drive, the ledger and the destination before downloading again.
+Fifty-four byte-verified portrait originals saved together in workspace folder `Gemini-New-Undownloaded-2026-12-16`. All eleven are 720 × 1280, 10.03 seconds. No edits, uploads, or TikTok actions. Status: partial history scan. Google presented an access-verification page in the older group. Some more recent native save messages also had no corresponding local receipt. Resume using the exact links below and recheck Drive, the ledger and the destination before downloading again.
 
 ## Reconciliation evidence
 
@@ -121,3 +121,30 @@ Twenty-one distinct portrait files were recovered in the first group beyond the 
 | [Vertical Product Video](https://gemini.google.com/u/1/app/e0f07fb1b606f1cd) | `gemini_generated_video_0762ce79.mp4` | `df8f2213027a05d2e1f9c7529b0ba8959ade92825fc9ddd3f21538fe34d75e2e` | Kept |
 
 Receipt still unresolved for [Leopard Outfit Video](https://gemini.google.com/u/1/app/e86cb19c6f399f1c) and [Mirror Fit Check Video](https://gemini.google.com/u/1/app/82827913dbde1cf7). In the next segment, check transfer receipts starting with [Taupe Pants Video](https://gemini.google.com/u/1/app/967bd69a4f35d1b9). Download clicks extended through [Leopard Print Outfit Showcase](https://gemini.google.com/u/1/app/272480e33b93639f). Older history remains open.
+
+## Additional older portrait originals
+
+The next eighteen portrait MP4s matched no prior Work local, Drive, or posting-record hash and passed full decode. Files were retained unchanged. Timestamped local receipts and recognizable frames matched the chat prompts below. During this pass I also located the separate [First Of batch 11/29](https://gemini.google.com/u/1/app/1c96ae500f7de45e) title in live Gemini history. It is an older marker. It is distinct from the December 14 eleven-video download endpoints and does not establish complete history coverage.
+
+| Gemini chat | Original MP4 | SHA-256 |
+| --- | --- | --- |
+| [Dress Reveal Video](https://gemini.google.com/u/1/app/d7dd71ae290bf5cc) | `gemini_generated_video_2ac48938.mp4` | `2fe105deaa6894cbc1834e6d06c67c398f5822bdc7a5bd39bdf176cf5fc7fc17` |
+| [Mirror Fit Check](https://gemini.google.com/u/1/app/41c42568f0618dee) | `gemini_generated_video_6f05876c.mp4` | `6ddc8f68309552f08dcd174f63bf0515224f697840b0a906f0b7e0bf26d89606` |
+| [Fashion Video Creation](https://gemini.google.com/u/1/app/599d622ec129b21e) | `gemini_generated_video_743be502.mp4` | `5831a7bd180cd42b56451cfea97950f4c30d4a31faf2022e5b5aa04f294a1931` |
+| [Product Video Generation](https://gemini.google.com/u/1/app/07fc0e657d763f5f) | `gemini_generated_video_2585cc1e.mp4` | `cc7ae88a5a740f3c29f6defece8224c5bc730ffbfb6e9ba18ecdce017cf42473` |
+| [Fashion Video Generation](https://gemini.google.com/u/1/app/c6b24a4d47239d7d) | `gemini_generated_video_64adba70.mp4` | `c3a013cd7aae41e175cf44b6adcee9e56baa9ecf07275a2f1a7675a2365855a2` |
+| [Fashion Video Generation](https://gemini.google.com/u/1/app/d09c566d9f04581f) | `gemini_generated_video_444ad084.mp4` | `cd6b964914f1a06294b9e03833e5d9e82f7874b00aadebc57bd3146663bbc0e0` |
+| [Leopard Print Outfit Showcase](https://gemini.google.com/u/1/app/272480e33b93639f) | `gemini_generated_video_1c692e3c.mp4` | `f59e34874705ce52beafe16f90d9b4f7c21875e5f8d7b07634427c358c26c17b` |
+| [Car-Seat Fit Check](https://gemini.google.com/u/1/app/0a041522b4cb6508) | `gemini_generated_video_a23c18e4.mp4` | `269c839f4d995358e90e6e3ff183de7db1e14697a4404340bfe2a7645f1d375d` |
+| [Car Seat Fit Check](https://gemini.google.com/u/1/app/ce9066853878b632) | `gemini_generated_video_49f8431a.mp4` | `db9391fce50e65bb63eb42a93f9a5b079ba547564c61b26c09048aafaae234c4` |
+| [Plaid Dress Fit Check](https://gemini.google.com/u/1/app/96872554f7d3c847) | `gemini_generated_video_5d2640f6.mp4` | `6909bb4047a4bbec46442c6e2bc2437f1116af1efd6d96330e93d41f924fc557` |
+| [Car-Seat Product Animation Request](https://gemini.google.com/u/1/app/58b25ee7dde0cea1) | `gemini_generated_video_ad15dcbe.mp4` | `068e6ca5c31eb57f409f7b8529e4b3e5e256474acd5cfa929bca99ebecc18481` |
+| [Vertical Video Animation Request](https://gemini.google.com/u/1/app/d1eaf3b183072b67) | `gemini_generated_video_b992ed4d.mp4` | `05bebae70170eb92d24c4adb17bff5d23f9c3dd5a96a7d872404faf840288a60` |
+| [Fleece Pants Fit-Check Video](https://gemini.google.com/u/1/app/6f26cf54c4f222cf) | `gemini_generated_video_247814ac.mp4` | `d28cbf327b89fa21a052c2e71779dd6d7e52845ecdf0f87ecf093f47d7372573` |
+| [Burgundy Plaid Outfit Zoom-Out Video](https://gemini.google.com/u/1/app/1e8047a83dd6076e) | `gemini_generated_video_34839d43.mp4` | `2acdd0a45d16438d84a795e371a6eb587adf7e525143035c17736ab89096fd8e` |
+| [Vertical Pant Fabric Smooth and Tilt](https://gemini.google.com/u/1/app/6d35bfe4e9b61009) | `gemini_generated_video_ce02417b.mp4` | `146a06d4a700ea40410de58bcb2e999e6bc5865c0427b96ff860e57920ba9e3f` |
+| [AI Fashion Fit-Check Video](https://gemini.google.com/u/1/app/ef63e5dff16fa265) | `gemini_generated_video_c365b4de.mp4` | `412c4ad81856357382a8ec881011b1970d5f992f6b9d066d50a8f458fefeace1` |
+| [Cognac Seat Outfit Video](https://gemini.google.com/u/1/app/ccc6e5ff519f9d72) | `gemini_generated_video_04116f9a.mp4` | `20b4b64ea7eb0fdc8dd236ad920199c0b9b95addec126e5e6dcee356da6b4965` |
+| [Burgundy Plaid Fashion Clip](https://gemini.google.com/u/1/app/9d315a1ea2c51ae2) | `gemini_generated_video_050c356d.mp4` | `9717277303659bc56d1841aa480bedaab506e6ecc3e107b061b0036561a5d8fa` |
+
+In this segment Taupe Pants Video has no unambiguous new receipt and Vertical Product Video did not load a completed control. Video Generation Request Refused and the two couple photo chats showed no video download. Starting with [Cognac Seat Outfit Video](https://gemini.google.com/u/1/app/954ef288c6cea6e3), additional downloads through [AI Fashion Outfit Video Generation](https://gemini.google.com/u/1/app/c4232b2d0f55f94a) remain in reconciliation. Earlier history remains open.
