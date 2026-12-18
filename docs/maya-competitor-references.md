@@ -4,7 +4,7 @@ Use with the [standing production rules](maya-creative-brief.md#standing-run-may
 
 ## Selection
 
-Start with five distinct US shoppable women's clothing videos from GMV Fox. Prefer the past 30 days and Maya's exact products, then sets, flares, jeans and sweaters. Inspect the full clip. For a GMV Fox reference, require inclusion on its dedicated AI leaderboard (record as platform-classified only), a creator AI disclosure or documented generation evidence and positive video-level sales. Record estimates as estimates. Rank by attributed orders and GMV at comparable ages, then relevance and repeated results. Exclude duplicates by video ID and footage. Never infer AI from appearance or sales from views, account totals or product totals.
+Maintain at least twenty distinct US shoppable women's clothing videos from GMV Fox. Prefer the past 30 days and Maya's exact products, then sets, flares, jeans and sweaters. Record the review method. Check actual footage before literal shot matching. Use source breakdowns for concept tests only. For a GMV Fox reference, require inclusion on its dedicated AI leaderboard (record as platform-classified only), a creator AI disclosure or documented generation evidence and positive video-level sales. Record estimates as estimates. Rank by attributed orders and GMV at comparable ages, then relevance and repeated results. Exclude duplicates by video ID and footage. Never infer AI from appearance or sales from views, account totals or product totals.
 
 ## Approved references
 
@@ -43,6 +43,100 @@ Approved for creative structure only. All five are GMV Fox AI classifications, n
 [Original](https://www.tiktok.com/@aimi_us/video/7718782370857356575) · [US listing](https://shop.tiktok.com/us/pdp/1732848207848313663) · December rank day / posted day 16 / 13 · units / GMV 100 • $6.9K
 
 13.3s gray crewneck, packaged garment in opening, neckline adjustment around 4s, unobstructed print at end. Same listing as REF-003, distinct footage. Test close-up to full print. Daylight closet, chest-level crop, 0–1s touch neckline, 1–4s smooth front, 4–8s step back and adjust cuff while print stays visible. Avoid implying a multipack. Hook “read the front”.
+
+### REF-006 through REF-020 • reviewed December 17, 2026
+
+US listing links and positive sales from GMV Fox AI womenswear rankings. Platform classification only. December ranking day and 2026 post date are separate. Figures are estimates. Click the rank day for the source filter and creator for the analysis. REF-006–009 include sampled footage. REF-010–020 use site shot descriptions, not full playback. Unique video IDs checked, footage-level deduplication pending for unsampled clips. Views, cleared sound, creator AI disclosure and Maya results unknown. Use only as creative references. Never auto-add an offer. The first sentence summarizes the source, the remainder is an original eight-second direction. Use the first pose as the still. Verify any feature before using the hook.
+
+#### REF-006 • Dark leopard set • same listing as Maya • [@knqmjjnccb54445](https://gmvfox.com/video/7717951336926448926)
+
+[Video](https://www.tiktok.com/@knqmjjnccb54445/video/7717951336926448926) · [1732760758032896607](https://shop.tiktok.com/us/pdp/1732760758032896607) · posted Dec11 · [Dec 13 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-13) · 215 units · $8.9K GMV
+
+Black car seat, diagonal knee-first view instead of centered torso. Start on bent knee and sleeve, glide hand down thigh, release waistband and return knee to mark. Hook “the print goes all the way down”.
+
+#### REF-007 • Asymmetric set • [@joseph_us_sss](https://gmvfox.com/video/7713169755598834974)
+
+[Video](https://www.tiktok.com/@joseph_us_sss/video/7713169755598834974) · [1732553846251295452](https://shop.tiktok.com/us/pdp/1732553846251295452) · posted Nov28 · [Dec 14 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-14) · 210 units · $9.4K GMV
+
+Kitchen shoulder turn in white. Start three-quarter back beside bedroom dresser, turn toward window, trace shoulder seam and let sleeve fall. Hook “the neckline from the side”.
+
+#### REF-008 • Asymmetric set • [@threadpro](https://gmvfox.com/video/7712417747384274207)
+
+[Video](https://www.tiktok.com/@threadpro/video/7712417747384274207) · [1732553846251295452](https://shop.tiktok.com/us/pdp/1732553846251295452) · posted Nov26 · [Dec 12 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-12) · 185 units · $8.3K GMV
+
+Brown front crop with necklace and waistband reveal. Hands already moving, lift edge just to drawstring, smooth side seam and pivot. Hook “where the top meets the pants”.
+
+#### REF-009 • Asymmetric set • [@joseph_us_sss](https://gmvfox.com/video/7701654063363935518)
+
+[Video](https://www.tiktok.com/@joseph_us_sss/video/7701654063363935518) · [1732553846251295452](https://shop.tiktok.com/us/pdp/1732553846251295452) · posted Oct28 · [Dec 9 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-09) · 127 units · $5.7K GMV
+
+White neckline close-up. Crop below chin, brush neckline, step back to reveal matching bottoms and draw sleeve over wrist. Hook “wait for the matching pants”.
+
+#### REF-010 • Barrel sweatpants • [@dakotajenet01](https://gmvfox.com/video/7676420920696671502)
+
+[Video](https://www.tiktok.com/@dakotajenet01/video/7676420920696671502) · [1732266984917668609](https://shop.tiktok.com/us/pdp/1732266984917668609) · posted Aug21 · [Dec 13 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-13) · 768 units · $22.4K GMV
+
+Held options to worn fit. Start with one leg already stepping into frame, smooth waist, turn side-on and step wide to show curve. Hook “barrel leg from the side”.
+
+#### REF-011 • Wide-leg jeans • [@dimsumday3](https://gmvfox.com/video/7690528041423867149)
+
+[Video](https://www.tiktok.com/@dimsumday3/video/7690528041423867149) · [1732596917227852308](https://shop.tiktok.com/us/pdp/1732596917227852308) · posted Sep28 · [Dec 7 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-07) · 232 units · $8.4K GMV
+
+Walking denim reveal and wash comparison. Start moving past a rack, brush pocket, turn to show outer seam and step so hem clears shoe. Hook “where these hit with sneakers”.
+
+#### REF-012 • Long tee and leggings • [@la.china5403](https://gmvfox.com/video/7717117699242904846)
+
+[Video](https://www.tiktok.com/@la.china5403/video/7717117699242904846) · [1732236848379302653](https://shop.tiktok.com/us/pdp/1732236848379302653) · posted Dec9 · [Dec 15 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-15) · 295 units · $9.2K GMV
+
+Coverage question. Start angled near mirror, release long hem, turn sideways and take a step so the resting length is visible. Hook “how long is the top?”.
+
+#### REF-013 • Hooded pajama set • [@user86130421665283](https://gmvfox.com/video/7699475307933256973)
+
+[Video](https://www.tiktok.com/@user86130421665283/video/7699475307933256973) · [1732678775999271801](https://shop.tiktok.com/us/pdp/1732678775999271801) · posted Oct22 · [Dec 12 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-12) · 287 units · $17.9K GMV
+
+Fabric press then sleeve detail. Start seated by bed, gently press sleeve, release cuff, stand to show the full set. Hook “look closely at the sleeves”.
+
+#### REF-014 • Zip fleece • [@ceqgumpdv1](https://gmvfox.com/video/7712469144653909261)
+
+[Video](https://www.tiktok.com/@ceqgumpdv1/video/7712469144653909261) · [1729416612384314278](https://shop.tiktok.com/us/pdp/1729416612384314278) · posted Nov26 · [Dec 12 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-12) · 253 units · $12.5K GMV
+
+Gift question then tactile reveal. Start with zipper in motion, turn wrist toward window, smooth front and rotate shoulder. Hook “gift it or keep it?”.
+
+#### REF-015 • Leopard fleece robe • [@prettyfindsbyparis](https://gmvfox.com/video/7698791277793463583)
+
+[Video](https://www.tiktok.com/@prettyfindsbyparis/video/7698791277793463583) · [1732458984646087548](https://shop.tiktok.com/us/pdp/1732458984646087548) · posted Oct20 · [Dec 14 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-14) · 398 units · $17.2K GMV
+
+Trim and interior reveal. Over a neutral base layer, move cuff into light, trace edge and step back with robe closed. Hook “the trim deserves a close-up”.
+
+#### REF-016 • Shawl sleeve dress • [@ketryn.lawrence](https://gmvfox.com/video/7713348669071789342)
+
+[Video](https://www.tiktok.com/@ketryn.lawrence/video/7713348669071789342) · [1732380342623245056](https://shop.tiktok.com/us/pdp/1732380342623245056) · posted Nov28 · [Dec 14 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-14) · 430 units · $10.5K GMV
+
+Sleeve silhouette leads. Start turning at doorway, extend forearm, let drape fall and continue walking. Hook “watch the sleeves when she turns”.
+
+#### REF-017 • Lapel vest and skirt • [@hitkshop0](https://gmvfox.com/video/7715873900642520350)
+
+[Video](https://www.tiktok.com/@hitkshop0/video/7715873900642520350) · [1732889999742243236](https://shop.tiktok.com/us/pdp/1732889999742243236) · posted Dec6 · [Dec 9 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-09) · 111 units · $9.9K GMV
+
+Occasion question and collar detail. Start smoothing lapel, turn away from dresser, show waist alignment and take one step. Hook “dinner or office?”.
+
+#### REF-018 • Sequin skirt • [@herfashionfavorites](https://gmvfox.com/video/7714046988337089806)
+
+[Video](https://www.tiktok.com/@herfashionfavorites/video/7714046988337089806) · [1732093889840976700](https://shop.tiktok.com/us/pdp/1732093889840976700) · posted Nov30 · [Dec 8 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-08) · 115 units · $5.3K GMV
+
+Contrasting textures. Start in side light, shift satin sleeve past skirt, smooth side seam then pivot into daylight. Hook “satin next to sequins”.
+
+#### REF-019 • Sequin dress • [@fashion_abaya_closet](https://gmvfox.com/video/7711291121783065869)
+
+[Video](https://www.tiktok.com/@fashion_abaya_closet/video/7711291121783065869) · [1732758710791016689](https://shop.tiktok.com/us/pdp/1732758710791016689) · posted Nov23 · [Dec 8 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-08) · 174 units · $4.8K GMV
+
+Color transition format. Use one verified color only. Start moving a hanger out of frame, reveal worn dress, adjust hem and turn. Hook “how it catches the light”.
+
+#### REF-020 • High-neck draped top • [@nufjyghh](https://gmvfox.com/video/7708698566893653262)
+
+[Video](https://www.tiktok.com/@nufjyghh/video/7708698566893653262) · [1732667165546484526](https://shop.tiktok.com/us/pdp/1732667165546484526) · posted Nov16 · [Dec 6 ranking](https://gmvfox.com/leaderboard/ai?range=custom&sort=gmv&category=Womenswear+%26+Underwear&date=2026-12-06) · 112 units · $2.8K GMV
+
+Drape then neckline. Begin near window with hand at shoulder, release fold, trace cuff and turn to profile. Hook “the way this falls”.
 
 ## Entry template
 
