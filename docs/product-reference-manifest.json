@@ -879,6 +879,98 @@
         "creator_evidence_required": "Exact listing ID, selected variant availability, current creator offer and commission for @maya._.finds.",
         "listing_gap": "Confirm the exact Lumina Accent offer and both garment angles in the creator Showcase."
       }
+    },
+    {
+      "account": "Maya",
+      "name": "Olive green off-shoulder wide-leg lounge set",
+      "status": "owner_supplied_reference_candidate",
+      "library_path": "/Maya + Cozy Product Reference Library/Maya/Needs Verification/Maya - Olive Green Off-Shoulder Wide-Leg Set.webp",
+      "file_id": "file_00000000275082a7b196a3becab3ddbe",
+      "library_file_id": "libfile_c21be87e4bec819189ce9a9fcaff8445",
+      "visual_fidelity": "Olive green matching relaxed sweatshirt and wide-leg pants. Asymmetric wide boat neckline exposes one shoulder; long sleeves, dropped shoulders, gathered cuffs and wide hem band. Pants have side pockets, light contrasting waist drawstring with two long tails and loose full-length straight/wide legs. Front and back visible. No invented logos, added hood, dark drawstring, or cuffed pants. White, black, olive green, gray, brown and dark blue swatches are shown; only olive green has a full garment image.",
+      "generation_ready": "requires_exact_listing_mapping_and_actual_reference_binding",
+      "affiliate_evidence": {
+        "observed_date": "2026-12-17",
+        "source": "owner supplied product gallery screenshot",
+        "seller": null,
+        "exact_product_id": null,
+        "variant_eligibility": "unverified"
+      },
+      "saved_reference_migration": {
+        "status": "registered_library_file_verified",
+        "source_inspected": true,
+        "exact_original_saved": true,
+        "saved_name": "Maya - Olive Green Off-Shoulder Wide-Leg Set.webp",
+        "saved_asset_id": "file_00000000275082a7b196a3becab3ddbe",
+        "reference_assets": [
+          {
+            "name": "Maya - Olive Green Off-Shoulder Wide-Leg Set.webp",
+            "file_id": "file_00000000275082a7b196a3becab3ddbe",
+            "library_file_id": "libfile_c21be87e4bec819189ce9a9fcaff8445",
+            "sha256": "55ceee37bc52f41a1cb22206aa2459e1c2d9851d78cae365ecf55c9b8241f54d",
+            "dimensions_px": [
+              709,
+              1536
+            ],
+            "role": "primary"
+          }
+        ],
+        "generator_binding": "unverified"
+      },
+      "showcase_onboarding": {
+        "visual_variant": "Olive green matching relaxed sweatshirt and wide-leg pants. Asymmetric wide boat neckline exposes one shoulder; long sleeves, dropped shoulders, gathered cuffs and wide hem band. Pants have side pockets, light contrasting waist drawstring with two long tails and loose full-length straight/wide legs. Front and back visible. No invented logos, added hood, dark drawstring, or cuffed pants. White, black, olive green, gray, brown and dark blue swatches are shown; only olive green has a full garment image.",
+        "creator_eligibility": "unverified",
+        "creator_commission_rate": null,
+        "current_creator_price_usd": null,
+        "account_observed_at": null,
+        "listing_gap": "Exact seller, listing ID and displayed variant must be matched to Maya's Creator Showcase before generation or scheduling; no economics visible."
+      }
+    },
+    {
+      "account": "Maya",
+      "name": "Black balloon-leg drawstring pants",
+      "status": "owner_supplied_reference_candidate",
+      "library_path": "/Maya + Cozy Product Reference Library/Maya/Needs Verification/Maya - Black Balloon Drawstring Pants.webp",
+      "file_id": "file_0000000076dc81fdb638ec0e6825d4c7",
+      "library_file_id": "libfile_351c0d2edc3881918eaf95e9b20c420c",
+      "visual_fidelity": "Solid black very voluminous balloon-leg pants; gathered elastic waistband with black drawstring and silver/light metal-looking tips, deep front pleats, curved wide legs and long hems covering tops of shoes. Inset shows adjustable drawstring hem detail; use open hem as modeled unless exact cuff reference dictates otherwise. No added pockets, logos, contrast waist drawstring, jeans seams or flare cut. White cropped top and shoes are styling only, not part of the product.",
+      "generation_ready": "requires_exact_listing_mapping_and_actual_reference_binding",
+      "affiliate_evidence": {
+        "observed_date": "2026-12-17",
+        "source": "owner supplied product gallery screenshot",
+        "seller": null,
+        "exact_product_id": null,
+        "variant_eligibility": "unverified"
+      },
+      "saved_reference_migration": {
+        "status": "registered_library_file_verified",
+        "source_inspected": true,
+        "exact_original_saved": true,
+        "saved_name": "Maya - Black Balloon Drawstring Pants.webp",
+        "saved_asset_id": "file_0000000076dc81fdb638ec0e6825d4c7",
+        "reference_assets": [
+          {
+            "name": "Maya - Black Balloon Drawstring Pants.webp",
+            "file_id": "file_0000000076dc81fdb638ec0e6825d4c7",
+            "library_file_id": "libfile_351c0d2edc3881918eaf95e9b20c420c",
+            "sha256": "7825b59d84e0a55ff66c6b8ea392d5978a52ae37201655b4ff647e897c033f3c",
+            "dimensions_px": [
+              709,
+              1536
+            ],
+            "role": "primary"
+          }
+        ],
+        "generator_binding": "unverified"
+      },
+      "showcase_onboarding": {
+        "visual_variant": "Solid black very voluminous balloon-leg pants; gathered elastic waistband with black drawstring and silver/light metal-looking tips, deep front pleats, curved wide legs and long hems covering tops of shoes. Inset shows adjustable drawstring hem detail; use open hem as modeled unless exact cuff reference dictates otherwise. No added pockets, logos, contrast waist drawstring, jeans seams or flare cut. White cropped top and shoes are styling only, not part of the product.",
+        "creator_eligibility": "unverified",
+        "creator_commission_rate": null,
+        "current_creator_price_usd": null,
+        "account_observed_at": null,
+        "listing_gap": "Exact seller, listing ID and displayed variant must be matched to Maya's Creator Showcase before generation or scheduling; no economics visible."
+      }
     }
   ],
   "saved_reference_migration": {
