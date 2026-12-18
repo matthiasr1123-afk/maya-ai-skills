@@ -138,6 +138,24 @@ Color transition format. Use one verified color only. Start moving a hanger out 
 
 Drape then neckline. Begin near window with hand at shoulder, release fold, trace cuff and turn to profile. Hook “the way this falls”.
 
+## Sound and offer evidence
+
+December 17 evening, Las Vegas. Match by video ID. Audio labels are searchable leads, never rights clearance.
+
+- Maya [leopard](https://www.tiktok.com/@maya._.finds/video/7715115421652782350) 970.3K and [car fit](https://www.tiktok.com/@maya._.finds/video/7704040188460272909) 319.5K displayed views. Both profile cards credit **original sound – xtcsnn**. A shared uploader label does not prove identical recordings. The leopard transcript suggests [Something About You — Eyedress & Dent May](https://www.youtube.com/watch?v=j9yEL3B5Cvk). Exact edit unverified.
+- REF-001 TikTok credit **原声 - Jona**. Track unknown. REF-002 **Sexy Lady × Gasolina — ARNELREMIX**. REF-016 GMV Fox transcript suggests **Santa Baby**, performer and recording unknown. REF-007 sounds like spoken holiday dialogue per transcript. No confirmed title for the rest. Refresh exact credits when accessible. Do not infer titles from generic mood or trending labels.
+- During authorized posting only, verify Favorites under Commercial Sounds on Maya, use at least five distinct eligible sounds across ten when available and avoid back-to-back repeats. Choose a similar eligible alternative if unavailable. Record exact label, sound link or ID when visible, trim start and posting slot. Keep the same cut of the same sound on separated control pairs. Align an audible accent to the second action without delaying the opener. Do not download or embed competitor audio. Review 24/72h results controlling for product and footage.
+
+### Kalodata US product checks • Nov 17–Dec 16, 2026
+
+Platform estimates for the whole listing, not creator sales. Verified by opening each product and checking its ID. Rates and shipping are snapshots. Before production verify exact seller photos, version, active affiliate attachment, availability, seller terms and Maya product history. Recheck before scheduling. No approval implied.
+
+| Priority | Listing | Revenue / units / growth | Rating / shipping / rate | Decision |
+|---|---|---|---|---|
+| Control | [Dark leopard 1732760758032896607](https://www.kalodata.com/product/detail?id=1732760758032896607&language=en-US&currency=USD&region=US) | $110.51K / 6.49K / +8.8% | 4.0 / $0 / 8% | $107.55K video revenue. Check seller quality before doubling down. |
+| First candidate | [Asymmetrical set 1732553846251295452](https://www.kalodata.com/product/detail?id=1732553846251295452&language=en-US&currency=USD&region=US) | $363.21K / 14.51K / −10.3% | 4.1 / $7.99 / 8% | $333.65K video revenue. Exact REF-007/008/009 match, two creators. Test once, demand is declining. |
+| Second candidate | [Keechic barrel pants 1732758526636430081](https://www.kalodata.com/product/detail?id=1732758526636430081&language=en-US&currency=USD&region=US) | $10.03K / 764 / +240.2% | 5.0 / $7.99 / 8% | Small base, rating count unknown. Distinct from REF-010 1732266984917668609. Use only movement inspiration. Never transfer its footage, product images or sales. |
+
 ## Entry template
 
 - REF number, status, capture date in Las Vegas, creator, TikTok video ID and URL, GMV Fox source, posting date, region, AI evidence
