@@ -55,7 +55,7 @@ The [reference manifest](docs/product-reference-manifest.json) records eight can
 
 ## December 11 — Permanent Run Maya batch size
 
-A plain Run Maya targets five approved 9:16 stills and matching prompts. An explicitly authorized Gemini run targets five verified portrait clips and may add a sixth after five pass when included capacity remains. Prepare eligible backups and replace failed clips before closing the batch. Apply the [standing allocation and evidence checks](docs/maya-creative-brief.md#standing-run-maya-growth-rules) to every slot. Report any held slots with the exact reason.
+**Owner update — December 17: six is the standing target.** A plain Run Maya targets six approved 9:16 stills and matching prompts. An explicitly authorized Gemini run targets six verified portrait clips, not five plus an optional bonus. Prepare eligible backups, replace failures independently, and keep trying within included usage until six pass or a genuine quota, availability or quality blocker is observed. Do not buy credits or lower standards. Apply the [standing allocation and evidence checks](docs/maya-creative-brief.md#standing-run-maya-growth-rules) to every slot. Report any held slots with the exact reason. This supersedes prior five-slot production targets, not separate posting cadence, approval or incident controls.
 
 ## December 11 commerce source check
 
