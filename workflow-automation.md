@@ -1,5 +1,7 @@
 # Workflow Automation
 
+> **December 17, 2026 • Run Maya creative update.** The [standing rules and leopard tests](docs/maya-creative-brief.md#standing-run-maya-growth-rules) and [20 competitor references](docs/maya-competitor-references.md) override older five-output, lead/retest and 60/40 planning language throughout this file. Six matched portrait stills and eight-second prompts per run. Six passing renders only when separately authorized. Ten-post creative mix 4 proven / 3 adaptations / 2 new / 1 experiment, with companion and reserve outside the ten. Check 24h and 72h performance during existing reviews. Preserve all holds, cadence limits and permissions.
+
 ## Mandatory Maya motion variety and still-frame prevention — December 15, 2026
 
 Effective for all new Run Maya still/prompt pairs, Gemini outputs, and new/changed Auto-Edit exports. The Aria bootcut post at 5:30 PM Las Vegas received a four-point still-frame notice despite visible stance changes; the final pose was relatively static. Do not treat merely visible or repeating motion as sufficient. TikTok's guidance also calls for meaningful dynamic product demonstration and human interaction; synthetic movement alone is not a guarantee of compliance. Reference: https://seller-us.tiktok.com/university/essay?knowledge_id=4581457528243969
