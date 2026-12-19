@@ -1,5 +1,13 @@
 # Workflow Automation
 
+## December 18, 2026 — every Maya sync ends with a verified master queue update
+
+Apply to manual phone or desktop Gemini videos, generated batches, resumed and scheduled syncs unless explicitly narrowed. Sync alone never generates. After verifying raw, edited MP4 and same-stem caption TXT in Drive, continue automatically to [Master Posting Queue](https://docs.google.com/spreadsheets/d/1SbUqvXPwUEn02goR2ps2plWaZaL5_a5NpFjCWR2rK1U/edit#gid=1002254428), tab Posting Queue. Drive filing alone is incomplete. Include unfinished queue handoffs from prior syncs even when no new downloads arrive.
+
+Check source and edit hashes, Drive IDs, generation lineage, queue, calendar, drafts, reservations and posted records. Skip used or reserved assets. For each distinct unscheduled passing edit, fill missing fields on its matching row or append once if absent. Preserve existing approvals, holds, formulas and owner edits. Hold ambiguous matches for resolution. Include product and variant, exact caption with five relevant hashtags, separate caption and tag fields, known hook, filename, MP4 link, Drive ID, SHA-256 and caption source. Store reliable existing offer IDs as exact text. Leave unknown IDs blank and flag them without blocking intake.
+
+Use review HOLD until approval and playback are confirmed. Apply existing scheduling gates including live listing and variant checks at scheduling. Never auto-approve, move review assets, reserve, schedule or publish from sync. Read back every affected row against Drive and caption records, verify uniqueness and save row references. On interruption or uncertain writes, recheck before retrying. Report queue link, added, matched, skipped, held, missing IDs and verified ready counts separately.
+
 > **December 17, 2026 • Run Maya creative update.** The [standing rules and leopard tests](docs/maya-creative-brief.md#standing-run-maya-growth-rules) and [20 competitor references](docs/maya-competitor-references.md) override older five-output, lead/retest and 60/40 planning language throughout this file. Six matched portrait stills and eight-second prompts per run. Six passing renders only when separately authorized. Ten-post creative mix 4 proven / 3 adaptations / 2 new / 1 experiment, with companion and reserve outside the ten. Check 24h and 72h performance during existing reviews. Preserve all holds, cadence limits and permissions.
 
 ## Mandatory Maya motion variety and still-frame prevention — December 15, 2026
