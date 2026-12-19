@@ -884,18 +884,24 @@
     {
       "account": "Maya",
       "name": "Olive green off-shoulder wide-leg lounge set",
-      "status": "owner_supplied_reference_candidate",
+      "status": "showcase_listing_matched",
       "library_path": "/Maya + Cozy Product Reference Library/Maya/Needs Verification/Maya - Olive Green Off-Shoulder Wide-Leg Set.webp",
       "file_id": "file_00000000275082a7b196a3becab3ddbe",
       "library_file_id": "libfile_c21be87e4bec819189ce9a9fcaff8445",
       "visual_fidelity": "Olive green matching relaxed sweatshirt and wide-leg pants. Asymmetric wide boat neckline exposes one shoulder; long sleeves, dropped shoulders, gathered cuffs and wide hem band. Pants have side pockets, light contrasting waist drawstring with two long tails and loose full-length straight/wide legs. Front and back visible. No invented logos, added hood, dark drawstring, or cuffed pants. White, black, olive green, gray, brown and dark blue swatches are shown; only olive green has a full garment image.",
-      "generation_ready": "requires_exact_listing_mapping_and_actual_reference_binding",
+      "generation_ready": "requires_actual_reference_binding",
       "affiliate_evidence": {
         "observed_date": "2026-12-17",
         "source": "owner supplied product gallery screenshot",
-        "seller": null,
-        "exact_product_id": null,
-        "variant_eligibility": "unverified"
+        "seller": "flux hoodies",
+        "exact_product_id": "1732553846251295452",
+        "variant_eligibility": "Recheck at scheduling",
+        "showcase_match": {
+          "account": "@maya._.finds",
+          "date": "2026-12-19",
+          "color": "Olive Green",
+          "note": "White cover, same asymmetric neckline, banded hem, pockets and wide legs. Olive Green is one of six swatches."
+        }
       },
       "saved_reference_migration": {
         "status": "registered_library_file_verified",
@@ -924,24 +930,30 @@
         "creator_commission_rate": null,
         "current_creator_price_usd": null,
         "account_observed_at": null,
-        "listing_gap": "Exact seller, listing ID and displayed variant must be matched to Maya's Creator Showcase before generation or scheduling; no economics visible."
+        "listing_gap": "Listing matched. Verify exact selected variant, current stock and affiliate eligibility at scheduling."
       }
     },
     {
       "account": "Maya",
       "name": "Black balloon-leg drawstring pants",
-      "status": "owner_supplied_reference_candidate",
+      "status": "showcase_listing_matched",
       "library_path": "/Maya + Cozy Product Reference Library/Maya/Needs Verification/Maya - Black Balloon Drawstring Pants.webp",
       "file_id": "file_0000000076dc81fdb638ec0e6825d4c7",
       "library_file_id": "libfile_351c0d2edc3881918eaf95e9b20c420c",
       "visual_fidelity": "Solid black very voluminous balloon-leg pants; gathered elastic waistband with black drawstring and silver/light metal-looking tips, deep front pleats, curved wide legs and long hems covering tops of shoes. Inset shows adjustable drawstring hem detail; use open hem as modeled unless exact cuff reference dictates otherwise. No added pockets, logos, contrast waist drawstring, jeans seams or flare cut. White cropped top and shoes are styling only, not part of the product.",
-      "generation_ready": "requires_exact_listing_mapping_and_actual_reference_binding",
+      "generation_ready": "requires_actual_reference_binding",
       "affiliate_evidence": {
         "observed_date": "2026-12-17",
         "source": "owner supplied product gallery screenshot",
-        "seller": null,
-        "exact_product_id": null,
-        "variant_eligibility": "unverified"
+        "seller": "Keechic",
+        "exact_product_id": "1732758526636430081",
+        "variant_eligibility": "Recheck at scheduling",
+        "showcase_match": {
+          "account": "@maya._.finds",
+          "date": "2026-12-19",
+          "color": "Black",
+          "note": "Navy cover, identical deep pleats, metal-tipped drawstring, balloon cut and adjustable hem inset. Black swatch shown."
+        }
       },
       "saved_reference_migration": {
         "status": "registered_library_file_verified",
@@ -970,7 +982,7 @@
         "creator_commission_rate": null,
         "current_creator_price_usd": null,
         "account_observed_at": null,
-        "listing_gap": "Exact seller, listing ID and displayed variant must be matched to Maya's Creator Showcase before generation or scheduling; no economics visible."
+        "listing_gap": "Listing matched. Verify exact selected variant, current stock and affiliate eligibility at scheduling."
       }
     }
   ],
