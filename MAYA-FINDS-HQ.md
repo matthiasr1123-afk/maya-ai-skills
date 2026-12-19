@@ -1,5 +1,13 @@
 > **Publishing suspended · December 11, 2026, Las Vegas.** Apply the [active hold and audit](workflow-automation.md#maya-publishing-hold) before any TikTok action. Keep offline work and authorized reporting running. Use Studio lists, analytics, private Shop reports and connected Metricool. Treat video links as identifiers, avoid public playback and refresh loops, and preserve every draft, schedule and reservation. No automated publishing, staging, retries or recovery tests pending explicit release. This takes precedence over older guidance below.
 
+## December 18, 2026 — every Maya sync ends with a verified master queue update
+
+Apply to manual phone or desktop Gemini videos, generated batches, resumed and scheduled syncs unless explicitly narrowed. Sync alone never generates. After verifying raw, edited MP4 and same-stem caption TXT in Drive, continue automatically to [Master Posting Queue](https://docs.google.com/spreadsheets/d/1SbUqvXPwUEn02goR2ps2plWaZaL5_a5NpFjCWR2rK1U/edit#gid=1002254428), tab Posting Queue. Drive filing alone is incomplete. Include unfinished queue handoffs from prior syncs even when no new downloads arrive.
+
+Check source and edit hashes, Drive IDs, generation lineage, queue, calendar, drafts, reservations and posted records. Skip used or reserved assets. For each distinct unscheduled passing edit, fill missing fields on its matching row or append once if absent. Preserve existing approvals, holds, formulas and owner edits. Hold ambiguous matches for resolution. Include product and variant, exact caption with five relevant hashtags, separate caption and tag fields, known hook, filename, MP4 link, Drive ID, SHA-256 and caption source. Store reliable existing offer IDs as exact text. Leave unknown IDs blank and flag them without blocking intake.
+
+Use review HOLD until approval and playback are confirmed. Apply existing scheduling gates including live listing and variant checks at scheduling. Never auto-approve, move review assets, reserve, schedule or publish from sync. Read back every affected row against Drive and caption records, verify uniqueness and save row references. On interruption or uncertain writes, recheck before retrying. Report queue link, added, matched, skipped, held, missing IDs and verified ready counts separately.
+
 ## December 18, 2026 — one-command Maya workflow
 
 Owner instruction superseding earlier separate editing prompts for on-demand work. “Run Maya, make Gemini videos” includes private sync, auto-edit, review filing and scheduling preparation in the same run. “Sync Gemini videos” or “sync Maya” starts with existing renders, including owner-made phone or desktop videos. Never generate or regenerate on sync alone. Honor narrower requests.
