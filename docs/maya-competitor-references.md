@@ -1,5 +1,10 @@
 # Maya competitor video library
 
+## December 19, 2026 • Mandatory visual references before new Maya creative work
+
+For every fresh Run Maya still, reroll, automated creative batch or new Gemini animation, first open current main [visual index](https://github.com/matthiasr1123-afk/maya-ai-skills/blob/main/docs/maya-visual-index.md) and follow its retrieval steps. Open actual Drive images per slot, visually inspect them with the exact saved product image, and record image IDs, roles and visible details before generation. A URL or text summary alone does not pass. Supply images as separate reference inputs when supported. Use ONLY the approved Maya still as Gemini's animation source. Use the frames for angle and movement planning, never for identity, product substitution, or publishing. Retry a failed read once then use an eligible alternate. If none loads, flag only that creative slot. Existing completed assets, sync, review, editing and queue intake proceed normally. Preserve all current permissions and posting holds.
+
+
 Use with the [standing production rules](maya-creative-brief.md#standing-run-maya-growth-rules). Keep seller photos and exact offer checks separate.
 
 ## Selection
