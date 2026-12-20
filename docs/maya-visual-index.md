@@ -2,6 +2,12 @@
 
 [Drive library](https://drive.google.com/drive/folders/1Evw6Y1o5osQYqBGK7yA8dc1pfbwx6tHb) · [Searchable frame CSV](https://drive.google.com/file/d/1ab8xpWVUCip-ptsY_EZmhX0tgk4ES_L1/view?usp=drivesdk) · [Contact sheet](https://drive.google.com/file/d/1ujMLLN6c_KPpXN69KjJ8VtHgYpgMjle8/view?usp=drivesdk) · [Maya control](https://drive.google.com/file/d/1oztUslyPNPMh-cxsE8ZB_T4g9ryJzE9Z/view?usp=drivesdk)
 
+## Visual consistency across chats • December 20
+
+Open the [ten actual reference frames](https://drive.google.com/file/d/14g4mujAD5CL368lMHMmLPH3UpWijSI1-/view?usp=drivesdk) at batch start. Read F1–F5 across the top row and F6–F10 across the bottom. The sheet is for selection only. Always load the individual full-size frame for each slot. Compare its camera height, crop, room depth, light direction and garment-to-background contrast with the exact seller image and latest approved Maya control. Preserve Maya’s faceless identity. If the main shot is tight or lacks room context, pair it with a compatible wider room frame from the CSV and log both IDs. Review the resulting still against those cues before animation. Record inspected vs actually attached images separately. No text-only substitutions.
+
+Use the same F number for [hooks](https://drive.google.com/file/d/1ANs0zK7OdK5n01gwBKZNQVqYF4ONKvKM/view) and [captions](https://drive.google.com/file/d/1GisTLaULk8hyQ6G9xKrTc7KYYMIRYWpw/view). Adapt the wording to visible details. These are original tests, not proven copy. Consult [measured palettes](https://drive.google.com/file/d/1RXPq73GiYQXIod5enDZmq9ERYtjt91RR/view) by filename for tonal separation only. Never recolor the product.
+
 ## Before every new still or animation
 
 On the Mac, run [tools/maya_frames.py](../tools/maya_frames.py) from current main for each new batch after selecting the slots below. Supply a JSON list on stdin such as `[{"product":"/absolute/path/to/saved.png","formats":["F3","F7"]}]` with an ordered compatible fallback. It reads local synced Drive, checks JPEG and product decoding, and returns paths and SHA-256 receipts. Open both files visually. If local Drive or Python 3.11+ with FFmpeg is unavailable, fetch the same JPEGs using the Drive connector. Exclude V01-0 and V02-0 as opening references. Use fully dressed frames. No automatic runs outside the existing workflow.
