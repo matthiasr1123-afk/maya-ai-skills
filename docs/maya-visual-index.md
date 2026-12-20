@@ -4,6 +4,8 @@
 
 ## Before every new still or animation
 
+On the Mac, run [tools/maya_frames.py](../tools/maya_frames.py) from current main for each new batch after selecting the slots below. Supply a JSON list on stdin such as `[{"product":"/absolute/path/to/saved.png","formats":["F3","F7"]}]` with an ordered compatible fallback. It reads local synced Drive, checks JPEG and product decoding, and returns paths and SHA-256 receipts. Open both files visually. If local Drive or Python 3.11+ with FFmpeg is unavailable, fetch the same JPEGs using the Drive connector. Exclude V01-0 and V02-0 as opening references. Use fully dressed frames. No automatic runs outside the existing workflow.
+
 1. Read current manifest, approved Maya wins, newest decisions, last two batches and the CSV above. Match exact product first. Use each frame ID only for camera, environment, styling and movement. V01–20 map to REF-001–020. V21–24 are Dec 18 leaders in descending GMV. Sheet reads left to right, five samples per video, three videos per row. Skip unrelated intro footage and V23. CSV rows share video-level estimates. Never sum frames.
 2. Select a compatible format below and fetch its linked JPEG via Drive, including raw bytes if necessary. Inspect the pixels beside the exact product. Use the CSV for alternate angles or separate background and motion frames. Prefer a different frame from the last two runs. For a new six-slot batch use four familiar structures, one emerging and one isolated experiment where the standing creative rotation permits. Preserve the separate rolling 60/40 product cursor. No new product eligibility checks here.
 3. Write a run receipt per slot with product source, format, actual Drive IDs, visible cues, changed elements, motion, hook, caption and sound status. Require a successful image read and visible cue before requesting generation. If missing, retry once then choose a matching alternate. Never silently proceed using text alone. Use only the original Maya still in Gemini. No retroactive rework of unchanged edits.
@@ -17,7 +19,7 @@ Dec 1–18 GMV Fox AI womenswear public rankings, 207 appearances, 150 distinct 
 - V01, V02, V08, V10 and V13 use a leg lift or fabric detail. V10 ranked four days, including Dec 13 at an estimated 768 units. Repeated days are one creative. V07–09 give two creators testing the same set in a kitchen and closet. Keep one true variant per shot.
 - V16, V18 and V24 show mirror depth. A bed edge, warm practical lamp or pale duvet gives separation. V03 uses a text-led gift message. V21/V22 use unrelated openers. Avoid bait and unsupported discount claims. Test a single line naming a visible detail against the current two-line control.
 - Audio waveform matches V21/V22, V01/V10, V08/V13 and V03/V05. Track names, rights, promotion, native view baselines and comparative conversion remain unknown. Never rip or reuse competitor audio.
-- Testing priority by visual fit, not account earnings: V01, V06, V10, V08, V02, V13, V24, V18, V16, V11. Profile and evidence links in the CSV via handle and video. Preserve faceless framing even when the source shows a face.
+- Testing priority by visual fit, not account earnings: V01, V06, V10, V08, V02, V13, V24, V18, V16, V11. CSV includes handles and video evidence. Preserve faceless framing even when the source shows a face.
 
 ## Original adaptations and 50 hook options
 
@@ -45,7 +47,7 @@ Dec 1–18 GMV Fox AI womenswear public rankings, 207 appearances, 150 distinct 
 
 **Audio test** — V01/V10 pacing only. Choose a verified commercial Favorite.
 
-### F3 • Kitchen side • [V02-0-0.jpg](https://drive.google.com/file/d/1UdR4Je18OfzKxtunQc8dqsBEf9uZK-kQ/view)
+### F3 • Kitchen side • [V02-2-3.39.jpg](https://drive.google.com/file/d/1KjcvZNWeiEDX857IJakzJf7kjeL6KqOP/view)
 
 **Still** — Vertical 9:16 faceless Maya phone photo with exact attached garment, unchanged silhouette, print and color. Hip-height three-quarter stance beside pale island. Bar stool behind far elbow, diffuse side light, white shoes. Palette cue for surroundings only — olive on pale oak. Use believable shadows and fabric texture, original decor and no text. Keep hands, hem and featured detail clear of TikTok controls.
 
