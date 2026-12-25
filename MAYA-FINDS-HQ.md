@@ -677,7 +677,7 @@ See Git history for full November 6 metrics.
 <!-- MAYA_AFFILIATE_START -->
 ## Affiliate verification dashboard
 
-Report generated (UTC): 2026-12-24T21:26:31.516773+00:00
+Report generated (UTC): 2026-12-25T21:30:50.931128+00:00
 
 Account: @maya._.finds. These are snapshots, not a guarantee at posting time.
 
