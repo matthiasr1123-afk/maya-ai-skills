@@ -9,3 +9,7 @@ Never execute unknown third-party repository scripts without reviewing permissio
 ## Maya Finds HQ
 
 [Open the Maya Finds command center](MAYA-FINDS-HQ.md) for connection status, automation inventory, learning logs and outstanding integration work.
+
+## Commerce evidence for weekly reviews
+
+Use matching TikTok Shop Affiliate Orders and post analytics before choosing a proven offer. Keep estimates, ineligible orders, refunds and settled commission separate. Compare formats using attributable commission per 1,000 post views when matching data is available. Check the exact listing and stock before relying on a previous winner. Keep raw exports and account-level performance in the private project records.
