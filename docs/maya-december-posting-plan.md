@@ -1,5 +1,10 @@
 # Maya Finds December posting plan
 
+## December 27 owner mandate — mandatory Maya Favorites rotation
+
+For @maya._.finds only, replace the older five-distinct-per-ten target and any convenience-based repeat rule: plan five different eligible owner-saved commercial Favorites across each five-post Las Vegas day whenever at least five suitable tracks exist. Inspect the actual editor Favorites list, not Recent or suggested audio. Before each submission compare the planned and actual applied track against all already accepted/reserved tracks for that calendar day and the immediately preceding chronological post (including previous day); prefer unused that day, then least recently used across the preceding ten accepted posts. Never choose the same first Favorite by default. If fewer than five suitable verified tracks exist, maximize distinct tracks, avoid adjacent repeats whenever possible, and log exact pool size and reason; no outside music, paid usage or rights assumptions. Read back title/artist/native ID where visible and record the actual applied track on the existing queue and receipt; if the chosen sound silently differs, correct before submission or hold. Maintain five/day and 3 new/2 proven, and compare age-matched 24/72h clicks/orders/commission by sound controlling for product/creative/slot where possible; no causal claim from unmatched cohorts. Existing scheduled posts, drafts and reservations remain untouched unless separately authorized; any repair must use supported in-place native editing and preserve exact media, product, caption, labels, slot and receipt. If in-place audio editing is unsupported, stop on that item; no cancel/delete/reupload or duplicate without separate authorization. All existing safety, account, authorization and $0 gates remain.
+
+
 ## December 22, 2026 — owner directive: new-product-first production and posting mix
 
 **This is the current controlling product allocation for Maya Finds (@maya._.finds), superseding all older proven-first 60/40, 3/2, 4/3, 4/3/2/1, five-output, seven/day and ten/day allocation language below or in older workflows.**
