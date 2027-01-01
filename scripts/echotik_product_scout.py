@@ -43,14 +43,10 @@ def main():
             with urllib.request.urlopen(req, timeout=30) as response:
                 data = json.load(response)
         except (urllib.error.HTTPError, urllib.error.URLError, json.JSONDecodeError) as exc:
-            if not pages:
-                sys.exit("EchoTik request failed: " + str(exc))
-            print("Pagination stopped after successful pages: " + str(exc), file=sys.stderr)
-            break
+            # A partial refresh must not replace the last known good cache.
+            sys.exit("EchoTik request failed on page " + str(page) + ": " + str(exc))
         if not isinstance(data, dict) or data.get("code") != 0 or not isinstance(data.get("data"), list):
-            if not pages:
-                sys.exit("EchoTik returned an invalid first page.")
-            break
+            sys.exit("EchoTik returned an invalid page " + str(page) + "; cached ranking preserved.")
         items = data["data"]
         pages.append({"page": page, "returned": len(items)})
         added = 0
@@ -64,6 +60,8 @@ def main():
                 added += 1
         if len(items) < params["page_size"] or added == 0:
             break
+    if not products:
+        sys.exit("EchoTik returned no identifiable products; cached ranking preserved.")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     record = {"source": "EchoTik Product Ranking List", "endpoint": URL, "checked_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "query": params, "pages": pages, "unique_products": len(products), "data": {"code": 0, "data": products}}
     OUTPUT.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")

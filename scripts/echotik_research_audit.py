@@ -2,6 +2,7 @@
 """Machine-readable research health, coverage, data freshness, and review gates."""
 import datetime as dt
 import json
+import os
 from maya_affiliate_status import eligible_status
 from pathlib import Path
 p = Path("data")
@@ -23,12 +24,21 @@ try:
     fresh = stamp.tzinfo is not None and dt.timedelta(0) <= now-stamp < dt.timedelta(hours=30)
 except (KeyError, ValueError, TypeError):
     fresh = False
+collector_outcome = os.environ.get("ECHOTIK_COLLECTOR_OUTCOME")
+# Explicit failure or quota hold overrides even a recently collected cache.
+if collector_outcome is not None and collector_outcome != "success":
+    fresh = False
 detail = files[names[1]]
 creators = files[names[2]]
 signals = files[names[3]]
 audit = {
     "checked_at_utc": now.isoformat(),
     "ranking_fresh_under_30h": fresh,
+    "ranking_refresh_outcome": collector_outcome or "not_observed",
+    "ranking_source_checked_at_utc": ranking.get("checked_at_utc"),
+    "ranking_source_date": ranking.get("query", {}).get("date"),
+    "live_account_fetch_performed": False,
+    "actual_native_commission_status": "UNKNOWN",
     "ranking_products": len(ids),
     "ranking_pages": len(ranking.get("pages", [])),
     "detail_status": detail.get("status", "missing"),
@@ -46,7 +56,9 @@ audit = {
 }
 if audit["affiliate_verified_product_count"] == 0:
     audit["issues"].append("Creator-specific affiliate verification unavailable: no fresh verified eligible products")
-if not fresh: audit["issues"].append("Ranking stale or missing")
+if not fresh: audit["issues"].append("Ranking stale or missing; cached products are not current candidates")
+if collector_outcome is not None and collector_outcome != "success":
+    audit["issues"].append("Ranking refresh blocked or failed; no fresh ranking published")
 if len(ids) < 10: audit["issues"].append("Ranking sample below 10 products")
 for key in ("detail_status", "creator_status", "advanced_status"):
     if audit[key] in ("unavailable", "missing", "partial"):
@@ -56,7 +68,11 @@ summary = [
     "# Maya Finds — Product Research Health", "",
     "Checked (UTC): " + audit["checked_at_utc"], "",
     "- Ranking fresh: " + str(fresh),
-    "- Ranked products: " + str(len(ids)),
+    "- Ranking refresh outcome: " + audit["ranking_refresh_outcome"],
+    "- Ranking source collected (UTC): " + str(audit["ranking_source_checked_at_utc"]),
+    "- Ranking source date: " + str(audit["ranking_source_date"]),
+    "- Ranked products (cached when stale): " + str(len(ids)),
+    "- Native creator commission: UNKNOWN (no live account fetch)",
     "- Detail enrichment: " + audit["detail_status"],
     "- Creator sampling: " + audit["creator_status"],
     "- Trends and video sampling: " + audit["advanced_status"],

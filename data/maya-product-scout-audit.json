@@ -18,6 +18,20 @@
     "Creator-specific affiliate verification unavailable: no fresh verified eligible products",
     "Ranking stale or missing",
     "creator_status: partial",
-    "advanced_status: partial"
-  ]
+    "advanced_status: partial",
+    "Dec31 native refresh failed HTTP 402; cached ranking excluded, publication rejected; current native commission unknown."
+  ],
+  "ranking_refresh_outcome": "failure",
+  "ranking_source_checked_at_utc": "2026-10-28T21:17:19.014010+00:00",
+  "ranking_source_date": "2026-10-27",
+  "live_account_fetch_performed": false,
+  "actual_native_commission_status": "UNKNOWN",
+  "last_observed_refresh": {
+    "run_id": 53045883479,
+    "job_id": 164256278205,
+    "observed_error_at_utc": "2026-12-31T22:06:49.8865612Z",
+    "http_status": 402,
+    "publish": "rejected non-fast-forward",
+    "basis": "native job log; prior audit timestamp preserved; no new paid fetch"
+  }
 }
