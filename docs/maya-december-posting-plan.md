@@ -1,5 +1,10 @@
 # Maya Finds December posting plan
 
+## January 1, 2027 — native submission quota guard (controlling for Maya)
+
+Owner directive 16:25 Las Vegas. [TikTok Shop Creator Enforcement Policy](https://seller-us.tiktok.com/university/essay?knowledge_id=6837869503317761): enforcement frequency quota is charged at booking, not the future publication time; deleting a published shoppable video does not restore it. Keep publication cadence, native submission headroom and the separate outstanding-booking cap independent. On Jan 3/4 read the matching signed-in native Manage Videos restriction popup and Account Health, establish actual reset time/timezone, remaining submission headroom, actual restriction lifting and scheduling cap before any incremental booking. Unknown means no extra booking; no test posts, deletions or quota probing. Preserve current reservations and five/day until explicitly lifted and each incremental submission is supported. Only the existing authorized native scheduler may add up to two eligible unused clips/day (one new, one proven when eligible) within rolling 2–3 days under the owner-approved seven/day test, never ten. Production remains paused until both drawdown gates pass or verified eligible demand shortage under the controlling drawdown rule. No changes to Cozy or other lanes; $0.
+
+
 ## January 1, 2027 — OWNER APPROVED TEMPORARY INVENTORY DRAWDOWN / REVENUE-FIRST (controlling)
 
 Effective 15:29 Las Vegas, owner approval Sentinel_8d5da6d4a0288191b537b5a9864f0eb9 (reply to Sentinel_3aa8a21984a88191b298a2a11f7f48c8). This section supersedes every conflicting generation target, retry/recovery mandate and scheduling horizon below. It applies only to Maya Finds (@maya._.finds); all other businesses and safety/disclosure/quality gates remain unchanged.
